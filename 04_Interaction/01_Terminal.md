@@ -3,12 +3,12 @@
 ## On This Page
 
 - [Build Command](#build-command)
-- [Inflate "](#inflate-command)
-- [Register "](#register-command)
-- [Replicate "](#replicate-command)
+- [Inflate Command](#inflate-command)
+- [Register Command](#register-command)
+- [Replicate Command](#replicate-command)
 - [Dir Config](#dir-config)
-- [Hub "](#hub-config)
-- [Log "](#log-config)
+- [Hub Config](#hub-config)
+- [Log Config](#log-config)
 
 ## Build Command
 

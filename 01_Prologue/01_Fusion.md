@@ -1,4 +1,4 @@
-# Fusion
+# About Fusion
 
 Fusion is a package manager for PHP-based projects. It increases productivity by 
 handling all the processable redundant micromanagement that occurs during 

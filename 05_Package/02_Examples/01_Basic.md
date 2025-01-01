@@ -10,7 +10,7 @@ documentation uses a single package for all examples.
 - [Metadata](#metadata)
 - [Code](#code)
 - [Individual Usage](#individual-usage)
-- [Common "](#common-usage)
+- [Common Usage](#common-usage)
 
 ## Metadata
 

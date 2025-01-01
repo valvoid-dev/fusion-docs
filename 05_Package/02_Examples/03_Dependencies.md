@@ -9,7 +9,7 @@ documentation uses a single package for all examples.
 ## On This Page
 
 - [Recursive Dependency](#recursive-dependency)
-- [Nested "](#nested-dependency)
+- [Nested Dependency](#nested-dependency)
 
 ## Recursive Dependency
 

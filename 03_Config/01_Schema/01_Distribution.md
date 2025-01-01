@@ -7,8 +7,8 @@ intersects.
 ## On This Page
 
 - [Runtime Layer](#runtime-layer)
-- [Persistence "](#persistence-layer)
-- [Default "](#default-layer)
+- [Persistence Layer](#persistence-layer)
+- [Default Layer](#default-layer)
 
 ## Runtime Layer
 
