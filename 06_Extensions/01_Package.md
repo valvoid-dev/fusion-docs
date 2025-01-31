@@ -61,7 +61,7 @@ In your terminal, navigate to the root directory of the nested Fusion package
 if not already there, and execute the following [`build` command](/04_Interaction/01_Terminal.md#build-command):
 
 ```
-php fusion build
+fusion build
 ```
 
 Once done, the `extensions.php` file inside the nested Fusion package's `/cache` 

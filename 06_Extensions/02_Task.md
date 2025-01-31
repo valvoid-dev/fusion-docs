@@ -54,7 +54,7 @@ identifier to prevent conflicts in case of multiple extensions.
 In the root directory of the nested Fusion package, execute the `inflate` command:
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 After running the command, the cached `lazy.php` file located in the 
@@ -108,7 +108,7 @@ class Interpreter extends ConfigInterpreter
 To make this file loadable, execute the `inflate` command again:
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 The interpreter is the first file that gets called. It validates the static 
@@ -137,7 +137,7 @@ class Parser extends ConfigParser
 To make this file loadable, execute the `inflate` command again:
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 The parser is the file that gets called after the interpreter. It prepares entries 
@@ -166,7 +166,7 @@ class Normalizer extends ConfigNormalizer
 To make this file loadable, execute the `inflate` command again:
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 The normalizer is the last file that gets called. 
@@ -205,7 +205,7 @@ return [
 Execute the `custom` command:
 
 ```
-php fusion custom
+fusion custom
 ```
 
 Since the config contains the configured task (array value), you should see the 
@@ -256,7 +256,7 @@ execute custom id
 Finally, pass the runtime layer config to see the dynamic message: 
 
 ```
-php fusion custom message="### runtime message value"
+fusion custom message="### runtime message value"
 ```
 
 ### Task Group
@@ -286,7 +286,7 @@ If you now pass the runtime config, prefix the `message` key with the `custom` t
 key separated by a dot `.`:
 
 ```
-php fusion custom custom.message="### runtime message value"
+fusion custom custom.message="### runtime message value"
 ```
 
 The output should be:

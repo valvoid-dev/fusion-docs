@@ -44,7 +44,7 @@ In your terminal, set the working directory to any directory within the package
 and execute the following [`build` command](/04_Interaction/01_Terminal.md#build-command):
 
 ```
-php fusion build
+fusion build
 ```
 
 Once done, the `extensions.php` file within the `/cache` directory will contain the 
@@ -68,7 +68,7 @@ package root the extension group directory `/extensions/config/valvoid/package`
 and run the `build` command again:
 
 ```
-php fusion build
+fusion build
 ```
 
 Now, the file contains a recursive extension:

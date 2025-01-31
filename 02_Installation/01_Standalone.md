@@ -1,28 +1,49 @@
 # Standalone Installation
 
+This page explains the steps to install Fusion as a standalone tool, which 
+includes downloading it as a PHP package and setting it up as a system-wide 
+executable.
+
 ## On This Page
 
-- [Requirements](#requirements)
+- [Environment](#environment)
 - [Package](#package)
-- [Global Interaction](#global-interaction)
-- [Shebang](#shebang)
+- [Global Executable](#global-executable)
+- [Interaction](#interaction)
 
-## Requirements
+## Environment
 
-Fusion requires at least a PHP `8.1.0` environment to run. Also, make sure 
-that the required `curl` and the recommended `zip` extensions are available.
+> Due to a PHP8 bug, this installation type doesn't work on Windows. Consider 
+> using the [Docker installation](/02_Installation/02_Docker.md) instead.
+
+Fusion requires at least PHP `8.1.0` to run. Check the installed version on 
+your system by executing the following command in your terminal:
+
+```
+php -v
+```
+
+Ensure the required `curl` and recommended `zip` extensions are available:
+
+```
+php -m
+```
+
+> If the `zip` extension is missing, Fusion will fall back to using the 
+> pre-built `Phar` extension to handle archives, which is more memory-intensive.
 
 ## Package
 
-Download the archive file of the [latest release from GitLab](https://gitlab.com/valvoid/fusion/php/code/-/releases) 
-to a location of your choice and extract it there. In the root directory of the 
-extracted folder you will find the "fusion" file. It's the default initial point for 
-any interaction via command line interface (CLI). In addition to the filename, the 
-interaction via CLI also requires at least a trailing task command.
+Download an archive of the [latest release from GitLab](https://gitlab.com/valvoid/fusion/php/code/-/releases) 
+to a location of your choice. Extract it there and rename the folder to 
+"fusion." In the root directory of the extracted folder, you will find the 
+"fusion" file, which serves as the default entry point for any interaction 
+via the command line interface (CLI). In addition to the filename, CLI 
+interaction also requires at least one trailing task name.
 
-Since Fusion itself is also a package, we can take it as an example and try the 
-explained interaction recursively. In your terminal, set the working directory to the 
-extracted folder and execute the `fusion` file by passing the `build` task command:
+Since Fusion is also a package, we can use it recursively to demonstrate CLI 
+interaction. In your terminal, set the working directory to the extracted 
+folder and execute the `fusion` file by passing the `build` task command:
 
 ```
 php fusion build
@@ -82,55 +103,74 @@ shift
 shift state
 ```
 
-Internally, each task is a single action object that can be part of a group to 
-handle complex workloads, such as the package manager update triggered above. 
+Internally, each task is a single action object that can be part of a group 
+to handle complex workloads, such as the package manager update triggered above.
 
-The passed `build` task is actually responsible for `external` metadata, 
-for package info files outside the current project/package root directory, and 
-requires helper tasks to perform the update. As the output above shows, the group 
-starts with the `image` helper task, which is responsible for `internal` metadata 
-files. Files inside the root directory. Once both tasks are complete, the 
-`categorize` helper task evaluates the results, and in this example, it decides to 
-`recycle` the same `valvoid/fusion | 1.0.0` package. 
+The `build` task handles `external` metadata, package info files outside the 
+current project/package root, and requires helper tasks to perform the update. 
+As the output above shows, the group starts with the `image` helper task, 
+which is responsible for `internal` metadata files inside the root directory. 
+Once both tasks are complete, the `categorize` helper task evaluates the 
+results and, in this case, chooses to `recycle` the same 
+`valvoid/fusion | 1.0.0` package.
 
-After that, since you already have the latest Fusion version, the helper tasks 
-`extend`, `inflate`, and `register` regenerate the cache on the local package 
-again.
+Since you already have the latest Fusion version, the `extend`, `inflate`, 
+and `register` tasks regenerate the local package cache.
 
-## Global Interaction
+## Global Executable
 
-In most cases, your working directory will not be the root of the extracted Fusion 
-folder, but any within a current project or one of its dependencies. Because 
-of the full path filename argument, the default interaction then becomes a bit bulky, 
-such as:
-
-```
-php /full/path/fusion build
-```
-
-To prevent this, you can, for example, add the extracted package manager folder to 
-the system-wide `PATH` variable, what will remove the full path parts:
+Usually, your working directory will be inside a project or one of its 
+dependencies, rather than the root of the extracted Fusion folder. Since PHP 
+requires the full path to the script unless you're inside the folder, 
+running Fusion this way can be cumbersome. For example:
 
 ```
-php fusion build
+php /whatever/full/path/fusion build
 ```
 
-For details about the variable extension, see your operating system documentation. 
-In addition, for maybe easier maintenance, you can also rename the extracted 
-release folder to "fusion" or whatever you like. 
-
-Once done, let's take Fusion as an example package again. In your terminal, 
-set the working directory to any within the extracted package manager folder. Run 
-the above command and test that Fusion is globally accessible.
-
-## Shebang
-
-Actually a kind of standard, but if you are using a Unix-like operating system, 
-the previous line can also start with the package manager part:
+To simplify usage, let's make Fusion globally executable, allowing you to 
+run it from any directory you're currently in, just by its name, such as:
 
 ```
 fusion build
 ```
 
-As not everyone can use this feature, all parts are used in the rest 
-documentation. 
+Follow the steps that apply to your operating system:
+
+### Linux
+
+In your terminal, navigate to the root of the extracted Fusion folder and 
+create a symbolic link:
+
+```
+sudo ln -s $PWD/fusion /usr/local/bin/fusion
+```
+
+### macOS
+
+First, ensure that the required `/usr/local/bin` directory exists by running 
+the following command:
+
+```
+sudo mkdir -p /usr/local/bin
+```
+
+Next, navigate to the root of the extracted Fusion folder and create a 
+symbolic link:
+
+```
+sudo ln -s $PWD/fusion /usr/local/bin/fusion
+```
+
+## Interaction
+
+Once the setup is complete, let's use Fusion as an example package again. 
+In your terminal, set the working directory to any subdirectory within the 
+extracted package manager folder (not the root directory containing the 
+"fusion" file), then run the build command again:
+
+```
+fusion build
+```
+
+The output should be the same as in the [Package](#package) section above.

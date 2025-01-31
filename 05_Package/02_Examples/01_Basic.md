@@ -101,7 +101,7 @@ In your terminal, set the working directory to any directory within the package
 and execute the following [`inflate` command](/04_Interaction/01_Terminal.md#inflate-command):
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 After running the command, the `/cache` directory will include the `/loadable` 
@@ -169,7 +169,7 @@ In your terminal, set the working directory to any directory within the package
 and execute the following [`register` command](/04_Interaction/01_Terminal.md#register-command):
 
 ```
-php fusion register
+fusion register
 ```
 
 After running the command, the `/cache` directory will include the `Autoloader.php` 

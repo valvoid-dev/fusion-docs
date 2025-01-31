@@ -93,7 +93,7 @@ identifier to prevent conflicts in case of multiple extensions.
 In the root directory of the nested Fusion package, execute the `inflate` command:
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 After running the command, the cached `lazy.php` file located in the
@@ -137,7 +137,7 @@ class Interpreter extends ConfigInterpreter
 To make this file loadable, execute the `inflate` command again:
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 The interpreter is the first file that gets called. It validates the static
@@ -166,7 +166,7 @@ class Parser extends ConfigParser
 To make this file loadable, execute the `inflate` command again:
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 The parser is the file that gets called after the interpreter. It prepares entries
@@ -198,7 +198,7 @@ class Normalizer extends ConfigNormalizer
 To make this file loadable, execute the `inflate` command again:
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 The normalizer is the last file that gets called.
@@ -247,7 +247,7 @@ return [
 Execute the `build` command again:
 
 ```
-php fusion build
+fusion build
 ```
 
 The main task now result in the error:

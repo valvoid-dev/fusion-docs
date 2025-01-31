@@ -104,7 +104,7 @@ In your terminal, set the working directory to any directory within the package
 and execute the following [`build` command](/04_Interaction/01_Terminal.md#build-command):
 
 ```
-php fusion build
+fusion build
 ```
 
 Once done, the `/cache` directory will contain the files `snapshot.json`, 
@@ -178,7 +178,7 @@ purposes.
 Now, execute the following [`build` command](/04_Interaction/01_Terminal.md#build-command) again:
 
 ```
-php fusion build
+fusion build
 ```
 
 Once done, the `snapshot.json` file in the `/cache` directory will contain 

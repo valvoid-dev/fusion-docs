@@ -20,7 +20,7 @@ In your terminal, set the working directory to any directory within the package
 you want Fusion to manage and execute the command:
 
 ```
-php fusion build
+fusion build
 ```
 
 In addition, you can append the following [runtime layer](/03_Config/01_Schema/01_Distribution.md#runtime-layer) 
@@ -31,7 +31,7 @@ extensions to the command and configure the group depending on your use case:
 Pass an inline source to build from an external metadata source, such as:
 
 ```
-php fusion build build.source=valvoid.com/valvoid/fusion/1.0.0
+fusion build build.source=valvoid.com/valvoid/fusion/1.0.0
 ```
 
 ### Environment Config
@@ -39,7 +39,7 @@ php fusion build build.source=valvoid.com/valvoid/fusion/1.0.0
 Mock a custom environment by specifying a semantic core version, such as:
 
 ```
-php fusion build build.environment.php.version=8.3.0
+fusion build build.environment.php.version=8.3.0
 ```
 
 Note that the inline version `8.3.0` differ from the [schema](/03_Config/01_Schema/03_Build.md#environment-version).
@@ -52,7 +52,7 @@ Disable the efficiency behavior of the [`categorize` helper task](/03_Config/01_
 to rebuild internal packages:
 
 ```
-php fusion build categorize.efficiently=false
+fusion build categorize.efficiently=false
 ```
 
 ## Inflate Command
@@ -65,7 +65,7 @@ In your terminal, set the working directory to any directory within the package
 you want Fusion to manage and execute the command:
 
 ```
-php fusion inflate
+fusion inflate
 ```
 
 ## Register Command
@@ -78,7 +78,7 @@ In your terminal, set the working directory to any directory within the package
 you want Fusion to manage and execute the command:
 
 ```
-php fusion register
+fusion register
 ```
 
 ## Replicate Command
@@ -90,7 +90,7 @@ In your terminal, set the working directory to any directory within the package
 you want Fusion to manage and execute the command:
 
 ```
-php fusion replicate
+fusion replicate
 ```
 
 In addition, you can append the [runtime layer](/03_Config/01_Schema/01_Distribution.md#runtime-layer)
@@ -101,7 +101,7 @@ extensions to the command and configure the group depending on your use case:
 Pass an inline source to replicate from an external metadata source, such as:
 
 ```
-php fusion replicate replicate.source=valvoid.com/valvoid/fusion/1.0.0
+fusion replicate replicate.source=valvoid.com/valvoid/fusion/1.0.0
 ```
 
 If no source is provided, the main task replicates from the cached snapshot files 
@@ -112,7 +112,7 @@ of the internal root package. These snapshot files can be manually manipulated.
 Mock a custom environment by specifying a semantic core version, such as:
 
 ```
-php fusion replicate replicate.environment.php.version=8.3.0
+fusion replicate replicate.environment.php.version=8.3.0
 ```
 
 Note that the inline version `8.3.0` differ from the [schema](/03_Config/01_Schema/06_Replicate.md#environment-version).
@@ -125,7 +125,7 @@ Disable the efficiency behavior of the [`categorize` helper task](/03_Config/01_
 to rebuild internal packages:
 
 ```
-php fusion replicate categorize.efficiently=false
+fusion replicate categorize.efficiently=false
 ```
 
 ## Dir Config
@@ -136,14 +136,14 @@ package, which is extracted from the current working directory.
 To configure a specific directory, use the following command:
 
 ```
-php fusion build dir.path=directory
+fusion build dir.path=directory
 ```
 
 To make the current working directory `clearable`, allowing it to replace unknown 
 content (content not associated with a package), pass the flag as follows:
 
 ```
-php fusion replicate \
+fusion replicate \
     replicate.source=valvoid.com/valvoid/fusion/1.0.0 \
     dir.clearable=true
 ```
@@ -155,7 +155,7 @@ use within the `build` and `replicate` task groups, you can set a token as shown
 the following GitLab example:
 
 ```
-php fusion build "hub.apis.gitlab\.com.tokens=glpat-cR8Q-g..."
+fusion build "hub.apis.gitlab\.com.tokens=glpat-cR8Q-g..."
 ```
 
 Note that the config contains an escaped character `gitlab\.com`. This is necessary 
@@ -169,7 +169,7 @@ threshold. For example, setting the log level of the `stream` serializer to
 `debug` will provide maximum output within the `build` task group:
 
 ```
-php fusion build log.serializers.stream.threshold=debug
+fusion build log.serializers.stream.threshold=debug
 ```
 
 Possible values for `stream` and `file` serializers are:

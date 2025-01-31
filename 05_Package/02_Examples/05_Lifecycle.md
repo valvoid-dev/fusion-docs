@@ -98,7 +98,7 @@ return [
 Now, inside the new package, execute the following [`build` command](/04_Interaction/01_Terminal.md#build-command):
 
 ```
-php fusion build
+fusion build
 ```
 
 Since the root source contains an offset reference `1.0.0-dev` larger than the 

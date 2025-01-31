@@ -75,7 +75,7 @@ In your terminal, set the working directory to any directory within the package
 and execute the following [`register` command](/04_Interaction/01_Terminal.md#register-command):
 
 ```
-php fusion register
+fusion register
 ```
 
 Once done, the cached `/loadable` directory will contain, along with the previous 
