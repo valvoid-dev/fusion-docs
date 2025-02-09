@@ -6,11 +6,6 @@ For the complete result of this example, see the [GitLab repository](https://git
 Note that this repository contains content for other examples as well, as the
 documentation uses a single package for all examples.
 
-## On This Page
-
-- [Metadata](#metadata)
-- [Extensions File](#extensions-file)
-
 ## Metadata
 
 To make the basic example package extendable, modify the content in the 

@@ -4,13 +4,6 @@ This page explains the steps to install Fusion as a standalone tool, which
 includes downloading it as a PHP package and setting it up as a system-wide 
 executable.
 
-## On This Page
-
-- [Environment](#environment)
-- [Package](#package)
-- [Global Executable](#global-executable)
-- [Interaction](#interaction)
-
 ## Environment
 
 > Due to a PHP8 bug, this installation type doesn't work on Windows. Consider 

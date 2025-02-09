@@ -4,11 +4,6 @@ The related package code includes all namespaced code where the [package identif
 segments are a case-insensitive subset prefix of the `namespace` segments. This 
 page explains the two possible code categories.
 
-## On This Page
-
-- [Lazy](#lazy)
-- [ASAP](#asap)
- 
 ## Lazy
 
 The lazy category includes all the code for `class`, `trait`, `enum`, and 

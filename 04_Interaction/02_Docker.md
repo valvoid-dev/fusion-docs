@@ -4,11 +4,6 @@ The Docker interaction is a wrapped version of the [terminal interaction](/04_In
 Instead of starting with `fusion`, you initiate the command with 
 `docker run valvoid/fusion`, and the rest remains the same.
 
-## On This Page
-
-- [Package](#package)
-- [Config](#config)
-
 ## Package
 
 To maintain a package, you need to mount it and override the default container user. 

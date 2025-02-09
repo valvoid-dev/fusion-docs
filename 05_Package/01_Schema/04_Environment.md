@@ -4,10 +4,6 @@ Internally, the metadata representing and describing the package consists of a
 monolithic data structure with sequential and associative entries. This page 
 explains the schema of the `environment` part of these entries.
 
-## On This Page
-
-- [PHP](#php)
-
 ## PHP
 
 The `php` entry describes the environment that the package requires to run.

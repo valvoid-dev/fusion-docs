@@ -6,11 +6,6 @@ page explains the schema of the `inflate` part of these entries. A task group
 that parses the code of each internal package individually and cache it as 
 loadable relative to its own root directory.
 
-## On This Page
-
-- [Image](#image)
-- [Inflate](#inflate)
-
 ## Image
 
 The `image` entry configures the helper task responsible for collecting

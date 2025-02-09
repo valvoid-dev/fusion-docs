@@ -6,12 +6,6 @@ page explains the schema of the `register` part of these entries. A task group
 that bundles inflated top-level loadable files of each package into common 
 autoloader class and cache it inside the non-nested (root) package structure.
 
-## On This Page
-
-- [Image](#image)
-- [Inflate](#inflate)
-- [Register](#register)
-
 ## Image
 
 The `image` entry configures the helper task responsible for collecting

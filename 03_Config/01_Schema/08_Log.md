@@ -4,11 +4,6 @@ Each time you run Fusion, it retrieves all current settings from the inner confi
 array, a monolithic data consisting of sequential and associative entries. This 
 page explains the schema of the `log` part of these entries.
 
-## On This Page
-
-- [Stream](#stream)
-- [File](#file)
-
 ## Stream
 
 The `stream` entry configures the log output within the standard stream.

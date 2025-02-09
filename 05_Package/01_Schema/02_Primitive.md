@@ -4,13 +4,6 @@ Internally, the metadata representing and describing the package consists of a
 monolithic data structure with sequential and associative entries. This page 
 explains the schema of the primitive part of these entries.
 
-## On This Page
-
-- [ID](#id)
-- [Name](#name)
-- [Description](#description)
-- [Version](#version)
-
 ## ID
 
 The `id` entry contains the identifier of the package. It typically consists of 

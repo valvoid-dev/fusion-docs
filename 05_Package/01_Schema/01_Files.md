@@ -4,12 +4,6 @@ A package consists at least of metadata stored in files, which are located in
 the root directory of each package. This page explains the schema of the different 
 types of these files.
 
-## On This Page
-
-- [Local](#local)
-- [Development](#development)
-- [Production](#production)
-
 ## Local
 
 The optional `fusion.local.php` file contains and returns the metadata array 

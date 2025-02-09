@@ -5,20 +5,6 @@ array, a monolithic data consisting of sequential and associative entries. This
 page explains the schema of the `replicate` part of these entries. A task group 
 that clones all snapped (once built) nested (dependency) packages.
 
-## On This Page
-
-- [Image](#image)
-- [Replicate](#replicate)
-- [Categorize](#categorize)
-- [Download](#download)
-- [Copy](#copy)
-- [Extend](#extend)
-- [Inflate](#inflate)
-- [Register](#register)
-- [Snap](#snap)
-- [Stack](#stack)
-- [Shift](#shift)
-
 ## Image
 
 The `image` entry configures the helper task responsible for collecting

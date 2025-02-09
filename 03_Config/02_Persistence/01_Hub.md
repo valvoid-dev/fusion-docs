@@ -3,12 +3,6 @@
 This page explains how to customize the [default hub config](/03_Config/01_Schema/07_Hub.md) 
 and persist these changes in a [standalone installation](/02_Installation/01_Standalone.md).
 
-## On This Page
-
-- [Extension Group](#extension-group)
-- [Tokens](#tokens)
-- [Custom APIs](#custom-apis)
-
 ## Extension Group
 
 Inside the Fusion package, relative to the root, create the following directory:

@@ -6,12 +6,6 @@ For the complete result of this example, see the [GitLab repository](https://git
 Note that this repository contains content for other examples as well, as the
 documentation uses a single package for all examples.
 
-## On This Page
-
-- [Metadata](#metadata)
-- [Migrate Script](#migrate-script)
-- [Temporary Package](#temporary-package)
-
 ## Metadata
 
 Modify the content in the production file `fusion.json` as follows:

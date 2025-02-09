@@ -6,11 +6,6 @@ result of this example, see the [GitLab repository](https://gitlab.com/valvoid/f
 Note that this repository contains content for other examples as well, as the
 documentation uses a single package for all examples.
 
-## On This Page
-
-- [Development](#development)
-- [Local](#local)
-
 ## Development
 
 Unlike the previously created JSON [production file](/05_Package/02_Examples/01_Basic.md#metadata), 

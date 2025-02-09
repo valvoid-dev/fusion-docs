@@ -6,12 +6,6 @@ For the complete result of this example, see the [GitLab repository](https://git
 Note that this repository contains content for other examples as well, as the
 documentation uses a single package for all examples.
 
-## On This Page
-
-- [Metadata](#metadata)
-- [Extension Group](#extension-group)
-- [Tools](#tools)
-
 ## Metadata
 
 Since the [production file](/05_Package/01_Schema/01_Files.md#production) 

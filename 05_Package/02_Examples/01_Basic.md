@@ -5,13 +5,6 @@ result of this example, see the [GitLab repository](https://gitlab.com/valvoid/f
 Note that this repository contains content for other examples as well, as the 
 documentation uses a single package for all examples.
 
-## On This Page
-
-- [Metadata](#metadata)
-- [Code](#code)
-- [Individual Usage](#individual-usage)
-- [Common Usage](#common-usage)
-
 ## Metadata
 
 Select or create an empty directory of your choice. In this directory, create the 

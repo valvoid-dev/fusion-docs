@@ -4,15 +4,6 @@ Internally, the metadata representing and describing the package consists of a
 monolithic data structure with sequential and associative entries. This page 
 explains the schema of the optional `lifecycle` part of these entries.
 
-## On This Page
-
-- [Copy](#copy)
-- [Download](#download)
-- [Install](#install)
-- [Update](#update)
-- [Migrate](#migrate)
-- [Delete](#delete)
-
 ## Copy
 
 The optional `copy` entry contains a PHP file relative to own package root, 

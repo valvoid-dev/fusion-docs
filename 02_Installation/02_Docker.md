@@ -1,10 +1,5 @@
 # Docker Installation
 
-## On This Page
-
-- [Image](#image)
-- [Tags](#tags)
-
 ## Image
 
 Fusion is built on top of PHP's Alpine Linux with all [standalone installation](/02_Installation/01_Standalone.md) 

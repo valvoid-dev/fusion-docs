@@ -10,11 +10,6 @@ documentation uses a single package for all examples.
 Additionally, for real-world examples and potential workloads, refer to Fusion's 
 default tasks located in the `/src/Tasks` directory.
 
-## On This Page
-
-- [Source Code](#source-code)
-- [Config](#config)
-
 ## Source Code
 
 The relative root for all the directories within this section is the 

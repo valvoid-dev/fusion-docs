@@ -1,15 +1,5 @@
 # Terminal Interaction
 
-## On This Page
-
-- [Build Command](#build-command)
-- [Inflate Command](#inflate-command)
-- [Register Command](#register-command)
-- [Replicate Command](#replicate-command)
-- [Dir Config](#dir-config)
-- [Hub Config](#hub-config)
-- [Log Config](#log-config)
-
 ## Build Command
 
 The `build` command triggers the [build task group](/03_Config/01_Schema/03_Build.md) that updates/upgrades 

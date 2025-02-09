@@ -6,20 +6,6 @@ page explains the schema of the `build` part of these entries. A task group that
 updates/upgrades all packages to the latest possible version or regenerates the 
 existing cache and mutable directories if there is no new version of a package.
 
-## On This Page
-
-- [Image](#image)
-- [Build](#build)
-- [Categorize](#categorize)
-- [Download](#download)
-- [Copy](#copy)
-- [Extend](#extend)
-- [Inflate](#inflate)
-- [Register](#register)
-- [Snap](#snap)
-- [Stack](#stack)
-- [Shift](#shift)
-
 ## Image
 
 The `image` entry configures the helper task responsible for collecting 

@@ -6,15 +6,6 @@ page explains the schema of the `hub` part of these entries. A common gateway
 for external production packages, with storage systems configured through the 
 following APIs:
 
-## On This Page
-
-- [Valvoid](#valvoid)
-- [GitLab](#gitlab)
-- [GitHub](#github)
-- [Bitbucket](#bitbucket)
-- [Git](#git)
-- [Dir](#dir)
-
 ## Valvoid
 
 The `valvoid.com` entry configures the connection to the 

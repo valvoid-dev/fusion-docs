@@ -4,12 +4,6 @@ The Fusion package manager config is distributed across layers in a top-down
 hierarchy. Higher layers overlay and modify lower ones where their content 
 intersects.
 
-## On This Page
-
-- [Runtime Layer](#runtime-layer)
-- [Persistence Layer](#persistence-layer)
-- [Default Layer](#default-layer)
-
 ## Runtime Layer
 
 The custom runtime layer is the highest layer, created from the passed arguments. 

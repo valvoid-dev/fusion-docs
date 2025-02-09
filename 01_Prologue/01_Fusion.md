@@ -8,11 +8,6 @@ repetitive micromanagement tasks, such as:
 - Migrating package states.
 - Handling autoloadable code.
 
-## On This Page
-
-- [Architecture](#architecture)
-- [Integration](#integration)
-
 ## Architecture
 
 The architectural approach is partly based on graph theory, where everything is an

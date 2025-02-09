@@ -4,14 +4,6 @@ Internally, the metadata representing and describing the package consists of a
 monolithic data structure with sequential and associative entries. This page 
 explains the schema of the `structure` part of these entries.
 
-## On This Page
-
-- [Sources](#sources)
-- [Cache](#cache)
-- [Namespaces](#namespaces)
-- [Extensions](#extensions)
-- [States](#states)
-
 ## Sources
 
 The `sources` entry contains required packages represented by external inline 
