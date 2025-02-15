@@ -6,9 +6,6 @@ executable.
 
 ## Environment
 
-> Due to a PHP8 bug, this installation type doesn't work on Windows. Consider 
-> using the [Docker installation](/02_Installation/02_Docker.md) instead.
-
 Fusion requires at least PHP `8.1.0` to run. Check the installed version on 
 your system by executing the following command in your terminal:
 
@@ -55,17 +52,17 @@ execute build id
 
 image
 image internal metas
-[=| valvoid/fusion | 1.0.0
+[=| valvoid/fusion | 1.0.2
 
 build
 build external metas
 ...
-[+| valvoid/fusion | 1.0.0
+[+| valvoid/fusion | 1.0.2
 
 categorize
 categorize metas efficiently
 recycle:
-[=| valvoid/fusion | 1.0.0
+[=| valvoid/fusion | 1.0.2
 
 download
 cache external packages
@@ -75,15 +72,15 @@ cache internal packages
 
 extend
 refresh cached extension files
-[=| valvoid/fusion | 1.0.0
+[=| valvoid/fusion | 1.0.2
 
 inflate
 inflate current packages
-[=| valvoid/fusion | 1.0.0
+[=| valvoid/fusion | 1.0.2
 
 register
 register internal packages
-[=| valvoid/fusion | 1.0.0
+[=| valvoid/fusion | 1.0.2
 
 snap
 persist implication and references
@@ -105,7 +102,7 @@ As the output above shows, the group starts with the `image` helper task,
 which is responsible for `internal` metadata files inside the root directory. 
 Once both tasks are complete, the `categorize` helper task evaluates the 
 results and, in this case, chooses to `recycle` the same 
-`valvoid/fusion | 1.0.0` package.
+`valvoid/fusion | 1.0.2` package.
 
 Since you already have the latest Fusion version, the `extend`, `inflate`, 
 and `register` tasks regenerate the local package cache.
@@ -154,6 +151,30 @@ symbolic link:
 ```
 sudo ln -s $PWD/fusion /usr/local/bin/fusion
 ```
+
+### Windows
+
+First, ensure that the required `C:\bin` directory exists by running the 
+following PowerShell command:
+
+```
+New-Item -Path "C:\bin" -ItemType Directory -Force
+```
+
+Next, navigate to the root of the extracted Fusion folder and create from 
+there a batch file inside the `C:\bin` directory:
+
+```
+Set-Content -Path "C:\bin\fusion.bat" -Value "@php $PWD\fusion %*"
+```
+
+Finally, add the directory `C:\bin` to the `Path` variable:
+
+- Open the Start menu, search for "Environment Variables," and select "Edit the system environment variables."
+- In the "System Properties" window, click on "Environment Variables."
+- Under "System variables," find and select the `Path` variable, then click "Edit."
+- Click "New" and add `C:\bin` to the list, then click "OK" to apply the changes.
+- Restart your PowerShell session for the changes to take effect.
 
 ## Interaction
 
