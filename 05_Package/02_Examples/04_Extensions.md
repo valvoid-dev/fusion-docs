@@ -2,7 +2,7 @@
 
 This page explains [extensions](/05_Package/01_Schema/03_Structure.md#extensions) 
 by building upon the [dependencies example](/05_Package/02_Examples/03_Dependencies.md).
-For the complete result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/php/package).
+For the complete result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/package).
 Note that this repository contains content for other examples as well, as the
 documentation uses a single package for all examples.
 

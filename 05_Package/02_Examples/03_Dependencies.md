@@ -2,7 +2,7 @@
 
 This page explains [dependencies (sources)](/05_Package/01_Schema/03_Structure.md#sources) 
 by building upon the [environments example](/05_Package/02_Examples/02_Environments.md).
-For the complete result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/php/package).
+For the complete result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/package).
 Note that this repository contains content for other examples as well, as the
 documentation uses a single package for all examples.
 

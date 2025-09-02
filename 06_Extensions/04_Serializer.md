@@ -3,7 +3,7 @@
 This page explains the basic steps for creating a custom log serializer that extends Fusion.
 The example builds on the [basic extender package example](/06_Extensions/01_Package.md),
 so it assumes that you have already implemented that setup. For the complete result
-of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/php/package).
+of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/package).
 Note that this repository contains content for other examples as well, as the
 documentation uses a single package for all examples.
 

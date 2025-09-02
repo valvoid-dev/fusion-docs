@@ -1,6 +1,6 @@
 # Fusion Docs
 
-This repository is the separated documentation for the [Fusion PHP package manager](https://gitlab.com/valvoid/fusion/php/code). 
+This repository is the separated documentation for the [Fusion PHP package manager](https://gitlab.com/valvoid/fusion/code). 
 For a user-friendly, rendered version of this documentation, visit the [detail page](https://valvoid.com/registry/packages/1/fusion/docs) 
 of the package.
 

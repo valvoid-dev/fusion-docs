@@ -1,7 +1,7 @@
 # Basic Package Example
 
 This page explains the basic steps for creating a new package. For the complete 
-result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/php/package).
+result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/package).
 Note that this repository contains content for other examples as well, as the 
 documentation uses a single package for all examples.
 

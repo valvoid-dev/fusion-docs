@@ -2,7 +2,7 @@
 
 This page explains [lifecycle](/05_Package/01_Schema/06_Lifecycle.md) by building 
 upon the [extensions example](/05_Package/02_Examples/04_Extensions.md).
-For the complete result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/php/package).
+For the complete result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/package).
 Note that this repository contains content for other examples as well, as the
 documentation uses a single package for all examples.
 

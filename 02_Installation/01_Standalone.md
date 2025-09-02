@@ -24,7 +24,7 @@ php -m
 
 ## Package
 
-Download an archive of the [latest release from GitLab](https://gitlab.com/valvoid/fusion/php/code/-/releases) 
+Download an archive of the [latest release from GitLab](https://gitlab.com/valvoid/fusion/code/-/releases) 
 to a location of your choice. Extract it there and rename the folder to 
 "fusion." In the root directory of the extracted folder, you will find the 
 "fusion" file, which serves as the default entry point for any interaction 

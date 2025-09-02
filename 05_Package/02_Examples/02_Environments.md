@@ -2,7 +2,7 @@
 
 This page explains the steps for developing the [basic example](/05_Package/02_Examples/01_Basic.md) 
 package across multiple environments using Git and GitLab. For the complete
-result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/php/package).
+result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/package).
 Note that this repository contains content for other examples as well, as the
 documentation uses a single package for all examples.
 
