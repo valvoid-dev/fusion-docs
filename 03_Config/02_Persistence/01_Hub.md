@@ -100,7 +100,7 @@ return [
 The hub processes these tokens in reverse order, using the deepest tokens first
 and exchanging them if they are invalid.
 
-For example, the source `gitlab.com/valvoid/fusion/'php/'code/1.0.0` would match 
+For example, the source `gitlab.com/valvoid/fusion/'code/1.0.0` would match 
 the following tokens in this pseudo config:
 
 - `glpat-oRaiG...`

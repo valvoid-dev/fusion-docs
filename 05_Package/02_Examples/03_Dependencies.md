@@ -21,7 +21,7 @@ Let's make this example link itself. Modify the content in the production file
     "id": "valvoid/package",
     "version": "0.1.0",
     "structure": {
-        "gitlab.com/valvoid/'fusion/'php": "package/==1.0.0-dev:main",
+        "gitlab.com/valvoid/'fusion": "package/==1.0.0-dev:main",
         "/cache": "cache"
     },
     "environment": {
@@ -39,7 +39,7 @@ forward slash. Additionally, in order to explain as much as possible in this
 example, the source is built as follows:
 
 - The source starts with the [`gitlab.com` API](/05_Package/01_Schema/03_Structure.md#api).
-- The superset [`/valvoid/'fusion/'php/package` path](/05_Package/01_Schema/03_Structure.md#path),
+- The superset [`/valvoid/'fusion/package` path](/05_Package/01_Schema/03_Structure.md#path),
   which represents the package identifier `valvoid/package` without the segments
   with the single-quote prefix `'`.
 - The [`==1.0.0-dev:main` offset reference](/05_Package/01_Schema/03_Structure.md#reference) 
@@ -66,12 +66,10 @@ return [
             // path
             "valvoid" => [
                 "'fusion" => [
-                    "'php" => [
-                        "package" =>
+                    "package" =>
 
-                            // reference
-                            null
-                    ]
+                        // reference
+                        null
                 ]
             ]
         ]
@@ -84,12 +82,12 @@ source is completely segmented. This is how both directory and source entries
 appear during the overlay process. The reset value `null` must be the 
 last segment. Otherwise, the parser creates two different source entries. 
 
-For example, if you attempt to reset the source at the `'php` segment, the 
+For example, if you attempt to reset the source at the `'fusion` segment, the 
 value would look like this:
 
 ```php
 // ...
-"'php" => [
+"'fusion" => [
     "package" => "==1.0.0-dev:main",
     null
 ]
@@ -124,8 +122,8 @@ content in the production file `fusion.json` as follows:
     "structure": {
         "/cache": "cache",
         "gitlab.com/valvoid": {
-            "'fusion/'php/": "package/1.0.0-dev:main",
-            "/dependencies": "fusion/'php/'code/1.0.0"
+            "'fusion": "package/1.0.0-dev:main",
+            "/dependencies": "fusion/'code/1.0.0"
         }
     },
     "environment": {
@@ -151,7 +149,7 @@ production file `fusion.json` as follows:
     "id": "valvoid/package",
     "version": "0.1.0",
     "structure": {
-        "gitlab.com/valvoid/'fusion/'php": "package/==1.0.0-dev:main",
+        "gitlab.com/valvoid/'fusion": "package/==1.0.0-dev:main",
         "/cache": "cache",
         "/dependencies": [
             "valvoid.com/valvoid/fusion/1.0.0"

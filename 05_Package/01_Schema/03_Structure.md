@@ -42,8 +42,8 @@ $metadata["structure"]["sources"] = [
     "/dependencies" => [
     
         // exclude non-ID segments
-        // 'php/'code
-        "gitlab.com/valvoid/fusion/'php/'code/1.0.0"
+        // 'code
+        "gitlab.com/valvoid/fusion/'code/1.0.0"
         
         // more nth sources ...
     ]

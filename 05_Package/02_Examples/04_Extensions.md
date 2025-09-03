@@ -18,7 +18,7 @@ production file `fusion.json` as follows:
     "id": "valvoid/package",
     "version": "0.1.0",
     "structure": {
-        "gitlab.com/valvoid/'fusion/'php": "package/==1.0.0-dev:main",
+        "gitlab.com/valvoid/'fusion": "package/==1.0.0-dev:main",
         "/cache": "cache",
         "/extensions/config": "extension",
         "/dependencies": [
