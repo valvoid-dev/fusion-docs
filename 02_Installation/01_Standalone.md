@@ -1,7 +1,7 @@
 # Standalone Installation
 
 This page explains the steps to install Fusion as a standalone tool, which 
-includes downloading it as a PHP package and setting it up as a system-wide 
+includes downloading it as a PHP package and setting it up as a user-wide 
 executable.
 
 ## Environment
