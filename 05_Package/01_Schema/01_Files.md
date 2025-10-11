@@ -31,9 +31,9 @@ files where they intersect and has the following limitations:
 
 - No static production entries:
   - The [`id` primitive](/05_Package/01_Schema/02_Primitive.md#id)
-  - The [`cache` directory](/05_Package/01_Schema/03_Structure.md#cache)
-- No nested sources overlapping with other metadata files
-- Nullable self-dependency
+  - The [`state` directory](/05_Package/01_Schema/03_Structure.md#state-directory-indicator)
+- No [nested dependencies](/05_Package/01_Schema/03_Structure.md#nested-dependencies) overlapping with other metadata files
+- Nullable [self-dependency](/05_Package/01_Schema/03_Structure.md#recursive-self-dependency)
 
 > When building a standalone package, you can add a self-dependency for 
 > convenient recursive updates, so the user does not have to specify the source 
@@ -61,9 +61,9 @@ production metadata files where they intersect and has the following limitations
 
 - No static production entries:
     - The [`id` primitive](/05_Package/01_Schema/02_Primitive.md#id)
-    - The [`cache` directory](/05_Package/01_Schema/03_Structure.md#cache)
-- No nested sources overlapping with other metadata files
-- Nullable self-dependency
+    - The [`state` directory](/05_Package/01_Schema/03_Structure.md#state-directory-indicator)
+- No [nested dependencies](/05_Package/01_Schema/03_Structure.md#nested-dependencies) overlapping with other metadata files
+- Nullable [self-dependency](/05_Package/01_Schema/03_Structure.md#recursive-self-dependency)
 
 ## Production Metadata File
 
@@ -74,7 +74,7 @@ at least the following entries:
 
 - All the [primitives](/05_Package/01_Schema/02_Primitive.md) 
 - The required [environment](/05_Package/01_Schema/04_Environment.md)
-- The [`cache` directory](/05_Package/01_Schema/03_Structure.md#cache)
+- The [`state` directory](/05_Package/01_Schema/03_Structure.md#state-directory-indicator)
 
 ```json
 {
