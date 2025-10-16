@@ -1,8 +1,4 @@
-# Primitive Schema
-
-Internally, the metadata representing and describing the package consists of a 
-monolithic data structure with sequential and associative entries. This page 
-explains the schema of the primitive part of these entries.
+# Primitive Metadata Entries
 
 ## ID
 
@@ -10,8 +6,10 @@ The `id` entry contains the identifier of the package. It typically consists of
 an optional group name, a forward slash separator, and the required package name, 
 formatted like this:
 
-```php
-$metadata["id"] = "valvoid/fusion";
+```json
+{
+    "id": "valvoid/fusion"
+}
 ```
 
 However, the example above is only a subset of the following criteria:
@@ -29,8 +27,18 @@ However, the example above is only a subset of the following criteria:
 The `name` entry contains the name of the package. A short, descriptive label 
 for the package, such as:
 
+```json
+{
+    "name": "Fusion"
+}
+```
+
+Overridable in optional metadata:
+
 ```php
-$metadata["name"] = "Fusion";
+return [
+    "name" => "Fusion"
+];
 ```
 
 ## Description
@@ -38,8 +46,18 @@ $metadata["name"] = "Fusion";
 The `description` entry contains a detailed explanation of the package. A 
 summary of the package's purpose and functionality, such as:
 
+```json
+{
+    "description": "A package manager for PHP-based projects."
+}
+```
+
+Overridable in optional metadata:
+
 ```php
-$metadata["description"] = "A package manager for PHP-based projects.";
+return [
+    "description" => "A package manager for PHP-based projects."
+];
 ```
 
 ## Version
@@ -48,8 +66,18 @@ The `version` entry contains the semantic version of the package. It typically
 includes only the required "major", "minor", and "patch" components, formatted as 
 follows:
 
+```json
+{
+    "version": "1.0.0"
+}
+```
+
+Overridable in optional metadata:
+
 ```php
-$metadata["version"] = "1.0.0";
+return [
+    "version" => "1.0.0"
+];
 ```
 
 In accordance with the [Semantic Versioning Specification 2.0.0](https://semver.org/), the value 
