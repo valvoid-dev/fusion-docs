@@ -1,4 +1,4 @@
-# Package Metadata Files
+# Metadata Files
 
 A package can be described by up to three environment-specific metadata 
 files in its root directory. In addition to separating metadata by 
@@ -31,7 +31,7 @@ files where they intersect and has the following limitations:
 
 - No static production entries:
   - The [`id` primitive](/05_Package/01_Schema/02_Primitive.md#id)
-  - The [`state` directory](/05_Package/01_Schema/03_Structure.md#state-directory-indicator)
+  - The [`stateful` directory](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
 - No [nested dependencies](/05_Package/01_Schema/03_Structure.md#nested-dependencies) overlapping with other metadata files
 - Nullable [self-dependency](/05_Package/01_Schema/03_Structure.md#recursive-self-dependency)
 
@@ -61,7 +61,7 @@ production metadata files where they intersect and has the following limitations
 
 - No static production entries:
     - The [`id` primitive](/05_Package/01_Schema/02_Primitive.md#id)
-    - The [`state` directory](/05_Package/01_Schema/03_Structure.md#state-directory-indicator)
+    - The [`stateful` directory](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
 - No [nested dependencies](/05_Package/01_Schema/03_Structure.md#nested-dependencies) overlapping with other metadata files
 - Nullable [self-dependency](/05_Package/01_Schema/03_Structure.md#recursive-self-dependency)
 
@@ -74,7 +74,7 @@ at least the following entries:
 
 - All the [primitives](/05_Package/01_Schema/02_Primitive.md) 
 - The required [environment](/05_Package/01_Schema/04_Environment.md)
-- The [`state` directory](/05_Package/01_Schema/03_Structure.md#state-directory-indicator)
+- The [`stateful` directory](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
 
 ```json
 {
@@ -83,7 +83,7 @@ at least the following entries:
     "id": "valvoid/box",
     "version": "1.0.1",
     "structure":  {
-        "/cache": "cache"
+        "/state": "stateful"
     },
     "environment": {
         "php": {
