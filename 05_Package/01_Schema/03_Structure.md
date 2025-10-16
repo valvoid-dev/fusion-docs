@@ -1,109 +1,101 @@
-# Structure Schema
+# Metadata Structure
 
-Internally, the metadata representing and describing the package consists of a
-monolithic data structure with sequential and associative entries. This page 
-explains the schema of the `structure` part of these entries.
+Via the required `structure` wrapper, you expose your package directories 
+to Fusion and users by marking them with their paths. Each path is relative to 
+the package root, begins with a leading `/`, can include multiple segments 
+separated by `/`, and maps to values explained in the following sections:
 
-## Sources
+> Paths can map to existing directories or ones Fusion will generate. Do not 
+> create empty directories manually.
 
-The `sources` entry contains required packages represented by external inline 
-sources, consisting of segments separated by forward slashes, and directories 
-indicating where to save them.
+## Stateful Directory Indicator
 
-By default, the value is an empty array, or, for example, a package like Fusion 
-may contain a recursive entry to maintain itself, such as:
+The only required `structure` entry is the `stateful` directory indicator. It 
+specifies a custom path inside your package where Fusion stores stateful files:
 
-```php
-$metadata["structure"]["sources"] = [
-
-    // empty
-    // recursive root directory
-    // location inside structure
-    // override itself
-    "" => [
-    
-        // normalized array of entries
-        // in this case
-        // recursive root is only one entry
-        "valvoid.com/valvoid/fusion/1.0.0"
-        
-        // no other sources ...
-    ]
-];
+```json
+{
+    "structure": {
+        "/path": "stateful"
+    }
+}
 ```
 
-In addition to recursive entry, the value may contain nested entries, such as:
+Stateful files are data generated during task execution that reflect the current 
+state of the package rather than its static source files. Depending on the 
+task, the package's position in the dependency graph, and the environment-specific metadata files, 
+Fusion regenerates all or a subset of the following files each time it manages 
+the package.
 
-```php
-$metadata["structure"]["sources"] = [
+Requireable files returning datasets in each package individually:
 
-    // nested relative to root directory
-    // location inside structure
-    "/dependencies" => [
-    
-        // exclude non-ID segments
-        // 'code
-        "gitlab.com/valvoid/fusion/'code/1.0.0"
-        
-        // more nth sources ...
-    ]
-];
-```
+- `asap.php`: [pre-loadable code](/05_Package/01_Schema/05_Code.md#asap) registry
+- `lazy.php`: [on-demand loadable code](/05_Package/01_Schema/05_Code.md#lazy) registry
+- `prefixes.php`: on-demand namespace prefixes of all packages
+- `extensions.php`: mapped [extension](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator) dirs
 
-### Directory
+Additional root package files:
 
-As shown in the examples above, the associative array key directory has the 
-following properties:
+- `PrefixAutoloader.php`: prebuilt autoloader
+- `snapshot.local.json`: local dependency versions
+- `snapshot.dev.json`: shared dependency versions
+- `snapshot.json`: production dependency versions
 
-- Relative to own package root directory.
-- Points to an array value containing one or more sources.
-- Is an empty recursive `""` or a nested directory like `/dependencies` that starts 
-  with a forward slash.
-  
-### API
+## Dependency Source
 
-The first separated segment of each source corresponds to one of the 
-configured [hub APIs](/03_Config/01_Schema/07_Hub.md):
+Packages usually depend on other packages to reuse existing logic. To let 
+Fusion resolve and download such dependencies for your package, define 
+their source locations in the metadata `structure` as a sequence of segments 
+separated by `/`.
 
-- `valvoid.com`
+> As an example of a typical sequence of segments, we use Fusion's own source 
+> `valvoid.com/valvoid/fusion/1.1.0`, available on the [package's detail page](https://valvoid.com/registry/packages/1/fusion-php-package-manager).
+
+### Leading API Segment
+
+The first segment of a source identifies which of the configured [hub APIs](/03_Config/01_Schema/07_Hub.md) 
+to use:
+
+- `valvoid.com`: our example source
 - `gitlab.com`
 - `github.com`
 - `bitbucket.org`
 - `git`
 - `dir`
 
-### Path
+### Wrapped Path Segments
 
-The source segments in the middle, between the first API segment and the last 
-reference segment, represent the path to the package on the external host, which, 
-depending on the platform, may include a naming convention such as package, 
-organization/project, project, or whatever identifier.
+The segments between the leading API segment and the trailing reference 
+segment define the path to the package on the external host, which, depending 
+on the platform, may represent various naming conventions such as package, 
+organization/project, project, or another type of identifier.
 
-Additionally, the path segments also serve as the [package identifier](/05_Package/01_Schema/02_Primitive.md#id)
-segments. In the case of a superset path, non-identifier segments are excluded
-by the single quote `'` character prefix. As shown in the second example above,
-this approach can also apply to a local machine filesystem with non-canonical 
-segments, such as:
+> In addition to the external platform identifier, the path segments also 
+> serve as the [package identifier](/05_Package/01_Schema/02_Primitive.md#id)
+> segments in the metadata, and therefore must match them.
+
+As in our example source, the path segments `valvoid/fusion` correspond to 
+the default Valvoid API identifier:
 
 ```php
-$metadata["structure"]["sources"] = [
-
-    // nested relative to root directory
-    // location inside structure
-    "/dependencies" => [
-    
-        // git API root starts at projects parent dir 
-        // then two parent dirs up to dev
-        // exclude non-ID segments
-        // '../'../'dev
-        "git/'../'../'dev/valvoid/fusion/1.0.0"
-        
-        // more nth sources ...
-    ]
-];
+$identifier = urlencode("valvoid/fusion");
+$url = "https://api.valvoid.com/v1/registry/$identifier/1.1.0/fusion.json";
 ```
 
-### Reference
+And the metadata package identifier it returns:
+
+```json
+{
+    "id": "valvoid/fusion"
+}
+```
+
+In the case of a superset path, non-identifier segments are excluded
+by the single quote `'` character prefix. For example, Fusion also has a 
+GitLab repository illustrating a superset path: 
+`gitlab.com/valvoid/fusion/'code`
+
+### Trailing Reference Segment
 
 The last source segment is a logical expression that the required package versions 
 must satisfy. In addition to the [semantic version](/05_Package/01_Schema/02_Primitive.md#version), the expression may consist of 
@@ -116,152 +108,220 @@ the following parts:
 - One of the signs as prefix before the version:
     - `!=` not equal.
     - `==` equal.
-    - `>=` bigger than or equal.
+    - `>=` greater than or equal.
     - `<=` less than or equal.
-    - `>` bigger than.
+    - `>` greater than.
     - `<` less than.
 
-In the first example above, Fusion requires itself by the `1.0.0` reference. This 
-is shorthand for `>=1.0.0 && <2.0.0`, indicating that the package version must
-be at least `1.0.0` but less than `2.0.0`.
+In our example source, the trailing segment `1.1.0` covers all production 
+versions without breaking changes and is shorthand for `>=1.1.0 && <2.0.0` 
+(`valvoid.com/valvoid/fusion/>=1.1.0 && <2.0.0`), meaning versions must be 
+at least `1.1.0` but less than `2.0.0`. Production here refers to semantic 
+versions without a release part (for example, `1.1.0-alpha`), which Fusion 
+ignores by default if not explicitly defined.
 
-In the case where the source points to a VCS repository, the reference segment 
-may consist of a version tag name prefix indicator, such as `v1.2.3`, or an 
-offset, such as:
+> Since a semantic version by itself already implies a range, signless 
+> semantic version references are used as shorthand range expressions for 
+> all versions without breaking changes.
 
-- `==v1.2.3-dev:main` branch.
-  - The explicit semantic "release" part `-dev` unlocks non-production versions. 
-- `==v1.2.3:541bae1712ad746fecc67b633ae4e1f2de73851e` commit.
-- `==v1.2.3+23453:v1.0.0` tag.
+> Fusion ignores by default the release part if not explicitly defined.
 
-An absolute non-existing internal usage pseudo version followed by a real 
-existing reference. A more complex example of the path example could therefore 
-be as follows:
+If a source, such as Fusion's GitLab `gitlab.com/valvoid/fusion/'code`, 
+points to a VCS repository, the trailing reference segment may need to be more 
+flexible, allowing a version tag prefix, such as `v1.2.3`, or an offset, 
+such as:
+
+- `==v1.1.3-dev:main`: branch (head commit)
+- `==1.2.3:541bae1712ad746fecc67b633ae4e1f2de73851e`: commit
+- `==v1.2.3+23453:v1.0.0`: tag
+
+> Fake offset versions must be prefixed with `==` and use `:` to 
+> specify a VCS reference.
+
+### Nested Dependencies
+
+Once a source is defined, besides specifying the external location, it also 
+serves as a directory-type indicator marking a custom `dependencies` directory
+inside your package, such as:
+
+```json
+{
+    "structure": {
+        "/dependencies": [
+            "valvoid.com/valvoid/fusion/1.1.0"
+        ]
+    }
+}
+```
+
+Inside the marked directory, Fusion normalizes the dependency graph by using 
+package identifiers as subdirectories. This approach keeps the structure 
+user-readable (if you need to check a dependency in your package) and avoids 
+conflicts, since a path can contain multiple sources and dependencies can have 
+their own dependencies.
+
+For example, our source would result in the subdirectory 
+`/dependencies/valvoid/fusion`, and if we add another source such as the [Box - PHP DI Container](https://valvoid.com/registry/packages/104/box-php-dependency-injection-container),
+whether added directly or as a nested dependency from Fusion, the directory 
+structure would be:
+
+- `/dependencies/valvoid`
+  - `/box`
+  - `/fusion`
+
+The normalized directory is also shareable between scoped metadata files. For 
+example, the structure is the same whether Box is specified in the shared 
+`fusion.dev.php` or local `fusion.local.php` metadata:
 
 ```php
-$metadata["structure"]["sources"] = [
-
-    // nested relative to root directory
-    // location inside structure
-    "/dependencies" => [
-    
-        // git API root starts at projects parent dir 
-        // then two parent dirs up to dev
-        // exclude non-ID segments
-        // '../'../'dev
-        "git/'../'../'dev/example/package/basic/" .
-        
-            // production only
-            "!=v1.0.0 || " . 
-            
-            // illogical && condition
-            "(v1.0.3 && ==v1.2.3:541bae1712ad746fecc67b633ae4e1f2de73851e) || ". 
-            
-            // get all >=v1.0.0-dev && <2.0.0
-            "v1.0.0-dev"
-        
-        // more nth sources ...
+return [
+    "structure" => [
+        "/dependencies" => [
+            "valvoid.com/valvoid/box/1.0.0"
+        ]
     ]
 ];
 ```
 
-Due to the last pattern `v1.0.0-dev`, the following tag references would be 
-satisfiable:
+> Metadata files cannot contain the same source, but they can share the 
+> same path.
 
-- `v1.34.2`
-- `v1.34.2-whatever+23453`
-- `v1.0.0+23453`
-- `v1.0.0-dev`
+### Recursive Self-Dependency
 
-## Cache
+Since Fusion also manages root packages, you can declare a nice-to-have 
+dependency on your own package, as shown in the metadata of our example source:
 
-The `cache` entry contains a directory where Fusion stores generated content, 
-such as:
+```json
+{
+    "structure": {
+        "valvoid.com/valvoid": "fusion/1.1.0"
+    }
+}
+```
+
+The missing path makes this source different from nested dependencies. It 
+points to the package root, making the `source` argument optional when 
+updating a root package, such as Fusion:
+
+```
+fusion build
+```
+
+Otherwise, you would need to run:
+
+```
+fusion build build.source=valvoid.com/valvoid/fusion/1.1.0
+```
+
+> This type of source acts as a default usability fallback for missing input. 
+> It does not apply if a source is explicitly provided by the user, or if the 
+> package is nested within another project where the parent package already 
+> defines the source.
+
+In shared or local development, you typically do not want the package to update 
+automatically to a production version. You can prevent this by setting the 
+recursive dependency to `null` in the optional `fusion.local.php` or 
+`fusion.dev.php` metadata, as shown in our example (GitLab repo):
 
 ```php
-$metadata["structure"]["cache"] = [
-    
-    // normalized array value
-    // actually only one directory
-    "/cache"
+return [
+    "structure" => [
+        "valvoid.com/valvoid/fusion" => null
+    ]
 ];
 ```
 
-As the example shows, the directory has the following properties:
+### Structure Segmentation
 
-- Relative to own package root directory.
-- Starts with a forward slash.
+All metadata files are optimized for user-friendly input. Paths and sources 
+can be broken into segments to reduce redundancy and make configuration 
+easier. For example, using the sources from our previous examples, you can 
+write:
 
-## Namespaces
+```json
+{
+    "structure": {
+        "valvoid.com/valvoid": {
+            "/dependencies": [
+                "fusion/1.1.0",
+                "box/1.0.0"
+            ]
+        }
+    }
+}
+```
 
-The `namespaces` entry contains custom namespace-related code structures 
-maintained by the [inflate task](/03_Config/01_Schema/03_Build.md#inflate). 
-By default, the value is an empty array. The inflate task stores all 
-[identified code](/05_Package/01_Schema/05_Code.md) in the common `loadable` 
-cache subdirectory because the package identifier segments are always a subset 
-of the namespace segments. An explicit entry changes/extends this behavior. 
+> Path segments start with `/` and must be used as keys. Source segments do 
+> not start with `/` and can appear as either keys or values. If a source is 
+> split into segments, its key can begin anywhere in the structure, but the 
+> final part must always be the source value.
 
-For example, Fusion publishes along with the code its own inflated production 
-registry for out-of-the-box usage and therefore separates its test code in the 
-[development file](/05_Package/01_Schema/01_Files.md#development) as follows:
+## Extendable Directory Indicator
+
+The optional `extendable` directory indicator marks a path inside your 
+package that can be extended through Fusion's built-in extension logic:
+
+```json
+{
+    "structure": {
+        "/path": "extendable"
+    }
+}
+```
+
+> The directory must not exist if your package has no default content.
+
+A parent package can map its own directory to this internal path as a reference:
+
+```json
+{
+    "structure": {
+        "/custom": ":your/package/identifier/path"
+    }
+}
+```
+
+> The mapping starts with `:` followed by the package identifier and ends with
+the extendable path inside the package.
+
+Mappings are stored in the stateful `extensions.php` file, listing absolute 
+directories of all extenders. Array keys indicate package positions in the 
+dependency graph, in top-down order:
 
 ```php
-$metadata["structure"]["namespaces"] = [
+return [
+    "/path" => [
 
-    // cache test code with namespace prefix
-    // in /cache/loadable/tests subdirectory 
-    "Valvoid\\Fusion\\Tests" => "/tests"
+        // dependency of the root package
+        // extends your package
+        2 => "/absolute/extender/dir",
+
+        // root package
+        // has "2" as dependency and also extends your package
+        7 => "/other/extender/dir"
+    ]
 ];
 ```
 
-As the example shows, this description instructs the inflate task to extract 
-the code with the namespace prefix `Valvoid\Fusion\Tests` into the separate 
-subdirectory `/tests`.
+> The mapped directory is only a reference. The extended package must iterate 
+> over or process the linked directory. Fusion does not automatically inject 
+> its contents.
 
-## Extensions
+## Mutable Directory Indicator
 
-The `extensions` entry contains directories for customization. By default, it's 
-an empty array, but in some cases, like Fusion, it can include directories such as:
+Fusion recycles existing packages when building a new external package state. 
+The optional `mutable` directory indicator marks non-recyclable content in your 
+package, for example files generated by a lifecycle callback, that must be 
+copied from the new state into the existing package each time:
 
-```php
-$metadata["structure"]["extensions"] = [
-
-    // relative to root
-    // leading forward slash
-    "/extensions/config",
-    "/extensions/src"
-    
-    // nth ...
-];
+```json
+{
+    "structure": {
+        "/path": "mutable"
+    }
+}
 ```
 
-As the example shows, each directory has the following properties:
-
-- Relative to own package root directory.
-- Starts with a forward slash.
-
-## States
-
-The `states` array entry may contain directories with mutable content that extend the 
-default behavior, where the [shift task](/03_Config/01_Schema/03_Build.md#shift) only recycles the `cache` folder.
-
-For example, a website package might update its `public` directory via the 
-[copy lifecycle callback](/05_Package/01_Schema/06_Lifecycle.md#copy) due to a new 
-dependency, and instruct Fusion to recycle this directory from the new state 
-prebuilt in the cache, as follows:
-
-```php
-$metadata["structure"]["states"] = [
-
-    // relative to root
-    // leading forward slash
-    "/public"
-    
-    // nth ...
-];
-```
-
-As the example shows, each directory has the following properties:
-
-- Relative to own package root directory.
-- Starts with a forward slash.
+> Use `mutable` for content that cannot be reused across package states. Fusion 
+> ensures the latest version is injected into the recycled package during the 
+> build process.
