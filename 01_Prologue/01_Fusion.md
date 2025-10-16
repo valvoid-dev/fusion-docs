@@ -47,7 +47,7 @@ for lazy and ASAP (as soon as possible) loading.
 - The lazy file contains OOP (Object-Oriented Programming) code for autoloading on demand.
 - The ASAP file contains preloadable procedural code.
 
-These files are stored in a [custom cache directory](/05_Package/01_Schema/03_Structure.md#cache)
+These files are stored in a [custom state directory](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
 relative to the package root and can be used individually within your package or
 combined into a common autoloader for the root package.
 
@@ -70,13 +70,13 @@ to ensure efficient decision-making.
 
 Fusion builds new versions efficiently by recycling existing packages. To
 instruct the package manager that your package includes a mutable directory built by a
-callback and should be handled individually as new content, set the [state](/05_Package/01_Schema/03_Structure.md#states)
+callback and should be handled individually as new content, set the [mutable](/05_Package/01_Schema/03_Structure.md#mutable-directory-indicator)
 indicator in your metadata.
 
 To allow other packages to extend yours at a special directory using the default
-built-in, out-of-the-box behavior, set the [extension](/05_Package/01_Schema/03_Structure.md#extensions)
+built-in, out-of-the-box behavior, set the [extension](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator)
 indicator in your metadata. Fusion will also generate an extensions file for your
-package, containing the parent package IDs and the order in which they extend it,
+package, containing the parent package dirs and the order in which they extend it,
 in case your package needs to know this.
 
 ## Interface-Based Customization
