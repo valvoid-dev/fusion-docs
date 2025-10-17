@@ -11,7 +11,7 @@ runtime. It overlays the persistence and default layers. For examples, see
 the [terminal](/04_Interaction/01_Terminal.md) and 
 [docker](/04_Interaction/02_Docker.md) interactions.
 
-## Persistence Files Layer
+## Persisted Files Layer
 
 The persistence layer includes default configuration files provided by extender 
 packages, with the user's own `config.json` in the system configuration 
