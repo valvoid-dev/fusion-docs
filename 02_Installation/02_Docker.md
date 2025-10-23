@@ -2,25 +2,18 @@
 
 ## Image
 
-Fusion is built on top of PHP's Alpine Linux with all [standalone installation](/02_Installation/01_Standalone.md) 
-steps in the global directory `/usr/local/lib/fusion` and pushed to the official [Docker 
-Hub repository](https://hub.docker.com/r/valvoid/fusion). To install the `latest` image, use the following command:
+Fusion is available as a Docker image based on PHP Alpine Linux in the official [Docker 
+Hub repository](https://hub.docker.com/r/valvoid/fusion). For non-breaking updates, use the recommended major version tag:
 
 ```
-docker pull valvoid/fusion
+docker pull valvoid/fusion:1
 ```
 
 ## Tags
 
 Each release version is tagged as follows:
 
-- If `latest` release.
-- major
-- major.minor
-- major.minor.patch
-
-For example, to install the initial image, use the following command:
-
-```
-docker pull valvoid/fusion:1.0.0
-```
+- `latest`: Highest semantic version (may include breaking changes)
+- Major: `1`, `2`, etc. (non-breaking updates)
+- Major.Minor: `1.1`, `2.3`, etc.
+- Major.Minor.Patch: `1.1.0`, `2.3.4`, etc.
