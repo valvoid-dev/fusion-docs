@@ -1,13 +1,9 @@
 # Standalone Installation
 
-This page explains the steps to install Fusion as a standalone tool, which 
-includes downloading it as a PHP package and setting it up as a user-wide 
-executable.
-
-## Environment
+## Required Environment
 
 Fusion requires at least PHP `8.1.0` to run. Check the installed version on 
-your system by executing the following command in your terminal:
+your system:
 
 ```
 php -v
@@ -19,172 +15,186 @@ Ensure the required `curl` and recommended `zip` extensions are available:
 php -m
 ```
 
-> If the `zip` extension is missing, Fusion will fall back to using the 
-> pre-built `Phar` extension to handle archives, which is more memory-intensive.
+> If the `zip` extension is missing, Fusion will use the built-in `Phar` 
+> extension to process archives, which uses more memory.
 
-## Package
+## Prebuilt Generic Package
 
-Download an archive of the [latest release from GitLab](https://gitlab.com/valvoid/fusion/code/-/releases) 
-to a location of your choice. Extract it there and rename the folder to 
-"fusion." In the root directory of the extracted folder, you will find the 
-"fusion" file, which serves as the default entry point for any interaction 
-via the command line interface (CLI). In addition to the filename, CLI 
-interaction also requires at least one trailing task name.
+For a system-wide standalone installation from scratch, we use a prebuilt 
+executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc).
 
-Since Fusion is also a package, we can use it recursively to demonstrate CLI 
-interaction. In your terminal, set the working directory to the extracted 
-folder and execute the `fusion` file by passing the `build` task command:
+### Linux Commands
+
+Download the compressed `standalone-build.tar.gz` archive for version `1.1.0`:
 
 ```
-php fusion build
+curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" \
+    -o "$HOME/Downloads/fusion-1.1.0.tar.gz"
 ```
 
-Depending on the latest version, the output should be similar:
+Create the system-wide installation directory:
+
+```
+sudo mkdir -p /opt/valvoid/fusion
+```
+
+Extract the downloaded archive into the installation directory:
+
+```
+sudo tar -zxf "$HOME/Downloads/fusion-1.1.0.tar.gz" \
+    -C /opt/valvoid/fusion
+```
+
+Create a symbolic link to make Fusion globally available:
+
+```
+sudo ln -s /opt/valvoid/fusion/fusion /usr/local/bin/fusion
+```
+
+Verify the installation by checking the version:
+
+```
+fusion -v
+```
+
+The output should be:
 
 ```
  ___ _   _ ___ ___ ___  _  _
 | __| | | / __|_ _/ _ \| \| |
 | _|| |_| \__ \| | (_) | .` |
 |_|  \___/|___/___\___/|_|\_|
-------
-boot via command line interface
-execute build id
 
-image
-image internal metas
-[=| valvoid/fusion | 1.0.2
-
-build
-build external metas
-...
-[+| valvoid/fusion | 1.0.2
-
-categorize
-categorize metas efficiently
-recycle:
-[=| valvoid/fusion | 1.0.2
-
-download
-cache external packages
-
-copy
-cache internal packages
-
-extend
-refresh cached extension files
-[=| valvoid/fusion | 1.0.2
-
-inflate
-inflate current packages
-[=| valvoid/fusion | 1.0.2
-
-register
-register internal packages
-[=| valvoid/fusion | 1.0.2
-
-snap
-persist implication and references
-production:
-
-stack
-stack new state
-
-shift
-shift state
+Fusion - PHP Package Manager
+version 1.1.0
 ```
 
-Internally, each task is a single action object that can be part of a group 
-to handle complex workloads, such as the package manager update triggered above.
+### macOS Commands
 
-The `build` task handles `external` metadata, package info files outside the 
-current project/package root, and requires helper tasks to perform the update. 
-As the output above shows, the group starts with the `image` helper task, 
-which is responsible for `internal` metadata files inside the root directory. 
-Once both tasks are complete, the `categorize` helper task evaluates the 
-results and, in this case, chooses to `recycle` the same 
-`valvoid/fusion | 1.0.2` package.
-
-Since you already have the latest Fusion version, the `extend`, `inflate`, 
-and `register` tasks regenerate the local package cache.
-
-## Global Executable
-
-Usually, your working directory will be inside a project or one of its 
-dependencies, rather than the root of the extracted Fusion folder. Since PHP 
-requires the full path to the script unless you're inside the folder, 
-running Fusion this way can be cumbersome. For example:
+Download the compressed `standalone-build.tar.gz` archive for version `1.1.0`:
 
 ```
-php /whatever/full/path/fusion build
+curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" \
+    -o "$HOME/Downloads/fusion-1.1.0.tar.gz"
 ```
 
-To simplify usage, let's make Fusion globally executable, allowing you to 
-run it from any directory you're currently in, just by its name, such as:
+Create the system-wide installation directory:
 
 ```
-fusion build
+sudo mkdir -p /opt/valvoid/fusion
 ```
 
-Follow the steps that apply to your operating system:
-
-### Linux
-
-In your terminal, navigate to the root of the extracted Fusion folder and 
-create a symbolic link:
+Extract the downloaded archive into the installation directory:
 
 ```
-sudo ln -s $PWD/fusion /usr/local/bin/fusion
+sudo tar -zxf "$HOME/Downloads/fusion-1.1.0.tar.gz" \
+    -C /opt/valvoid/fusion
 ```
 
-### macOS
-
-First, ensure that the required `/usr/local/bin` directory exists by running 
-the following command:
+Ensure the required symbolic link directory exists:
 
 ```
 sudo mkdir -p /usr/local/bin
 ```
 
-Next, navigate to the root of the extracted Fusion folder and create a 
-symbolic link:
+Create a symbolic link to make Fusion globally available:
 
 ```
-sudo ln -s $PWD/fusion /usr/local/bin/fusion
+sudo ln -s /opt/valvoid/fusion/fusion /usr/local/bin/fusion
 ```
 
-### Windows
-
-First, ensure that the required `C:\bin` directory exists by running the 
-following PowerShell command:
+Verify the installation by checking the version:
 
 ```
-New-Item -Path "C:\bin" -ItemType Directory -Force
+fusion -v
 ```
 
-Next, navigate to the root of the extracted Fusion folder and create from 
-there a batch file inside the `C:\bin` directory:
+The output should be:
 
 ```
-Set-Content -Path "C:\bin\fusion.bat" -Value "@php $PWD\fusion %*"
+ ___ _   _ ___ ___ ___  _  _
+| __| | | / __|_ _/ _ \| \| |
+| _|| |_| \__ \| | (_) | .` |
+|_|  \___/|___/___\___/|_|\_|
+
+Fusion - PHP Package Manager
+version 1.1.0
 ```
 
-Finally, add the directory `C:\bin` to the `Path` variable:
+### Windows Commands
 
-- Open the Start menu, search for "Environment Variables," and select "Edit the system environment variables."
-- In the "System Properties" window, click on "Environment Variables."
-- Under "System variables," find and select the `Path` variable, then click "Edit."
-- Click "New" and add `C:\bin` to the list, then click "OK" to apply the changes.
-- Restart your PowerShell session for the changes to take effect.
+Start PowerShell as Administrator and download the compressed 
+`standalone-build.tar.gz` archive for version `1.1.0`:
 
-## Interaction
+```
+Invoke-WebRequest -Uri "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" `
+    -OutFile "$env:USERPROFILE\Downloads\fusion-1.1.0.tar.gz"
+```
 
-Once the setup is complete, let's use Fusion as an example package again. 
-In your terminal, set the working directory to any subdirectory within the 
-extracted package manager folder (not the root directory containing the 
-"fusion" file), then run the build command again:
+Create the system-wide installation directories:
+
+```
+New-Item -ItemType Directory -Force `
+    -Path "C:\Program Files\Valvoid\Fusion","C:\Program Files\Valvoid\bin"
+```
+
+Extract the archive into the installation directory:
+
+```
+tar -xzf "$env:USERPROFILE\Downloads\fusion-1.1.0.tar.gz" `
+    -C "C:\Program Files\Valvoid\Fusion"
+```
+
+Create a launcher batch file:
+
+```
+Set-Content -Encoding UTF8 "C:\Program Files\Valvoid\bin\fusion.bat" `
+    -Value '@echo off`nphp "C:\Program Files\Valvoid\Fusion\fusion" %*'
+```
+
+Add the bin folder to the system `PATH` for all users:
+
+```
+setx /M PATH "C:\Program Files\Valvoid\bin;%PATH%"
+```
+
+> Restart PowerShell for the updated `PATH` to take effect.
+
+Verify the installation by checking the version:
+
+```
+fusion -v
+```
+
+The output should be:
+
+```
+ ___ _   _ ___ ___ ___  _  _
+| __| | | / __|_ _/ _ \| \| |
+| _|| |_| \__ \| | (_) | .` |
+|_|  \___/|___/___\___/|_|\_|
+
+Fusion - PHP Package Manager
+version 1.1.0
+```
+
+## Recursive Update
+
+To update Fusion without breaking changes, run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md).
+For major migrations, see the Migration page in the documentation.
+
+### Linux / macOS Command
+
+Open the terminal in the installation directory and run:
+
+```
+sudo fusion build
+```
+
+### Windows Command
+
+Open PowerShell as Administrator in the installation directory and run:
 
 ```
 fusion build
 ```
-
-The output should be the same as in the [Package](#package) section above.
