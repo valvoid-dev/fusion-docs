@@ -18,7 +18,7 @@ Providing a key-value argument adds a new entry or updates an existing one:
 fusion config hub.apis.valvoid\.com.tokens=AAT-tBrEZ...
 ```
 
-> Escape dots in nested keys using `\.`.
+> Escape dots in keys using `\.`.
 
 ### Remove an Entry
 
