@@ -101,17 +101,17 @@ The last source segment is a logical expression that the required package versio
 must satisfy. In addition to the [semantic version](/05_Package/01_Schema/02_Primitive.md#version), the expression may consist of 
 the following parts:
 
-- The `&&` and `||` operators.
-- The condition brackets `()`.
-- The version tag name `[a-zA-Z]{0,10}` indicator.
-- The offset `:` indicator.
+- The `&&` and `||` operators
+- The condition brackets `()`
+- The version tag name `[a-zA-Z]{0,10}` indicator
+- The offset `:` indicator
 - One of the signs as prefix before the version:
-    - `!=` not equal.
-    - `==` equal.
-    - `>=` greater than or equal.
-    - `<=` less than or equal.
-    - `>` greater than.
-    - `<` less than.
+    - `!=` not equal
+    - `==` equal
+    - `>=` greater than or equal
+    - `<=` less than or equal
+    - `>` greater than
+    - `<` less than
 
 In our example source, the trailing segment `1.1.0` covers all production 
 versions without breaking changes and is shorthand for `>=1.1.0 && <2.0.0` 
