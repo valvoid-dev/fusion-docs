@@ -1,16 +1,16 @@
 # Lifecycle Schema
 
-Internally, the metadata representing and describing the package consists of a
-monolithic data structure with sequential and associative entries. This page 
-explains the schema of the optional `lifecycle` part of these entries.
-
-## Copy
+## Copy Hook
 
 The optional `copy` entry contains a PHP file relative to own package root, 
 starting with a leading forward slash, such as:
 
-```php
-$metadata["lifecycle"]["copy"] = "/lifecycle/copy.php";
+```json
+{
+  "lifecycle": {
+    "copy": "/lifecycle/copy.php"
+  }
+}
 ```
 
 The content of the file is a custom on-copy callback script that is executed by 
@@ -38,13 +38,17 @@ something is done or `false` if nothing is done, such as:
 return true;
 ```
 
-## Download
+## Download Hook
 
 The optional `download` entry contains a PHP file relative to own package root,
 starting with a leading forward slash, such as:
 
-```php
-$metadata["lifecycle"]["download"] = "/lifecycle/download.php";
+```json
+{
+  "lifecycle": {
+    "download": "/lifecycle/download.php"
+  }
+}
 ```
 
 The content of the file is a custom on-download callback script that is executed by
@@ -71,13 +75,17 @@ something is done or `false` if nothing is done, such as:
 return true;
 ```
 
-## Install
+## Install Hook
 
 The optional `install` entry contains a PHP file relative to own package root,
 starting with a leading forward slash, such as:
 
-```php
-$metadata["lifecycle"]["install"] = "/lifecycle/install.php";
+```json
+{
+  "lifecycle": {
+      "install": "/lifecycle/install.php"
+  }
+}
 ```
 
 The content of the file is a custom on-install callback script that is executed by
@@ -104,13 +112,17 @@ something is done or `false` if nothing is done, such as:
 return true;
 ```
 
-## Update
+## Update Hook
 
 The optional `update` entry contains a PHP file relative to own package root,
 starting with a leading forward slash, such as:
 
-```php
-$metadata["lifecycle"]["update"] = "/lifecycle/update.php";
+```json
+{
+  "lifecycle": {
+      "update": "/lifecycle/update.php"
+  }
+}
 ```
 
 The content of the file is a custom on-update callback script that is executed by
@@ -138,13 +150,17 @@ something is done or `false` if nothing is done, such as:
 return true;
 ```
 
-## Migrate
+## Migrate Hook
 
 The optional `migrate` entry contains a PHP file relative to own package root,
 starting with a leading forward slash, such as:
 
-```php
-$metadata["lifecycle"]["migrate"] = "/lifecycle/migrate.php";
+```json
+{
+  "lifecycle": {
+      "migrate": "/lifecycle/migrate.php"
+  }
+}
 ```
 
 The content of the file is a custom on-migrate callback script that is executed by
@@ -191,13 +207,17 @@ of the following conditions is met:
 - The [semantic version](/05_Package/01_Schema/02_Primitive.md#version) has no major breaking changes.
 - The [extensions](/05_Package/01_Schema/03_Structure.md#extensions) structure is the same.
 
-## Delete
+## Delete Hook
 
 The optional `delete` entry contains a PHP file relative to own package root,
 starting with a leading forward slash, such as:
 
-```php
-$metadata["lifecycle"]["delete"] = "/lifecycle/delete.php";
+```json
+{
+  "lifecycle": {
+      "delete": "/lifecycle/delete.php"
+  }
+}
 ```
 
 The content of the file is a custom on-delete callback script that is executed by
