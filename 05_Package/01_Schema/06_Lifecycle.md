@@ -7,9 +7,9 @@ starting with a leading forward slash, such as:
 
 ```json
 {
-  "lifecycle": {
-    "copy": "/lifecycle/copy.php"
-  }
+    "lifecycle": {
+        "copy": "/lifecycle/copy.php"
+    }
 }
 ```
 
@@ -45,9 +45,9 @@ starting with a leading forward slash, such as:
 
 ```json
 {
-  "lifecycle": {
-    "download": "/lifecycle/download.php"
-  }
+    "lifecycle": {
+        "download": "/lifecycle/download.php"
+    }
 }
 ```
 
@@ -82,9 +82,9 @@ starting with a leading forward slash, such as:
 
 ```json
 {
-  "lifecycle": {
-      "install": "/lifecycle/install.php"
-  }
+    "lifecycle": {
+        "install": "/lifecycle/install.php"
+    }
 }
 ```
 
@@ -119,9 +119,9 @@ starting with a leading forward slash, such as:
 
 ```json
 {
-  "lifecycle": {
-      "update": "/lifecycle/update.php"
-  }
+    "lifecycle": {
+        "update": "/lifecycle/update.php"
+    }
 }
 ```
 
@@ -157,9 +157,9 @@ starting with a leading forward slash, such as:
 
 ```json
 {
-  "lifecycle": {
-      "migrate": "/lifecycle/migrate.php"
-  }
+    "lifecycle": {
+        "migrate": "/lifecycle/migrate.php"
+    }
 }
 ```
 
@@ -214,9 +214,9 @@ starting with a leading forward slash, such as:
 
 ```json
 {
-  "lifecycle": {
-      "delete": "/lifecycle/delete.php"
-  }
+    "lifecycle": {
+        "delete": "/lifecycle/delete.php"
+    }
 }
 ```
 
