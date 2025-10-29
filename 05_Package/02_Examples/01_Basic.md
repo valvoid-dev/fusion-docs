@@ -1,24 +1,25 @@
 # Basic Package Example
 
-This page explains the basic steps for creating a new package. For the complete 
-result of this example, see the [GitLab repository](https://gitlab.com/valvoid/fusion/package).
-Note that this repository contains content for other examples as well, as the 
-documentation uses a single package for all examples.
+## Production Metadata
 
-## Metadata
+To use Fusion in your project, you need at least a [production metadata file](/05_Package/01_Schema/01_Files.md#production-metadata-file)
+at the root directory. 
 
-Select or create an empty directory of your choice. In this directory, create the 
-[production file](/05_Package/01_Schema/01_Files.md#production) `fusion.json` 
-with the following content:
+> Fusion handles every project as a normalized, modular package defined by
+> metadata, whether it is a dependency of another package or a root project like
+> a website.
+
+Because of this requirement, we start by creating the `fusion.json` file in an 
+empty directory of your choice with the following dummy content:
 
 ```json
 {
     "name": "Package",
-    "description": "Basic example package.",
+    "description": "Example package.",
     "id": "valvoid/package",
     "version": "0.1.0",
     "structure": {
-        "/cache": "cache"
+        "/state": "stateful"
     },
     "environment": {
         "php": {
@@ -28,168 +29,117 @@ with the following content:
 }
 ```
 
-Note that, in particular, the inline [logical expression `8.1.0`](/05_Package/01_Schema/04_Environment.md#version) 
-and the [`cache` indicator](/05_Package/01_Schema/03_Structure.md#cache) differ 
-from the schema. This is due to the parsing process. Metadata files are optimized for 
-developer input, while the schema represents the output for the logic. The 
-normalized output data is essential because, as explained in the "Extensions" 
-chapter, the Fusion logic is customizable. 
+This minimal metadata defines all required [primitive](/05_Package/01_Schema/02_Primitive.md), 
+[structure](/05_Package/01_Schema/03_Structure.md), and 
+[environment](/05_Package/01_Schema/04_Environment.md) entries. For now, the 
+[package `id`](/05_Package/01_Schema/02_Primitive.md#id) and 
+[`stateful` directory indicator](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
+are the most relevant, as the next sections build on them.
 
-Therefore, the optimized developer input properties are:
+After this step, our project directory contains:
 
-- The `cache` indicator is always a value of a nested directory key.
-- The directory in general:
-  - Is always an associative key.
-  - Starts with a leading forward slash `/`.
-  - Segments are separated by forward slash.
-  - Relative to the package root.
-- The inline expression [schema examples](/05_Package/01_Schema/04_Environment.md#version) inside paragraphs, such as:
-  - `==8.1.0 || (>=8.2.0 && !=8.2.5)`
-  - `>=8.1.0 && <9.0.0`
+- `fusion.json`
 
-By the way, if your package also has cacheable content, such as logs, you can 
-set the Fusion `cache` to a nested `/cache/fusion` directory and share or recycle 
-the structure. Just customize the directory as needed.
+## Loadable Code
 
-## Code
+Most packages have [loadable code](/05_Package/01_Schema/05_Code.md) files with 
+application logic, which Fusion automatically indexes by `namespace` and 
+package `id` from the metadata.
 
-Actually, the metadata file already represents a processable package, but like in 
-most use cases, let's add some code. In the root directory, create the `/src` 
-directory and within it, create the file `Package.php` with the following 
-[lazy code](/05_Package/01_Schema/05_Code.md#lazy) content:
+> Fusion automatically indexes all code in your package, where individual, 
+> case-insensitive package identifier segments either match or form a prefix 
+> of the namespace segments.
+
+To illustrate this, we create two hello-world-like dummy files, each returning 
+its own code type and using a namespace that corresponds to the dummy package 
+identifier `valvoid/package` defined earlier:
+
+- `Package.php`: [lazy auto-loadable class](/05_Package/01_Schema/05_Code.md#lazy-auto-loadable-code)
+- `util.php`: [preloadable ASAP (as soon as possible) script](/05_Package/01_Schema/05_Code.md#preloadable-asap-code)
+
+For lazy, on-demand code, create a `src` directory in the root of the package, 
+and add a file `Package.php` inside it with the following code:
 
 ```php
-<?php
-
 namespace Valvoid\Package;
 
 class Package
 {
-    public function sayHi(): void
+    public function getCodeType(): string
     {
-        echo "Hi, lazy package here!";
+        return "Lazy";
     }
 }
 ```
 
-For the nested [ASAP code](/05_Package/01_Schema/05_Code.md#asap), create 
-the `/Util` directory within the `/src` directory and within it, create the file 
-`util.php` with the following content:
+For ASAP code, create a `Util` directory inside the previously created `src` 
+directory, and add a file `util.php` inside it with the following content:
 
 ```php
-<?php
+namespace Valvoid\Package\Util;
 
-namespace Valvoid\Package\Util
+function getCodeType(): string
 {
-    function sayHi(): void 
-    {
-        echo "Hi, ASAP package util here!";
-    }
+    return "ASAP";
 }
 ```
 
-## Individual Usage
+Now Fusion can scan our project directory and index the code:
 
-In your terminal, set the working directory to any directory within the package 
-and execute the following [`inflate` command](/04_Interaction/01_Terminal.md#inflate-command):
+- `src`
+  - `Util`
+    - `util.php` 
+  - `Package.php`
+- `fusion.json`
 
-```
-fusion inflate
-```
+## State Directory
 
-After running the command, the `/cache` directory will include the `/loadable` 
-directory, containing the following individual cached files:
-
-`lazy.php` - Lazy code registry:
-
-```php
-<?php
-// Auto-generated by Fusion package manager. 
-// Do not modify.
-return [
-    'Valvoid\Package\Package' => '/src/Package.php',
-];
-```
-
-`asap.php` - As soon as possible (ASAP) code registry:
-
-```php
-<?php
-// Auto-generated by Fusion package manager. 
-// Do not modify.
-return [
-    '/src/Util/util.php',
-];
-```
-
-These files contain individual package code registries and are useful, for 
-example, when setting up internal scripts. To see how this works, create a 
-`script.php` file in the root directory with the following content:
-
-```php
-<?php
-
-use Valvoid\Package\Package;
-
-$asap = require __DIR__ . "/cache/loadable/asap.php";
-$lazy = require __DIR__ . "/cache/loadable/lazy.php";
-
-foreach ($asap as $file)
-    require __DIR__ . $file;
-
-spl_autoload_register(function (string $loadable) use ($lazy)
-{
-    require __DIR__ . $lazy[$loadable];
-});
-
-$package = new Package;
-
-$package->sayHi();
-echo "\n";
-Valvoid\Package\Util\sayHi();
-```
-
-Running this script should output:
-
-```
-Hi, lazy package here!
-Hi, ASAP package util here!
-```
-
-## Common Usage
-
-In your terminal, set the working directory to any directory within the package
-and execute the following [`register` command](/04_Interaction/01_Terminal.md#register-command):
+Earlier, we created dummy metadata with a `stateful` directory indicator. This 
+tells Fusion to store generated data for our package in the `state` directory, 
+which does not exist yet. To generate it, open a terminal in the project root 
+and run the lightweight [`register` command](/04_Interaction/01_Terminal/03_Tasks.md#register-command):
 
 ```
 fusion register
 ```
 
-After running the command, the `/cache` directory will include the `Autoloader.php` 
-file, which contains the inflated code of all packages. This file is useful for 
-integrating the code of multiple packages into a single project, such as a website.
+Once done, the project directory now includes the generated 
+`PrefixAutoloader.php` in the `state` directory, along with other files Fusion 
+creates (not shown here for simplicity):
 
-To see this in action, create a `/public` directory in the root directory, and 
-within it, create an `index.php` file with the following content:
+- `src`
+    - `Util`
+        - `util.php`
+    - `Package.php`
+- `state`
+  - `PrefixAutoloader.php` 
+- `fusion.json`
+
+The generated `PrefixAutoloader.php` is the file you `require` when booting your 
+application. Let's say, in our example, the project is a standalone package we 
+can interact with via the terminal. To boot it, create a `cli.php` file at the 
+root of the project with the following content:
 
 ```php
-<?php
-
 use Valvoid\Package\Package;
 
-require __DIR__ . "/../cache/Autoloader.php";
+require __DIR__ . "/state/PrefixAutoloader.php";
 
-$autoloader = Autoloader::init();
+$autoloader = new PrefixAutoloader;
+$autoloader->register();
+
 $package = new Package;
 
-$package->sayHi();
-echo "\n";
-Valvoid\Package\Util\sayHi();
+echo $package->getCodeType() . " code\n";
+echo Valvoid\Package\Util\getCodeType() . " code\n";
 ```
 
-Running this script should produce the following output:
+Running this script should output:
 
 ```
-Hi, lazy package here!
-Hi, ASAP package util here!
+Lazy code
+ASAP code
 ```
+
+This demonstrates that Fusion has correctly indexed and loaded both lazy and 
+ASAP code from our package.
