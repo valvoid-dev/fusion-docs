@@ -148,8 +148,8 @@ tar -xzf "$env:USERPROFILE\Downloads\fusion-1.1.0.tar.gz" `
 Create a launcher batch file:
 
 ```
-Set-Content -Encoding UTF8 "C:\Program Files\Valvoid\bin\fusion.bat" `
-    -Value '@echo off`nphp "C:\Program Files\Valvoid\Fusion\fusion" %*'
+Set-Content "C:\Program Files\Valvoid\bin\fusion.bat" `
+    -Value '@php "C:\Program Files\Valvoid\Fusion\fusion" %*'
 ```
 
 Add the bin folder to the system `PATH` for all users:
