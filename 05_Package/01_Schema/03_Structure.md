@@ -29,8 +29,8 @@ the package.
 
 Requireable files returning datasets in each package individually:
 
-- `asap.php`: [pre-loadable code](/05_Package/01_Schema/05_Code.md#asap) registry
-- `lazy.php`: [on-demand loadable code](/05_Package/01_Schema/05_Code.md#lazy) registry
+- `asap.php`: [pre-loadable code](/05_Package/01_Schema/05_Code.md#preloadable-asap-code) registry
+- `lazy.php`: [on-demand loadable code](/05_Package/01_Schema/05_Code.md#lazy-auto-loadable-code) registry
 - `prefixes.php`: on-demand namespace prefixes of all packages
 - `extensions.php`: mapped [extension](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator) dirs
 
