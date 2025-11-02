@@ -50,7 +50,6 @@ look like:
 namespace Valvoid\Box\Util;
 
 function doSomething(): void {}
-
 ```
 
 Because of this prefix match, it would be listed relative to the package root in 

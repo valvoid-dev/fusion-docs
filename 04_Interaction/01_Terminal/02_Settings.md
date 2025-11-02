@@ -7,7 +7,7 @@ is applied on top of the [persistence layer](/03_Config/01_Schema/01_Layers.md#p
 Running it without arguments displays all current entries:
 
 ```
-fusion config 
+fusion config
 ```
 
 ### Add or Update an Entry
