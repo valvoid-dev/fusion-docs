@@ -56,7 +56,7 @@ combined into a common autoloader for the root package.
 
 Fusion offers full support for [semantic versioning](https://semver.org), as well
 as commit, branch, and tag offsets, which can be extended by intuitive, well-known
-logic for [complex references](/05_Package/01_Schema/03_Structure.md#reference),
+logic for [complex references](/05_Package/01_Schema/03_Structure.md#trailing-reference-segment),
 similar to the syntax used in code:
 
 - Logical `&&` and `||` operators.
@@ -74,7 +74,7 @@ callback and should be handled individually as new content, set the [mutable](/0
 indicator in your metadata.
 
 To allow other packages to extend yours at a special directory using the default
-built-in, out-of-the-box behavior, set the [extension](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator)
+built-in, out-of-the-box behavior, set the [extendable](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator)
 indicator in your metadata. Fusion will also generate an extensions file for your
 package, containing the parent package dirs and the order in which they extend it,
 in case your package needs to know this.
