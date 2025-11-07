@@ -3,8 +3,8 @@
 ## Build Command
 
 The `build` command triggers the [build task group](/03_Config/01_Schema/03_Build.md) that updates/upgrades 
-all packages to the latest possible version or regenerates the existing [cache](/05_Package/01_Schema/03_Structure.md#cache)
-and [mutable](/05_Package/01_Schema/03_Structure.md#states) directories if there is no new version of a package.
+all packages to the latest possible version or regenerates the existing [state](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
+and [mutable](/05_Package/01_Schema/03_Structure.md#mutable-directory-indicator) directories if there is no new version of a package.
 
 In your terminal, set the working directory to any directory within the package 
 you want Fusion to manage and execute the command:
@@ -13,7 +13,7 @@ you want Fusion to manage and execute the command:
 fusion build
 ```
 
-In addition, you can append the following [runtime layer](/03_Config/01_Schema/01_Distribution.md#runtime-layer) 
+In addition, you can append the following [runtime layer](/03_Config/01_Schema/01_Layers.md#runtime-arguments-layer) 
 extensions to the command and configure the group depending on your use case:
 
 ### Source Config
@@ -48,7 +48,7 @@ fusion build categorize.efficiently=false
 ## Inflate Command
 
 The `inflate` command triggers the [inflate task group](/03_Config/01_Schema/04_Inflate.md) that parses the 
-[code](/05_Package/01_Schema/05_Code.md) of each package individually and [cache](/05_Package/01_Schema/03_Structure.md#cache) it as loadable relative to its 
+[code](/05_Package/01_Schema/05_Code.md) of each package individually and [cache](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator) it as loadable relative to its 
 own root directory.
 
 In your terminal, set the working directory to any directory within the package
@@ -83,7 +83,7 @@ you want Fusion to manage and execute the command:
 fusion replicate
 ```
 
-In addition, you can append the [runtime layer](/03_Config/01_Schema/01_Distribution.md#runtime-layer)
+In addition, you can append the [runtime layer](/03_Config/01_Schema/01_Layers.md#runtime-arguments-layer)
 extensions to the command and configure the group depending on your use case:
 
 ### Source Config
