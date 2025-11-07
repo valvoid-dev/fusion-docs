@@ -51,7 +51,7 @@ The permission to do so can be granted by setting the value to `true`.
 
 ## Persistence
 
-The `persistence` entry configures the [persistence config layer](/03_Config/01_Schema/01_Distribution.md#persistence-layer).
+The `persistence` entry configures the [persistence config layer](/03_Config/01_Schema/01_Layers.md#persisted-files-layer).
 
 ### Overlay
 
