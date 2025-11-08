@@ -75,7 +75,7 @@ directory looks like:
 - `config`: Empty, readable, mapped dir
 - `fusion.json`
 
-Afterward, in your terminal, run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md) 
+Afterward, in your terminal, run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) 
 from the project directory:
 
 ```
