@@ -1,7 +1,8 @@
 # Basic Custom API Example
 
-APIs are normalized logic units for dependency resolution. They are defined by
+APIs are normalized logic units for fetching dependencies. They are defined by
 the following abstract classes and can be added or removed through config files:
+
 - `Valvoid\Fusion\Hub\APIs\Local\Local`
 - `Valvoid\Fusion\Hub\APIs\Local\Offset`
 - `Valvoid\Fusion\Hub\APIs\Remote\Offset`
@@ -9,18 +10,18 @@ the following abstract classes and can be added or removed through config files:
 
 > This example builds on the [Custom Package Manager Example](/06_Extensions/01_Package.md).
 
-The project structure from the required base example, which we will use here,
-looks like this (other files not shown for simplicity):
+The nested Fusion content from the required base example, which we will use
+here, looks like this (other files not shown for simplicity):
 
 - `dependencies`
-  - `valvoid/fusion`: Nested Fusion package
-    - `src/Hub/APIs`: Abstract class files
-      - `Local`
-        - `Local.php`
-        - `Offset.php`
-      - `Remote`
-        - `Offset.php`
-        - `Remote.php`
+    - `valvoid/fusion`: Nested Fusion package
+        - `src/Hub/APIs`: Abstract class files
+            - `Local`
+                - `Local.php`
+                - `Offset.php`
+            - `Remote`
+                - `Offset.php`
+                - `Remote.php`
 
 ## Loadable Remote API Code
 
@@ -113,8 +114,8 @@ Located at the following path within the project:
 
 The config now defines an API with the `basic` ID. We can test it recursively
 by adding the pseudo dependency source `basic/path/1.2.3` before the nested
-Fusion package in our `fusion.json` metadata, and then running the `build`
-command from the project directory:
+Fusion package in our `fusion.json` metadata, and then running the
+[`register` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) from the project directory:
 
 ```
 {
