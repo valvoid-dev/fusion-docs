@@ -69,29 +69,25 @@ Beyond the required basic entries, our metadata declares Fusion as a [nested
 dependency](/05_Package/01_Schema/03_Structure.md#nested-dependencies) and, 
 as derived from the deprecated metadata above, maps the 
 [`extendable` configuration path](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator)
-to our local `config` path. Create the mapped directory so that the project 
-directory looks like:
-
-- `config`: Empty, readable, mapped dir
-- `fusion.json`
-
-Afterward, in your terminal, run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) 
+to our local `config` path. For this example page, we leave the path as 
+abstract in the metadata and run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) 
 from the project directory:
 
 ```
 fusion build
 ```
 
-Once done, the project directory now includes the downloaded Fusion package with
+> We did not create the `config` directory here for simplicity, since we do 
+> not run any configured commands from the nested Fusion. Otherwise, the 
+> directory would need to exist.
+
+Once complete, the project directory includes the downloaded Fusion package with
 the generated `extensions.php` file in the `state` directory (other files not 
 shown here for simplicity):
 
-- `config`: Empty, readable, mapped dir
 - `dependencies`
-  - `valvoid`
-    - `fusion`
-      - `state`
-        - `extensions.php`: Built-in extension
+  - `valvoid/fusion`: Nested Fusion package
+    - `state/extensions.php`: Built-in extension
 - `fusion.json`
 
 This file is where the built-in extension logic records the mapped directories 
@@ -134,9 +130,8 @@ the system already has the default `fusion` executable, we link our user-wide
 version as `custom-fusion`:
 
 - `dependencies`
-  - `valvoid`
-    - `fusion`
-        - `fusion`: CLI file we link
+  - `valvoid/fusion`: Nested Fusion package
+    - `fusion`: CLI file we link
 
 ### Linux Commands
 
@@ -239,19 +234,3 @@ Verify the installation:
 ```
 custom-fusion -v
 ```
-
-## Source Code Organization
-
-Once the development environment is ready, with Fusion included as a 
-dependency and available for user-wide interaction, we can organize our 
-parent package. A straightforward approach is to mirror Fusion's `src` 
-directories:
-
-- `dependencies`: Nested Fusion package
-- `src`: Our mirrored structure
-  - `Hub`: APIs
-  - `Log`: Serializers
-  - `Tasks`: Tasks
-
-For individual custom API, task, and serializer implementations, refer to 
-the dedicated pages, using this page as the foundation.
