@@ -45,19 +45,6 @@ to rebuild internal packages:
 fusion build categorize.efficiently=false
 ```
 
-## Inflate Command
-
-The `inflate` command triggers the [inflate task group](/03_Config/01_Schema/04_Inflate.md) that parses the 
-[code](/05_Package/01_Schema/05_Code.md) of each package individually and [cache](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator) it as loadable relative to its 
-own root directory.
-
-In your terminal, set the working directory to any directory within the package
-you want Fusion to manage and execute the command:
-
-```
-fusion inflate
-```
-
 ## Register Command
 
 The `register` command triggers the [register task group](/03_Config/01_Schema/05_Register.md) that bundles 

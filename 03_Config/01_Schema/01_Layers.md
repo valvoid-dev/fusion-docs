@@ -24,7 +24,6 @@ pre-configured settings. These default values are detailed on the following page
 in this chapter:
 
 - [Build](/03_Config/01_Schema/03_Build.md)
-- [Inflate](/03_Config/01_Schema/04_Inflate.md)
 - [Register](/03_Config/01_Schema/05_Register.md)
 - [Replicate](/03_Config/01_Schema/06_Replicate.md)
 - [Hub](/03_Config/01_Schema/07_Hub.md)
