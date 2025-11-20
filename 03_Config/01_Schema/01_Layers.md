@@ -18,4 +18,5 @@ directory applied on top.
 
 ## Default Files Layer
 
-The default layer is built from Fusion's prebuilt files in the `config` directory.
+The default layer is built from Fusion's preconfigured files in the `config` 
+directory.
