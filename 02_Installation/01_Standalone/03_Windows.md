@@ -74,7 +74,7 @@ To update Fusion without breaking changes, open PowerShell as
 Administrator and run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command):
 
 ```
-fusion build
+fusion build "dir.path=C:\Program Files\Valvoid\Fusion"
 ```
 
 > For upgrade, see the Upgrade page in the documentation if any.
