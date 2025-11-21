@@ -7,7 +7,7 @@ making the package manager more accessible to developers.
 
 ## System-Wide Installation
 
-Fusion now supports [system-wide installation](/02_Installation/01_Standalone.md) 
+Fusion now supports system-wide installation 
 with common cache, state, and configuration directory specifications, moving 
 away from a user-specific setup.
 
