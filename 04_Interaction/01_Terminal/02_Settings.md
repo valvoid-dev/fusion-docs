@@ -31,5 +31,5 @@ fusion config hub.apis.valvoid\.com.tokens=
 ### Complex Changes
 
 For advanced configuration, it's easier to edit the file directly. For 
-details, see the example pages, such as [Tokens](/03_Config/02_Examples/01_Tokens.md) 
-and [Custom APIs](/03_Config/02_Examples/02_APIs.md).
+details, see the example pages, such as [Tokens](/03_Config/03_Examples/01_Tokens.md) 
+and [Custom APIs](/03_Config/03_Examples/02_APIs.md).

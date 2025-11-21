@@ -2,9 +2,10 @@
 
 ## Build Command
 
-The `build` command triggers the [build task group](/03_Config/01_Schema/03_Build.md) that updates/upgrades 
-all packages to the latest possible version or regenerates the existing [state](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
-and [mutable](/05_Package/01_Schema/03_Structure.md#mutable-directory-indicator) directories if there is no new version of a package.
+The `build` command triggers the [build task group](/03_Config/02_Default.md#build-task-group) 
+that updates/upgrades all packages to the latest possible version or 
+regenerates the existing [state](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator) and 
+[mutable](/05_Package/01_Schema/03_Structure.md#mutable-directory-indicator) directories if there is no new version of a package.
 
 In your terminal, set the working directory to any directory within the package 
 you want Fusion to manage and execute the command:
@@ -21,7 +22,7 @@ extensions to the command and configure the group depending on your use case:
 Pass an inline source to build from an external metadata source, such as:
 
 ```
-fusion build build.source=valvoid.com/valvoid/fusion/1.0.0
+fusion build build.source=valvoid.com/valvoid/fusion/1.1.0
 ```
 
 ### Environment Config
@@ -32,14 +33,10 @@ Mock a custom environment by specifying a semantic core version, such as:
 fusion build build.environment.php.version=8.3.0
 ```
 
-Note that the inline version `8.3.0` differ from the [schema](/03_Config/01_Schema/03_Build.md#environment-version).
-This difference is due to the parsing process: the runtime layer config is 
-optimized for developer input, while the schema represents the logic output.
-
 ### Efficiency Config
 
-Disable the efficiency behavior of the [`categorize` helper task](/03_Config/01_Schema/03_Build.md#efficiently) 
-to rebuild internal packages:
+Disable the efficiency behavior of the `categorize` helper task to rebuild 
+internal packages:
 
 ```
 fusion build categorize.efficiently=false
@@ -47,9 +44,8 @@ fusion build categorize.efficiently=false
 
 ## Register Command
 
-The `register` command triggers the [register task group](/03_Config/01_Schema/05_Register.md) that bundles 
-inflated top-level loadable files of each package into common autoloader class 
-and cache it inside the non-nested (root) package structure.
+The `register` command triggers the [register task group](/03_Config/02_Default.md#register-task-group) 
+that generates autoloader.
 
 In your terminal, set the working directory to any directory within the package
 you want Fusion to manage and execute the command:
@@ -60,7 +56,7 @@ fusion register
 
 ## Replicate Command
 
-The `replicate` command triggers the [replicate task group](/03_Config/01_Schema/06_Replicate.md) that clones all 
+The `replicate` command triggers the [replicate task group](/03_Config/02_Default.md#replicate-task-group) that clones all 
 snapped (once built) nested (dependency) packages. 
 
 In your terminal, set the working directory to any directory within the package
@@ -78,7 +74,7 @@ extensions to the command and configure the group depending on your use case:
 Pass an inline source to replicate from an external metadata source, such as:
 
 ```
-fusion replicate replicate.source=valvoid.com/valvoid/fusion/1.0.0
+fusion replicate replicate.source=valvoid.com/valvoid/fusion/1.1.0
 ```
 
 If no source is provided, the main task replicates from the cached snapshot files 
@@ -92,14 +88,10 @@ Mock a custom environment by specifying a semantic core version, such as:
 fusion replicate replicate.environment.php.version=8.3.0
 ```
 
-Note that the inline version `8.3.0` differ from the [schema](/03_Config/01_Schema/06_Replicate.md#environment-version).
-This difference is due to the parsing process: the runtime layer is optimized for 
-developer input, while the schema represents the logic output.
-
 ### Efficiency Config
 
-Disable the efficiency behavior of the [`categorize` helper task](/03_Config/01_Schema/06_Replicate.md#efficiently)
-to rebuild internal packages:
+Disable the efficiency behavior of the `categorize` helper task to 
+rebuild internal packages:
 
 ```
 fusion replicate categorize.efficiently=false

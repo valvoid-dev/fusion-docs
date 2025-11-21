@@ -1,6 +1,6 @@
 # Docker Interaction
 
-The Docker interaction is a wrapped version of the [terminal interaction](/04_Interaction/01_Terminal.md). 
+The Docker interaction is a wrapped version of the terminal interaction. 
 Instead of starting with `fusion`, you initiate the command with 
 `docker run valvoid/fusion`, and the rest remains the same.
 
@@ -18,7 +18,7 @@ docker run \
     valvoid/fusion build
 ```
 
-As mentioned above, the [`build` command](/04_Interaction/01_Terminal.md#build-command) 
+As mentioned above, the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) 
 in this example is the same as in terminal interaction, and can also be extended 
 with runtime config and other options.
 
