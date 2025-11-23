@@ -1,112 +1,99 @@
 # Log Config Schema
 
-Each time you run Fusion, it retrieves all current settings from the inner config 
-array, a monolithic data consisting of sequential and associative entries. This 
-page explains the schema of the `log` part of these entries.
+## Configurable Stream Serializers
 
-## Stream
+The stream `serializer` formats log events and writes them to the standard 
+output stream. Fusion provides two prebuilt stream serializer implementations. 
+One for highlighted terminal output:
 
-The `stream` entry configures the log output within the standard stream.
-
-### Threshold
-
-The `threshold` entry contains the upper limit for categorizing events as 
-loggable or non-loggable. By default, events at or below the `INFO` level are 
-considered loggable.
-
+```json
+{
+    "serializer": "Valvoid\\Fusion\\Log\\Serializers\\Streams\\Terminal\\Terminal",
+    "threshold": "<level>"
+}
+```
 ```php
-$config["log"]["serializers"]["stream"]["threshold"] = \Valvoid\Fusion\Log\Events\Level::INFO;
+[
+    "serializer" => "\Valvoid\Fusion\Log\Serializers\Streams\Terminal\Terminal::class",
+    "threshold" => "<level>"
+]
 ```
 
-Regardless of the set value, each event is evaluated against all possible levels 
-in a fixed top-down sequence:
+And one for parseable JSON output:
 
-- `\Valvoid\Fusion\Log\Events\Level::DEBUG`
-- `\Valvoid\Fusion\Log\Events\Level::VERBOSE`
-- `\Valvoid\Fusion\Log\Events\Level::INFO`
-- `\Valvoid\Fusion\Log\Events\Level::NOTICE`
-- `\Valvoid\Fusion\Log\Events\Level::WARNING`
-- `\Valvoid\Fusion\Log\Events\Level::ERROR`
+- `Valvoid\\Fusion\\Log\\Serializers\\Streams\\JSON\\JSON`: JSON
+- `\Valvoid\Fusion\Log\Serializers\Streams\JSON\JSON::class`: PHP
 
-For example, with the default value set to `INFO`, events at the `INFO`, 
-`NOTICE`, `WARNING`, and `ERROR` levels will be logged.
+### Threshold Level
 
-### Serializer
+By default, the threshold level is `info`. If the optional threshold entry is 
+set, the serializer will use that value. Regardless of the value, each event is 
+evaluated against all levels in a fixed top-down sequence:
 
-The `serializer` entry contains the fully qualified class name that handles 
-the serialization of log events.
+- `debug`, `\Valvoid\Fusion\Log\Events\Level::DEBUG`
+- `verbose`, `\Valvoid\Fusion\Log\Events\Level::VERBOSE`
+- `info`, `\Valvoid\Fusion\Log\Events\Level::INFO`: default
+- `notice`, `\Valvoid\Fusion\Log\Events\Level::NOTICE`
+- `warning`, `\Valvoid\Fusion\Log\Events\Level::WARNING`
+- `error`, `\Valvoid\Fusion\Log\Events\Level::ERROR`
 
+For example, with the default threshold `info`, events at `info`, `notice`, 
+`warning`, and `error` will be logged.
+
+## Configurable File Serializers
+
+The file `serializer` formats log events and writes them to a file in the user's 
+state directory. Fusion provides two prebuilt file serializer implementations. 
+One for plain text output:
+
+```json
+{
+    "serializer": "Valvoid\\Fusion\\Log\\Serializers\\Files\\Text\\Text",
+    "filename": "<format>",
+    "threshold": "<level>"
+}
+```
 ```php
-$config["log"]["serializers"]["stream"]["serializer"] = \Valvoid\Fusion\Log\Serializers\Streams\Terminal\Terminal::class;
+[
+    "serializer" => "\Valvoid\Fusion\Log\Serializers\Files\Text\Text::class",
+    "filename" => "<format>",
+    "threshold" => "<level>"
+]
 ```
 
-In addition to the default terminal serializer, you can specify other 
-serializers, such as:
+And one for parseable JSON output:
 
-- The pre-built `\Valvoid\Fusion\Log\Serializers\Streams\JSON\JSON::class`.
-- Any [custom serializer](/06_Extensions/04_Serializer.md) implementation.
+- `Valvoid\\Fusion\\Log\\Serializers\\Files\\JSON\\JSON`: JSON
+- `\Valvoid\Fusion\Log\Serializers\Files\JSON\JSON::class`: PHP
 
-## File
+### Threshold Level
 
-The `file` entry configures the log output within cached files. These files 
-are stored in the nested `log` directory inside the [cache directory](/05_Package/01_Schema/03_Structure.md#cache).
+By default, the threshold level is `warning`. If the optional threshold entry is
+set, the serializer will use that value. Regardless of the value, each event is
+evaluated against all levels in a fixed top-down sequence:
 
-### Threshold
+- `debug`, `\Valvoid\Fusion\Log\Events\Level::DEBUG`
+- `verbose`, `\Valvoid\Fusion\Log\Events\Level::VERBOSE`
+- `info`, `\Valvoid\Fusion\Log\Events\Level::INFO`
+- `notice`, `\Valvoid\Fusion\Log\Events\Level::NOTICE`
+- `warning`, `\Valvoid\Fusion\Log\Events\Level::WARNING`: default
+- `error`, `\Valvoid\Fusion\Log\Events\Level::ERROR`
 
-The `threshold` entry contains the upper limit for categorizing events as
-loggable or non-loggable. By default, events at or below the `WARNING` level are
-considered loggable.
+For example, with the default value set to `warning`, events at the 
+`warning` and `error` levels will be logged.
 
-```php
-$config["log"]["serializers"]["file"]["threshold"] = \Valvoid\Fusion\Log\Events\Level::WARNING;
-```
+### Filename Format
 
-Regardless of the set value, each event is evaluated against all possible levels
-in a fixed top-down sequence:
+By default, the filename format is `Y.m.d`. If the optional `filename` entry is
+set to one of the following, the serializer will use that value:
 
-- `\Valvoid\Fusion\Log\Events\Level::DEBUG`
-- `\Valvoid\Fusion\Log\Events\Level::VERBOSE`
-- `\Valvoid\Fusion\Log\Events\Level::INFO`
-- `\Valvoid\Fusion\Log\Events\Level::NOTICE`
-- `\Valvoid\Fusion\Log\Events\Level::WARNING`
-- `\Valvoid\Fusion\Log\Events\Level::ERROR`
+- `Y.m`: 2024.12
+- `Y.m.d`: 2024.12.06
+- `Y.m.d_H:i`: 2024.12.01_20:01
+- `Y.m.d_H`: 2024.04.09_07
+- `Y`: 2024
 
-For example, with the default value set to `WARNING`, events at the 
-`WARNING` and `ERROR` levels will be logged.
-
-### Filename
-
-The `filename` entry contains a date format for naming the file that stores 
-the cached events. By default, Fusion groups the events by day, using a 
-format like "2024.05.02".
-
-```php
-$config["log"]["serializers"]["file"]["filename"] = "Y.m.d";
-```
-
-In addition to the default value, the value can also be one of the following:
-
-- `Y.m`, such as "2024.12".
-- `Y.m.d_H:i`, such as "2024.12.01_20:01".
-- `Y.m.d_H`, such as "2024.04.09_07".
-- `Y`, such as "2024".
-
-The format constants are taken from the standard `date` function, where the `Y` stands for a
-four-digit year, the `m` for a two-digit month, the `d` for a two-digit day, the
-`H` for a two-digit hour of the 24-hour loop, and the `i` for a two-digit minute.
-For more, see the official PHP documentation.
-
-### Serializer
-
-The `serializer` entry contains the fully qualified class name that handles
-the serialization of log events.
-
-```php
-$config["log"]["serializers"]["file"]["serializer"] = \Valvoid\Fusion\Log\Serializers\Files\Text\Text::class;
-```
-
-In addition to the default text serializer, you can specify other serializers, 
-such as:
-
-- The pre-built `\Valvoid\Fusion\Log\Serializers\Files\JSON\JSON::class`.
-- Any [custom serializer](/06_Extensions/04_Serializer.md) implementation.
+The format constants follow PHP's standard `date` function: `Y` for a four-digit 
+year, `m` for a two-digit month, `d` for a two-digit day, `H` for a two-digit 
+hour (24-hour format), and `i` for a two-digit minute. For more details, see 
+the official PHP documentation.
