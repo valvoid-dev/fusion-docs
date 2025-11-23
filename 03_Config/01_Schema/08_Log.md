@@ -14,7 +14,7 @@ One for highlighted terminal output:
 ```
 ```php
 [
-    "serializer" => "\Valvoid\Fusion\Log\Serializers\Streams\Terminal\Terminal::class",
+    "serializer" => \Valvoid\Fusion\Log\Serializers\Streams\Terminal\Terminal::class,
     "threshold" => "<level>"
 ]
 ```
@@ -26,7 +26,7 @@ And one for parseable JSON output:
 
 ### Threshold Level
 
-By default, the threshold level is `info`. If the optional threshold entry is 
+By default, the threshold level is `info`. If the optional `threshold` entry is 
 set, the serializer will use that value. Regardless of the value, each event is 
 evaluated against all levels in a fixed top-down sequence:
 
@@ -55,7 +55,7 @@ One for plain text output:
 ```
 ```php
 [
-    "serializer" => "\Valvoid\Fusion\Log\Serializers\Files\Text\Text::class",
+    "serializer" => \Valvoid\Fusion\Log\Serializers\Files\Text\Text::class,
     "filename" => "<format>",
     "threshold" => "<level>"
 ]
@@ -68,7 +68,7 @@ And one for parseable JSON output:
 
 ### Threshold Level
 
-By default, the threshold level is `warning`. If the optional threshold entry is
+By default, the threshold level is `warning`. If the optional `threshold` entry is
 set, the serializer will use that value. Regardless of the value, each event is
 evaluated against all levels in a fixed top-down sequence:
 
@@ -93,7 +93,7 @@ set to one of the following, the serializer will use that value:
 - `Y.m.d_H`: 2024.04.09_07
 - `Y`: 2024
 
-The format constants follow PHP's standard `date` function: `Y` for a four-digit 
+The format constants follow PHP's standard `date` function. `Y` for a four-digit 
 year, `m` for a two-digit month, `d` for a two-digit day, `H` for a two-digit 
 hour (24-hour format), and `i` for a two-digit minute. For more details, see 
 the official PHP documentation.
