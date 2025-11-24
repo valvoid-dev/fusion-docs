@@ -1,282 +1,384 @@
 # Hub Config Schema
 
-Each time you run Fusion, it retrieves all current settings from the inner config
-array, a monolithic data consisting of sequential and associative entries. This
-page explains the schema of the `hub` part of these entries. A common gateway 
-for external production packages, with storage systems configured through the 
-following APIs:
+## Configurable Valvoid API
 
-## Valvoid
+The Valvoid `api` is an abstraction for downloading packages from the default
+package registry.
 
-The `valvoid.com` entry configures the connection to the 
-[default package registry](https://valvoid.com).
-
-### API
-
-The `api` entry contains the fully qualified class name that implements the
-functionality.
-
+```json
+{
+    "api": "Valvoid\\Fusion\\Hub\\APIs\\Remote\\Valvoid\\Valvoid",
+    "protocol": "<type>",
+    "domain": "<name>",
+    "tokens": "<authentication>"
+}
+```
 ```php
-$config["hub"]["apis"]["valvoid.com"]["api"] = \Valvoid\Fusion\Hub\APIs\Remote\Valvoid\Valvoid::class;
+[
+    "api" => \Valvoid\Fusion\Hub\APIs\Remote\Valvoid\Valvoid::class,
+    "protocol" => "<type>",
+    "domain" => "<name>",
+    "tokens" => "<authentication>"
+]
 ```
 
-### Protocol
+### Protocol Type
 
-The `protocol` entry contains the network transfer protocol. By default, the 
-API uses the secure version of the Hypertext Transfer Protocol (HTTPS):
+By default, the protocol type is secure network communication. If the 
+optional `protocol` entry is set to one of the following, the API will use that 
+value instead:
 
+- `https`: default
+- `http`
+
+### Domain Name
+
+By default, the domain name is the identifier assigned to this API in the `apis`
+configuration wrapper. If the optional `domain` entry is set to one of the 
+following, the API will use it instead:
+
+- `valvoid.com`: official cloud
+
+> Setting a custom instance domain is a feature for testing alternative versions
+> of a platform. Dependency sources still select the API by its identifier in
+> the `apis` wrapper. The domain only affects the network endpoint. For individual
+> API configuration, see examples.
+
+### Tokens Authentication
+
+By default, the API only supports unauthenticated requests. If the optional `tokens` 
+entry is set with one of the following authentication values, the API will also 
+be able to execute authenticated requests.
+
+A common root token (`AAT-ZjAxOTE0Y2...`) can be used for all requests. Tokens can
+also be assigned to path segments for namespaced requests. For example, to
+authenticate requests for packages under the group `valvoid`:
+
+```json
+{
+    "valvoid": "AAT-N2ZhZD..."
+}
+```
 ```php
-$config["hub"]["apis"]["valvoid.com"]["protocol"] = "https";
+[
+    "valvoid" => "AAT-N2ZhZD..."
+]
 ```
 
-Setting the value to `http` will result in a non-secure connection.
+Tokens can also be set as a combination of a common root token and path-segment
+tokens. For example:
 
-### Domain
-
-The `domain` entry contains the location. By default, the API set it to the cloud:
-
-```php
-$config["hub"]["apis"]["valvoid.com"]["domain"] = "valvoid.com";
+```json
+[
+    "AAT-ZjAxOTE0Y2...", {
+        "valvoid": "AAT-N2ZhZD..."
+    }
+]
 ```
-
-### Tokens
-
-The `tokens` entry contains bearer authentication tokens. Since the default registry 
-supports packages with up to 4 parent groups, each token can be namespaced by up 
-to 5 [path segments](/05_Package/01_Schema/03_Structure.md#path), such as: 
-
 ```php
-$config["hub"]["apis"]["valvoid.com"]["tokens"] = [
-
-    // all request
+[
     "AAT-ZjAxOTE0Y2...",
-    
-    // path segment
-    // group identifier
-    "valvoid" => [
-    
-        // path segment
-        // package identifier
-        // only Fusion package manager request
-        "fusion" => "AAT-Yzc2MD...",
-        "AAT-N2ZhZD..."
-    ]
-];
+    "valvoid" => "AAT-N2ZhZD..."
+]
 ```
 
-The hub processes these tokens in reverse order, using the deepest tokens first 
-and exchanging them if they are invalid.
+Token usage order:
 
-By default, the value is an empty array.
+- `AAT-N2ZhZD...`: path-specific token (first)
+- `AAT-ZjAxOTE0Y2...`: root token (fallback or other packages)
 
-## GitLab
+## Configurable GitLab API
 
-The `gitlab.com` entry configures the connection to the [GitLab](https://about.gitlab.com) code repository platform.
+The GitLab `api` is an abstraction for downloading packages from the GitLab
+platform.
 
-### API
-
-The `api` entry contains the fully qualified class name that implements the
-functionality.
-
+```json
+{
+    "api": "Valvoid\\Fusion\\Hub\\APIs\\Remote\\GitLab\\GitLab",
+    "protocol": "<type>",
+    "domain": "<name>",
+    "tokens": "<authentication>"
+}
+```
 ```php
-$config["hub"]["apis"]["gitlab.com"]["api"] = \Valvoid\Fusion\Hub\APIs\Remote\GitLab\GitLab::class;
+[
+    "api" => \Valvoid\Fusion\Hub\APIs\Remote\GitLab\GitLab::class,
+    "protocol" => "<type>",
+    "domain" => "<name>",
+    "tokens" => "<authentication>"
+]
 ```
 
-### Protocol
+### Protocol Type
 
-The `protocol` entry contains the network transfer protocol. By default, the
-API uses the secure version of the Hypertext Transfer Protocol (HTTPS):
+By default, the protocol type is secure network communication. If the
+optional `protocol` entry is set to one of the following, the API will use that
+value instead:
 
+- `https`: default
+- `http`
+
+### Domain Name
+
+By default, the domain name is the identifier assigned to this API in the `apis`
+configuration wrapper. If the optional `domain` entry is set to one of the
+following, the API will use it instead:
+
+- `gitlab.com`: official cloud
+- `<custom-gitlab.com>`: custom instance
+
+> Setting a custom instance domain is a feature for testing alternative versions 
+> of a platform. Dependency sources still select the API by its identifier in 
+> the `apis` wrapper. The domain only affects the network endpoint. For individual 
+> API configuration, see examples.
+
+### Tokens Authentication
+
+By default, the API only supports unauthenticated requests. If the optional `tokens`
+entry is set with one of the following authentication values, the API will also
+be able to execute authenticated requests.
+
+A common root token (`glpat-cR8Q-g...`) can be used for all requests. Tokens can
+also be assigned to path segments for namespaced requests. For example, to
+authenticate requests for packages under the group `valvoid`:
+
+```json
+{
+    "valvoid": "glpat-oRaiG..."
+}
+```
 ```php
-$config["hub"]["apis"]["gitlab.com"]["protocol"] = "https";
+[
+    "valvoid" => "glpat-oRaiG..."
+]
 ```
 
-Setting the value to `http` will result in a non-secure connection.
+Tokens can also be set as a combination of a common root token and path-segment
+tokens. For example:
 
-### Domain
-
-The `domain` entry contains the location. By default, the API set it to the cloud:
-
-```php
-$config["hub"]["apis"]["gitlab.com"]["domain"] = "gitlab.com";
+```json
+[
+    "glpat-cR8Q-g...", {
+        "valvoid": "glpat-oRaiG..."
+    }
+]
 ```
-
-### Tokens
-
-The `tokens` entry contains bearer authentication tokens. Since the platform 
-supports packages with up to 20 parent groups, each token can be namespaced by up
-to 21 [path segments](/05_Package/01_Schema/03_Structure.md#path), such as:
-
 ```php
-$config["hub"]["apis"]["gitlab.com"]["tokens"] = [
-
-    // all request
+[
     "glpat-cR8Q-g...",
-    
-    // path segment
-    // group identifier
-    "valvoid" => [
-    
-        // path segment
-        // package identifier
-        // only Fusion package manager request
-        "fusion" => "glpat-oRaiG...",
-        "glpat-gqCC..."
-    ]
-];
+    "valvoid" => "glpat-oRaiG..."
+]
 ```
 
-The hub processes these tokens in reverse order, using the deepest tokens first
-and exchanging them if they are invalid.
+Token usage order:
 
-By default, the value is an empty array.
+- `glpat-oRaiG...`: path-specific token (first)
+- `glpat-cR8Q-g...`: root token (fallback or other packages)
 
-## GitHub
+## Configurable GitHub API
 
-The `github.com` entry configures the connection to the [GitHub](https://github.com) code repository platform.
+The GitHub `api` is an abstraction for downloading packages from the GitHub
+platform.
 
-### API
-
-The `api` entry contains the fully qualified class name that implements the
-functionality.
-
+```json
+{
+    "api": "Valvoid\\Fusion\\Hub\\APIs\\Remote\\GitHub\\GitHub",
+    "protocol": "<type>",
+    "domain": "<name>",
+    "tokens": "<authentication>"
+}
+```
 ```php
-$config["hub"]["apis"]["github.com"]["api"] = \Valvoid\Fusion\Hub\APIs\Remote\GitHub\GitHub::class;
+[
+    "api" => \Valvoid\Fusion\Hub\APIs\Remote\GitHub\GitHub::class,
+    "protocol" => "<type>",
+    "domain" => "<name>",
+    "tokens" => "<authentication>"
+]
 ```
 
-### Protocol
+### Protocol Type
 
-The `protocol` entry contains the network transfer protocol. By default, the
-API uses the secure version of the Hypertext Transfer Protocol (HTTPS):
+By default, the protocol type is secure network communication. If the
+optional `protocol` entry is set to one of the following, the API will use that
+value instead:
 
+- `https`: default
+- `http`
+
+### Domain Name
+
+By default, the domain name is the identifier assigned to this API in the `apis`
+configuration wrapper. If the optional `domain` entry is set to one of the
+following, the API will use it instead:
+
+- `github.com`: official cloud
+- `<custom-github.com>`: custom instance
+
+> Setting a custom instance domain is a feature for testing alternative versions
+> of a platform. Dependency sources still select the API by its identifier in
+> the `apis` wrapper. The domain only affects the network endpoint. For individual
+> API configuration, see examples.
+
+### Tokens Authentication
+
+By default, the API only supports unauthenticated requests. If the optional `tokens`
+entry is set with one of the following authentication values, the API will also
+be able to execute authenticated requests.
+
+A common root token (`github_pat_11AJC...`) can be used for all requests. Tokens 
+can also be assigned to path segments for namespaced requests. For example, to
+authenticate requests for packages under the group `valvoid`:
+
+```json
+{
+    "valvoid": "ghp_DyJKWazfOX..."
+}
+```
 ```php
-$config["hub"]["apis"]["github.com"]["protocol"] = "https";
+[
+    "valvoid" => "ghp_DyJKWazfOX..."
+]
 ```
 
-Setting the value to `http` will result in a non-secure connection.
+Tokens can also be set as a combination of a common root token and path-segment
+tokens. For example:
 
-### Domain
-
-The `domain` entry contains the location. By default, the API set it to the cloud:
-
-```php
-$config["hub"]["apis"]["github.com"]["domain"] = "github.com";
+```json
+[
+    "github_pat_11AJC...", {
+        "valvoid": "ghp_DyJKWazfOX..."
+    }
+]
 ```
-
-### Tokens
-
-The `tokens` entry contains bearer authentication tokens. Since the platform
-supports packages with only 1 parent group, each token can be namespaced by up
-to 2 [path segments](/05_Package/01_Schema/03_Structure.md#path), such as:
-
 ```php
-$config["hub"]["apis"]["github.com"]["tokens"] = [
-
-    // all request
+[
     "github_pat_11AJC...",
-    
-    // path segment
-    // group identifier
-    "valvoid" => [
-    
-        // path segment
-        // package identifier
-        // only Fusion package manager request
-        "fusion" => "ghp_DyJKWazfOX...",
-        "github_pat_LTqmaGul..."
-    ]
-];
+    "valvoid" => "ghp_DyJKWazfOX..."
+]
 ```
 
-The hub processes these tokens in reverse order, using the deepest tokens first
-and exchanging them if they are invalid.
+Token usage order:
 
-By default, the value is an empty array.
+- `ghp_DyJKWazfOX...`: path-specific token (first)
+- `github_pat_11AJC...`: root token (fallback or other packages)
 
-## Bitbucket
+## Configurable Bitbucket API
 
-The `bitbucket.org` entry configures the connection to the [Bitbucket](https://bitbucket.org/) code repository platform.
+The Bitbucket `api` is an abstraction for downloading packages from the 
+Bitbucket platform.
 
-### API
-
-The `api` entry contains the fully qualified class name that implements the
-functionality.
-
+```json
+{
+    "api": "Valvoid\\Fusion\\Hub\\APIs\\Remote\\Bitbucket\\Bitbucket",
+    "protocol": "<type>",
+    "domain": "<name>",
+    "tokens": "<authentication>"
+}
+```
 ```php
-$config["hub"]["apis"]["bitbucket.org"]["api"] = \Valvoid\Fusion\Hub\APIs\Remote\Bitbucket\Bitbucket::class;
+[
+    "api" => \Valvoid\Fusion\Hub\APIs\Remote\Bitbucket\Bitbucket::class,
+    "protocol" => "<type>",
+    "domain" => "<name>",
+    "tokens" => "<authentication>"
+]
 ```
 
-### Protocol
+### Protocol Type
 
-The `protocol` entry contains the network transfer protocol. By default, the
-API uses the secure version of the Hypertext Transfer Protocol (HTTPS):
+By default, the protocol type is secure network communication. If the
+optional `protocol` entry is set to one of the following, the API will use that
+value instead:
 
+- `https`: default
+- `http`
+
+### Domain Name
+
+By default, the domain name is the identifier assigned to this API in the `apis`
+configuration wrapper. If the optional `domain` entry is set to one of the
+following, the API will use it instead:
+
+- `bitbucket.org`: official cloud
+- `<custom-bitbucket.org>`: custom instance
+
+> Setting a custom instance domain is a feature for testing alternative versions
+> of a platform. Dependency sources still select the API by its identifier in
+> the `apis` wrapper. The domain only affects the network endpoint. For individual
+> API configuration, see examples.
+
+### Tokens Authentication
+
+By default, the API only supports unauthenticated requests. If the optional `tokens`
+entry is set with one of the following authentication values, the API will also
+be able to execute authenticated requests.
+
+A common root token (`ATCTT3xFfGN0B-vVx...`) can be used for all requests. Tokens 
+can also be assigned to path segments for namespaced requests. For example, to
+authenticate requests for packages under the group `valvoid`:
+
+```json
+{
+    "valvoid": "ATCTT3xFfGN0Opn..."
+}
+```
 ```php
-$config["hub"]["apis"]["bitbucket.org"]["protocol"] = "https";
+[
+    "valvoid" => "ATCTT3xFfGN0Opn..."
+]
 ```
 
-Setting the value to `http` will result in a non-secure connection.
+Tokens can also be set as a combination of a common root token and path-segment
+tokens. For example:
 
-### Domain
-
-The `domain` entry contains the location. By default, the API set it to the cloud:
-
-```php
-$config["hub"]["apis"]["bitbucket.org"]["domain"] = "bitbucket.org";
+```json
+[
+    "ATCTT3xFfGN0B-vVx...", {
+        "valvoid": "ATCTT3xFfGN0Opn..."
+    }
+]
 ```
-
-### Tokens
-
-The `tokens` entry contains bearer authentication tokens. Since the platform
-supports packages with only 1 parent group, each token can be namespaced by up
-to 2 [path segments](/05_Package/01_Schema/03_Structure.md#path), such as:
-
 ```php
-$config["hub"]["apis"]["bitbucket.org"]["tokens"] = [
-
-    // all request
+[
     "ATCTT3xFfGN0B-vVx...",
-    
-    // path segment
-    // group identifier
-    "valvoid" => [
-    
-        // path segment
-        // package identifier
-        // only Fusion package manager request
-        "fusion" => "ATCTT3xFfGN0Opn...",
-        "ATCTT3xFfGNcVkF_..."
-    ]
-];
+    "valvoid" => "ATCTT3xFfGN0Opn..."
+]
 ```
 
-The hub processes these tokens in reverse order, using the deepest tokens first
-and exchanging them if they are invalid.
+Token usage order:
 
-By default, the value is an empty array.
+- `ATCTT3xFfGN0Opn...`: path-specific token (first)
+- `ATCTT3xFfGN0B-vVx...`: root token (fallback or other packages)
 
-## Git
+## Default Git API
 
-The `git` entry configures the connection to the local Git repository.
+The Git `api` is an abstraction for downloading packages from a local Git 
+repository.
 
-### API
-
-The `api` entry contains the fully qualified class name that implements the
-functionality.
-
+```json
+{
+    "api": "Valvoid\\Fusion\\Hub\\APIs\\Local\\Git\\Git"
+}
+```
 ```php
-$config["hub"]["apis"]["git"]["api"] = \Valvoid\Fusion\Hub\APIs\Local\Git\Git::class;
+[
+    "api" => \Valvoid\Fusion\Hub\APIs\Local\Git\Git::class
+]
 ```
 
-## Dir
+## Default Directory API
 
-The `dir` entry configures the connection to the local directory.
+The directory `api` is an abstraction for downloading packages from a local 
+directory.
 
-### API
-
-The `api` entry contains the fully qualified class name that implements the
-functionality.
-
+```json
+{
+    "api": "Valvoid\\Fusion\\Hub\\APIs\\Local\\Dir\\Dir"
+}
+```
 ```php
-$config["hub"]["apis"]["dir"]["api"] = \Valvoid\Fusion\Hub\APIs\Local\Dir\Dir::class;
+[
+    "api" => \Valvoid\Fusion\Hub\APIs\Local\Dir\Dir::class
+]
 ```
