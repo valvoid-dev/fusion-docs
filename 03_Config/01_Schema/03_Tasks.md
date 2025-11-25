@@ -1,6 +1,39 @@
 # Tasks Config Schema
 
-Tasks are executable units of management logic.
+Tasks are executable units of management logic that can be added or removed 
+through config files. They are organized in the `tasks` wrapper as either 
+individual or grouped tasks:
+
+```json
+{
+    "tasks": {
+        "<task-id>": "<individual-task>",
+        "<task-group-id>": {
+            "<nested-task-id>": "<grouped-task>"
+        }
+    }
+}
+```
+```php
+[
+    "tasks" => [
+        "<task-id>" => "<individual-task>",
+        "<task-group-id>" => [
+            "<nested-task-id>" => "<grouped-task>"
+        ] 
+    ]
+]
+```
+
+The top-level identifiers (`<task-id>` and `<task-group-id>`) are selectors that 
+you pass to Fusion as arguments to trigger management. Identifiers nested within a 
+group (`<nested-task-id>`) act as separators, for example, to organize the output 
+visually. Both types map to tasks described in following sections.
+
+> If you include the following tasks in your config without any custom settings, 
+> you can use shorthand to map task identifiers (`<task-id>` and `<nested-task-id>`) 
+> directly to their classes, instead of specifying each task with a full `task` 
+> entry.
 
 ## Default Image Task
 
