@@ -1,5 +1,34 @@
 # Hub Config Schema
 
+Hub is the logic object Fusion uses to download packages from different locations, 
+each represented by an API abstraction in the `apis` wrapper:
+
+```json
+{
+    "hub": {
+        "apis": {
+            "<api-id>": "<api-abstraction>"
+        }
+    }
+}
+```
+```php
+[
+    "hub" => [
+        "apis" => [
+            "<api-id>" => "<api-abstraction>"
+        ] 
+    ]
+]
+```
+
+The identifiers (`<api-id>`) are selectors used as the leading segment of a 
+dependency source and map to APIs described in the following sections.
+
+> If you include the following APIs in your configuration without any custom settings,
+> you can use shorthand to map API identifiers (`<api-id>`) directly to their classes,
+> instead of specifying each API with a full `api` entry.
+
 ## Configurable Valvoid API
 
 The Valvoid `api` is an abstraction for downloading packages from the default
