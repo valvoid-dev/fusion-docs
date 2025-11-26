@@ -1,5 +1,35 @@
 # Log Config Schema
 
+Log is the logic object Fusion uses to write runtime events to different channels, 
+each represented by a serializer in the `serializers` wrapper:
+
+```json
+{
+    "log": {
+        "serializers": {
+            "<serializer-id>": "<serializer>"
+        }
+    }
+}
+```
+```php
+[
+    "log" => [
+        "serializers" => [
+            "<serializer-id>" => "<serializer>"
+        ] 
+    ]
+]
+```
+
+The identifiers (`<serializer-id>`) are simple keys without any additional 
+functionality and map to serializers described in the following sections.
+
+> If you include the following serializers in your configuration without custom 
+> settings, you can use shorthand to map serializer identifiers (`<serializer-id>`) 
+> directly to their classes, instead of specifying each serializer with a full 
+> `serializer` entry.
+
 ## Configurable Stream Serializers
 
 The stream `serializer` formats log events and writes them to the standard 
