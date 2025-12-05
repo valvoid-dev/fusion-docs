@@ -150,6 +150,56 @@ something is done or `false` if nothing is done, such as:
 return true;
 ```
 
+## Migrate Hook
+
+The optional `migrate` entry contains a PHP file relative to own package root,
+starting with a leading forward slash, such as:
+
+```json
+{
+    "lifecycle": {
+        "migrate": "/lifecycle/migrate.php"
+    }
+}
+```
+
+The content of the file is a custom on-migrate callback script that is executed by
+the copy task during the internal package
+recycling process and there are two versions of the package. The current internal
+and the downloaded external inside the cache directory.
+
+The script of the higher package version may migrate the content from or to the
+lower version using the following passed variables:
+
+```php
+// lower version package variables
+// absolute cache or working directory and
+// inline version 
+$dir;
+$version;
+```
+
+The script may have debug serializer output, such as:
+
+```php
+echo "debug log message";
+```
+
+The script may trigger a default PHP error, warning, or notice, such as:
+
+```php
+trigger_error("message", E_USER_ERROR);
+```
+
+After successful execution, the script returns the boolean indicator `true` if
+something is done or `false` if nothing is done, such as:
+
+```php
+// nothing done
+// use the default migration for this version
+return false;
+```
+
 ## Delete Hook
 
 The optional `delete` entry contains a PHP file relative to own package root,
