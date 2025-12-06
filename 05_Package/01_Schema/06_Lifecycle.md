@@ -1,6 +1,6 @@
 # Lifecycle Hooks Schema
 
-Via lifecycle hooks, you can attach custom scripts to specific stages of 
+Via metadata lifecycle hooks, you can attach custom scripts to specific stages of 
 Fusion's workflow. Each hook accepts a single PHP file reference. The path must 
 be relative to the package root and start with a leading forward slash, 
 for example:
@@ -8,10 +8,9 @@ for example:
 ```json
 {
     "lifecycle": {
-        "<hook>": "/path/to/script.php"
+        "<hook>": "</path/to/script.php>"
     }
 }
-
 ```
 
 Depending on the hook, the script is triggered either in the current state, 
@@ -41,7 +40,8 @@ return false;
 The optional `copy` hook is triggered after Fusion has built the next common
 state in the operating system's state directory and the package has been
 recycled into that state (same package and version). To hook at this stage, 
-specify a PHP script relative to the package root with a leading slash, such as:
+specify in your metadata a PHP script relative to the package root with a leading 
+slash, such as:
 
 ```json
 {
@@ -56,8 +56,8 @@ specify a PHP script relative to the package root with a leading slash, such as:
 The optional `download` hook is triggered after Fusion has built the next common 
 state in the operating system's state directory and the package has been 
 downloaded into that state, whether it is a new package or a new version.
-To hook into this stage, specify a PHP script relative to the package root with 
-a leading slash, for example:
+To hook at this stage, specify in your metadata a PHP script relative to the 
+package root with a leading slash, such as:
 
 ```json
 {
@@ -72,8 +72,8 @@ a leading slash, for example:
 The optional `install` hook is triggered after Fusion has shifted the next 
 common state from the operating system's state directory to the root package 
 directory and the package has been downloaded into that state (new package or 
-new version of a package). To hook at this stage, specify a PHP script relative 
-to the package root with a leading slash, such as:
+new version of a package). To hook at this stage, specify in your metadata a PHP 
+script relative to the package root with a leading slash, such as:
 
 ```json
 {
@@ -89,7 +89,8 @@ The optional `update` hook is triggered after Fusion has shifted the next common
 state from the operating system's state directory to the root package directory
 and the package has been recycled into that state with regenerated stateful files,
 or when these files were regenerated in the current state. To hook at this stage,
-specify a PHP script relative to the package root with a leading slash, such as:
+specify in your metadata a PHP script relative to the package root with a leading
+slash, such as:
 
 ```json
 {
@@ -104,8 +105,8 @@ specify a PHP script relative to the package root with a leading slash, such as:
 The optional `migrate` hook is triggered before Fusion stacks individual 
 packages in the operating system's state directory into the next common state, 
 when the current state contains the same package but a different version. To 
-hook at this stage, specify a PHP script relative to the package root with a 
-leading slash, such as:
+hook at this stage, specify in your metadata a PHP script relative to the package 
+root with a leading slash, such as:
 
 ```json
 {
@@ -119,7 +120,7 @@ Fusion executes the script of the higher package version and passes variables
 containing information about the lower version:
 
 - `$dir`: absolute package directory in the next or current state
-- `$version` lower inline version
+- `$version`: lower inline version
 
 During an upgrade, the higher package in its individual state (not yet merged 
 into the next common state) in the operating system's state directory handles 
@@ -132,8 +133,8 @@ The optional `delete` hook is triggered before Fusion removes a package from the
 current state. This occurs during cleanup when Fusion shifts the next common 
 state from the operating system's state directory to the root package directory, 
 or when a package has been removed from the metadata and Fusion regenerates the 
-same state. To hook into this stage, specify a PHP script relative to the 
-package root with a leading slash, for example:
+same state. To hook at this stage, specify in your metadata a PHP script relative 
+to the package root with a leading slash, such as:
 
 ```json
 {
