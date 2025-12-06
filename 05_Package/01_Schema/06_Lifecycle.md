@@ -1,9 +1,47 @@
-# Lifecycle Schema
+# Lifecycle Hooks Schema
 
-## Copy Hook
+Via lifecycle hooks, you can attach custom scripts to specific stages of 
+Fusion's workflow. Each hook accepts a single PHP file reference. The path must 
+be relative to the package root and start with a leading forward slash, 
+for example:
 
-The optional `copy` entry contains a PHP file relative to own package root, 
-starting with a leading forward slash, such as:
+```json
+{
+    "lifecycle": {
+        "<hook>": "/path/to/script.php"
+    }
+}
+
+```
+
+Depending on the hook, the script is triggered either in the current state, 
+which is the active set of packages used by the project, or in the next state, 
+which Fusion builds in the operating system’s state directory before replacing 
+the current state.
+
+In addition to custom logic, the script can `echo` debug messages, 
+`trigger_error`, and must return `true` if it performed any action, or `false` 
+if nothing was done, such as:
+
+```php
+// visible with debug threshold
+echo "<debug log message>";
+
+// abort if whatever and
+// drop loggable error
+if ($whatever)
+    trigger_error("<message>", E_USER_ERROR);
+    
+// nothing done
+return false;
+```
+
+## After Copy Hook
+
+The optional `copy` hook is triggered after Fusion has built the next common
+state in the operating system's state directory and the package has been
+recycled into that state (same package and version). To hook at this stage, 
+specify a PHP script relative to the package root with a leading slash, such as:
 
 ```json
 {
@@ -13,35 +51,13 @@ starting with a leading forward slash, such as:
 }
 ```
 
-The content of the file is a custom on-copy callback script that is executed by 
-the stack task after the entire new 
-state has been stacked in the state directory 
-and the associated package has been recycled by copying it from the currently 
-existing internal state.
+## After Download Hook
 
-The script may have debug serializer output, such as:
-
-```php
-echo "debug log message";
-```
-
-The script may trigger a default PHP error, warning, or notice, such as:
-
-```php
-trigger_error("message", E_USER_ERROR);
-```
-
-After successful execution, the script returns the boolean indicator `true` if 
-something is done or `false` if nothing is done, such as:
-
-```php
-return true;
-```
-
-## Download Hook
-
-The optional `download` entry contains a PHP file relative to own package root,
-starting with a leading forward slash, such as:
+The optional `download` hook is triggered after Fusion has built the next common 
+state in the operating system's state directory and the package has been 
+downloaded into that state, whether it is a new package or a new version.
+To hook into this stage, specify a PHP script relative to the package root with 
+a leading slash, for example:
 
 ```json
 {
@@ -51,34 +67,13 @@ starting with a leading forward slash, such as:
 }
 ```
 
-The content of the file is a custom on-download callback script that is executed by
-the stack task after the entire new
-state has been stacked in the state directory
-and the associated package has been downloaded from a remote source.
+## After Install Hook
 
-The script may have debug serializer output, such as:
-
-```php
-echo "debug log message";
-```
-
-The script may trigger a default PHP error, warning, or notice, such as:
-
-```php
-trigger_error("message", E_USER_ERROR);
-```
-
-After successful execution, the script returns the boolean indicator `true` if
-something is done or `false` if nothing is done, such as:
-
-```php
-return true;
-```
-
-## Install Hook
-
-The optional `install` entry contains a PHP file relative to own package root,
-starting with a leading forward slash, such as:
+The optional `install` hook is triggered after Fusion has shifted the next 
+common state from the operating system's state directory to the root package 
+directory and the package has been downloaded into that state (new package or 
+new version of a package). To hook at this stage, specify a PHP script relative 
+to the package root with a leading slash, such as:
 
 ```json
 {
@@ -88,34 +83,13 @@ starting with a leading forward slash, such as:
 }
 ```
 
-The content of the file is a custom on-install callback script that is executed by
-the shift task after the entire new 
-state has been moved from the state directory to the current working directory 
-and the associated package has been downloaded from a remote source.
+## After Update Hook
 
-The script may have debug serializer output, such as:
-
-```php
-echo "debug log message";
-```
-
-The script may trigger a default PHP error, warning, or notice, such as:
-
-```php
-trigger_error("message", E_USER_ERROR);
-```
-
-After successful execution, the script returns the boolean indicator `true` if
-something is done or `false` if nothing is done, such as:
-
-```php
-return true;
-```
-
-## Update Hook
-
-The optional `update` entry contains a PHP file relative to own package root,
-starting with a leading forward slash, such as:
+The optional `update` hook is triggered after Fusion has shifted the next common
+state from the operating system's state directory to the root package directory
+and the package has been recycled into that state with regenerated stateful files,
+or when these files were regenerated in the current state. To hook at this stage,
+specify a PHP script relative to the package root with a leading slash, such as:
 
 ```json
 {
@@ -125,35 +99,13 @@ starting with a leading forward slash, such as:
 }
 ```
 
-The content of the file is a custom on-update callback script that is executed by
-the shift task after the entire new
-state has been moved from the state directory to the current working directory
-and the associated package has been recycled by copying it from the previous 
-existing internal state.
+## Before Migrate Hook
 
-The script may have debug serializer output, such as:
-
-```php
-echo "debug log message";
-```
-
-The script may trigger a default PHP error, warning, or notice, such as:
-
-```php
-trigger_error("message", E_USER_ERROR);
-```
-
-After successful execution, the script returns the boolean indicator `true` if
-something is done or `false` if nothing is done, such as:
-
-```php
-return true;
-```
-
-## Migrate Hook
-
-The optional `migrate` entry contains a PHP file relative to own package root,
-starting with a leading forward slash, such as:
+The optional `migrate` hook is triggered before Fusion stacks individual 
+packages in the operating system's state directory into the next common state, 
+when the current state contains the same package but a different version. To 
+hook at this stage, specify a PHP script relative to the package root with a 
+leading slash, such as:
 
 ```json
 {
@@ -163,47 +115,25 @@ starting with a leading forward slash, such as:
 }
 ```
 
-The content of the file is a custom on-migrate callback script that is executed by
-the copy task during the internal package
-recycling process and there are two versions of the package. The current internal
-and the downloaded external inside the cache directory.
+Fusion executes the script of the higher package version and passes variables 
+containing information about the lower version:
 
-The script of the higher package version may migrate the content from or to the
-lower version using the following passed variables:
+- `$dir`: absolute package directory in the next or current state
+- `$version` lower inline version
 
-```php
-// lower version package variables
-// absolute cache or working directory and
-// inline version 
-$dir;
-$version;
-```
+During an upgrade, the higher package in its individual state (not yet merged 
+into the next common state) in the operating system's state directory handles 
+the migration. During a downgrade, the higher package in the current state 
+handles the migration.
 
-The script may have debug serializer output, such as:
+## Before Delete Hook
 
-```php
-echo "debug log message";
-```
-
-The script may trigger a default PHP error, warning, or notice, such as:
-
-```php
-trigger_error("message", E_USER_ERROR);
-```
-
-After successful execution, the script returns the boolean indicator `true` if
-something is done or `false` if nothing is done, such as:
-
-```php
-// nothing done
-// use the default migration for this version
-return false;
-```
-
-## Delete Hook
-
-The optional `delete` entry contains a PHP file relative to own package root,
-starting with a leading forward slash, such as:
+The optional `delete` hook is triggered before Fusion removes a package from the 
+current state. This occurs during cleanup when Fusion shifts the next common 
+state from the operating system's state directory to the root package directory, 
+or when a package has been removed from the metadata and Fusion regenerates the 
+same state. To hook into this stage, specify a PHP script relative to the 
+package root with a leading slash, for example:
 
 ```json
 {
@@ -211,28 +141,4 @@ starting with a leading forward slash, such as:
         "delete": "/lifecycle/delete.php"
     }
 }
-```
-
-The content of the file is a custom on-delete callback script that is executed by
-the shift task during cleanup before 
-the entire new state is moved from the state directory to the current working 
-directory and the associated package is obsolete.
-
-The script may have debug serializer output, such as:
-
-```php
-echo "debug log message";
-```
-
-The script may trigger a default PHP error, warning, or notice, such as:
-
-```php
-trigger_error("message", E_USER_ERROR);
-```
-
-After successful execution, the script returns the boolean indicator `true` if
-something is done or `false` if nothing is done, such as:
-
-```php
-return true;
 ```
