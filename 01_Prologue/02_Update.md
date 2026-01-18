@@ -5,11 +5,11 @@ in an unpolished form to establish a public ecosystem and collect early
 feedback. Based on that feedback, this first minor release improves usability, 
 making the package manager more accessible to developers.
 
-## System-Wide Installation
+## User & System Installation
 
-Fusion now supports system-wide installation 
-with common cache, state, and configuration directory specifications, moving 
-away from a user-specific setup.
+Fusion now supports user-wide and system-wide installations, with configurable 
+user cache, state, and configuration directories, moving away from monolithic 
+project setups.
 
 ## Mappable Extensions
 
