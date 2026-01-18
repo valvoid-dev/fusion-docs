@@ -26,6 +26,6 @@ paths, and help.
 ## Readable Package Structure
 
 For better readability, the [directory indicators](/05_Package/01_Schema/03_Structure.md) 
-are now adjectives, which deprecates the old ones. In addition, since the content of the cache 
-directory is now system-wide, its purpose has changed, and all non-listed 
-stateful files are deprecated.
+are now adjectives, which deprecates the old ones. In addition, since the 
+cache directory is now user-wide rather than project-specific, its purpose 
+has changed, and all non-listed stateful files are deprecated.
