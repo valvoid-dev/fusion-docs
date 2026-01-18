@@ -1,4 +1,4 @@
-# Standalone MacOS Installation
+# System-Wide MacOS Installation
 
 ## Required Environment
 

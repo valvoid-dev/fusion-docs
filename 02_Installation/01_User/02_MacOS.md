@@ -1,4 +1,4 @@
-# Standalone Linux Installation
+# User-Wide MacOS Installation
 
 ## Required Environment
 
@@ -20,60 +20,53 @@ php -m
 
 ## Prebuilt Generic Package
 
-For a system-wide standalone installation from scratch, we use a prebuilt 
+For a user-wide standalone installation from scratch, we use a prebuilt 
 executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc). Download the 
 compressed `standalone-build.tar.gz` archive for version `1.1.0`:
 
 ```
-sudo curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" \
+curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" \
     -o "$HOME/Downloads/fusion-1.1.0.tar.gz"
 ```
 
-Create the system-wide installation directories:
+Create the required user directories:
 
 ```
-sudo mkdir -p /opt/bin /opt/valvoid/fusion
+mkdir -p $HOME/.local/bin $HOME/.valvoid/fusion
+```
+
+Prepend the binary dir to the `PATH` variable if not already present:
+
+```
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile
+```
+
+Reload current user profile to add the binary dir to the `PATH` variable:
+
+```
+source $HOME/.zprofile
 ```
 
 Extract the downloaded archive into the installation directory:
 
 ```
-sudo tar -zxf "$HOME/Downloads/fusion-1.1.0.tar.gz" \
-    -C /opt/valvoid/fusion
+tar -zxf "$HOME/Downloads/fusion-1.1.0.tar.gz" \
+    -C $HOME/.valvoid/fusion
 ```
 
-Remove the extracted archive:
+Make the CLI file executable:
 
 ```
-sudo rm "$HOME/Downloads/fusion-1.1.0.tar.gz"
+chmod +x $HOME/.valvoid/fusion/fusion
 ```
 
-Make the CLI file executable by all system users:
+Create a symbolic link to make Fusion user-wide available:
 
 ```
-sudo chmod +x /opt/valvoid/fusion/fusion
+ln -s $HOME/.valvoid/fusion/fusion $HOME/.local/bin/fusion
 ```
 
-Create a symbolic link to make Fusion globally available:
-
-```
-sudo ln -s /opt/valvoid/fusion/fusion /opt/bin/fusion
-```
-
-Append the `/opt/bin` directory to the system-wide `PATH` variable:
-
-```
-sudo nano /etc/environment
-```
-
-Reload the updated `PATH` variable:
-
-```
-source /etc/environment
-```
-
-Verify the installation by checking the version as a regular system user 
-in a new terminal session, without using `sudo`:
+Verify the installation by checking the version:
 
 ```
 fusion -v
@@ -87,13 +80,13 @@ fusion -v
 To update Fusion without breaking changes, run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command):
 
 ```
-sudo fusion build dir.path=/opt/valvoid/fusion
+fusion build dir.path=$HOME/.valvoid/fusion
 ```
 
 Make the CLI file executable by all system users:
 
 ```
-sudo chmod +x /opt/valvoid/fusion/fusion
+chmod +x $HOME/.valvoid/fusion/fusion
 ```
 
 > For upgrade, see the Upgrade page in the documentation if any.

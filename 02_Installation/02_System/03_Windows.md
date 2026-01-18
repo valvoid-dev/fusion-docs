@@ -1,4 +1,4 @@
-# Standalone Windows Installation
+# System-Wide Windows Installation
 
 ## Required Environment
 
