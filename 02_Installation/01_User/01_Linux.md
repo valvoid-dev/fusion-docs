@@ -11,33 +11,34 @@ and recommended `zip` extensions are available.
 ## Prebuilt Generic Package
 
 For a user-wide standalone installation from scratch, we use a prebuilt 
-executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc). 
+executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc),  which we install 
+as a single chained command using the logical AND operator `&&`:
 
 ```bash
-# download the archive
+# download generic package archive
 curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" \
     -o "$HOME/Downloads/fusion-1.1.0.tar.gz" &&
 
-# create bin dir if not yet
+# create dirs if not yet
 mkdir -p "$HOME/.local/bin" "$HOME/.valvoid/fusion" &&
 
-# reload current user profile to add the binary dir to the
+# reload profile to add bin dir to PATH variable
 source "$HOME/.profile" &&
 
-# extract the downloaded archive into the installation directory
+# extract downloaded archive into created dir
 tar -zxf "$HOME/Downloads/fusion-1.1.0.tar.gz" \
     -C "$HOME/.valvoid/fusion" &&
-    
-# remove the extracted archive
+
+# remove extracted archive
 rm "$HOME/Downloads/fusion-1.1.0.tar.gz" &&
 
-# make the CLI file executable
+# make CLI file executable
 chmod +x "$HOME/.valvoid/fusion/fusion" &&
 
-# create a symbolic link to make Fusion user-wide available
+# create symlink to make Fusion user-wide accessible
 ln -s "$HOME/.valvoid/fusion/fusion" "$HOME/.local/bin/fusion" &&
 
-# verify the installation
+# verify installation
 fusion -v
 ```
 
@@ -46,16 +47,17 @@ fusion -v
 
 ## Recursive Update
 
-To update Fusion without breaking changes, run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command):
+Since Fusion is also a package that depends on itself in its metadata, we 
+can rebuild it without introducing breaking changes by running the 
+[`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) as a single chained command using the logical AND 
+operator `&&`:
 
 ```bash
 fusion build dir.path="$HOME/.valvoid/fusion" &&
 
-# make the CLI file executable
+# make CLI file executable
 chmod +x "$HOME/.valvoid/fusion/fusion" &&
 
-# verify the installation
+# verify installation
 fusion -v
 ```
-
-> For upgrade, see the Upgrade page in the documentation if any.
