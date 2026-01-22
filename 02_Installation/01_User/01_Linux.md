@@ -11,7 +11,7 @@ and recommended `zip` extensions are available.
 ## Prebuilt Generic Package
 
 For a user-wide standalone installation from scratch, use a prebuilt 
-executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc),  which you install 
+executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc) and install it 
 as a single chained command using the logical AND operator `&&`:
 
 ```bash
@@ -47,9 +47,9 @@ fusion -v
 
 ## Recursive Update
 
-Since Fusion is also a package that depends on itself in its metadata, you 
-can rebuild it without introducing breaking changes by running the 
-[`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) as a single chained command using the logical AND 
+Since Fusion is also a package that depends on itself in its metadata, you can
+rebuild it without introducing breaking changes by running the 
+[`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) command as a single chained command using the logical AND
 operator `&&`:
 
 ```bash
