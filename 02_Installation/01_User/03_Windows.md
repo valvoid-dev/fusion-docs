@@ -2,65 +2,45 @@
 
 ## Required Environment
 
-Fusion requires at least PHP `8.1.0` to run. Check the installed version on 
-your system:
+Fusion requires at least PHP `8.1.0` to run. Also ensure the required `curl`
+and recommended `zip` extensions are available.
 
-```
-php -v
-```
-
-Ensure the required `curl` and recommended `zip` extensions are available:
-
-```
-php -m
-```
-
-> If the `zip` extension is missing, Fusion will use the built-in `Phar` 
+> If the `zip` extension is missing, Fusion will use the built-in `Phar`
 > extension to process archives, which uses more memory.
 
 ## Prebuilt Generic Package
 
-For a user-wide standalone installation from scratch, we use a prebuilt 
-executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc). Start 
-PowerShell as Administrator and download the compressed 
-`standalone-build.tar.gz` archive for version `1.1.0`:
+For a user-wide standalone installation from scratch, use a prebuilt
+executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc) and install it
+as a single chained command using the `;`:
 
-```
+```powershell
+# download generic package archive
 Invoke-WebRequest -Uri "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" `
-    -OutFile "$env:USERPROFILE\Downloads\fusion-1.1.0.tar.gz"
-```
+    -OutFile "$env:USERPROFILE\Downloads\fusion-1.1.0.tar.gz";
 
-Create the required user directories:
-
-```
+# create dirs
 New-Item -ItemType Directory -Force `
-    -Path "$env:USERPROFILE\Valvoid\Fusion","$env:USERPROFILE\Valvoid\bin"
-```
+    -Path "$env:USERPROFILE\Valvoid\Fusion","$env:USERPROFILE\Valvoid\bin";
 
-Extract the archive into the installation directory:
-
-```
+# extract downloaded archive into created dir
 tar -xzf "$env:USERPROFILE\Downloads\fusion-1.1.0.tar.gz" `
-    -C "$env:USERPROFILE\Valvoid\Fusion"
-```
+    -C "$env:USERPROFILE\Valvoid\Fusion";
 
-Create a launcher batch file:
+# remove extracted archive
+Remove-Item "$env:USERPROFILE\Downloads\fusion-1.1.0.tar.gz";
 
-```
+# create launcher batch file
 Set-Content "$env:USERPROFILE\Valvoid\bin\fusion.bat" `
-    -Value '@php "$env:USERPROFILE\Valvoid\Fusion\fusion" %*'
+    -Value '@php "$env:USERPROFILE\Valvoid\Fusion\fusion" %*';
+
+# extend PATH variable
+setx PATH "$env:USERPROFILE\Valvoid\bin;$env:PATH";
 ```
 
-Add the binary directory to your `PATH` variable (takes effect in new 
-sessions) and restart PowerShell or open a new session to load it:
+Restart PowerShell to update `PATH` variable and verify installation:
 
-```
-setx PATH "$env:USERPROFILE\Valvoid\bin;$env:PATH"
-```
-
-Verify the installation:
-
-```
+```powershell
 fusion -v
 ```
 
@@ -69,11 +49,10 @@ fusion -v
 
 ## Recursive Update
 
-To update Fusion without breaking changes, open PowerShell and run 
-the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command):
+Since Fusion is also a package that depends on itself in its metadata, you can
+rebuild it without introducing breaking changes by running the
+[`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command):
 
 ```
 fusion build "dir.path=$env:USERPROFILE\Valvoid\Fusion"
 ```
-
-> For upgrade, see the Upgrade page in the documentation if any.
