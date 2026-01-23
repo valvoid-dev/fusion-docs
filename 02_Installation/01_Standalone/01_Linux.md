@@ -69,39 +69,23 @@ optional software directory:
 sudo curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" \
     -o "$HOME/Downloads/fusion-1.1.0.tar.gz" &&
 
-# create dirs if not yet
-mkdir -p "/opt/bin" "/opt/valvoid/fusion" &&
+# create dir
+sudo mkdir -p "/opt/valvoid/fusion" &&
 
 # extract downloaded archive into created dir
-tar -zxf "$HOME/Downloads/fusion-1.1.0.tar.gz" \
+sudo tar -zxf "$HOME/Downloads/fusion-1.1.0.tar.gz" \
     -C "/opt/valvoid/fusion" &&
     
 # remove extracted archive
-rm "$HOME/Downloads/fusion-1.1.0.tar.gz" &&
+sudo rm "$HOME/Downloads/fusion-1.1.0.tar.gz" &&
 
 # make CLI file executable
-chmod +x "/opt/valvoid/fusion/fusion" &&
+sudo chmod +x "/opt/valvoid/fusion/fusion" &&
 
 # create symlink to make Fusion system-wide accessible
-ln -s "/opt/valvoid/fusion/fusion" "/opt/bin/fusion"
-```
+sudo ln -s "/opt/valvoid/fusion/fusion" "/usr/local/bin/fusion" &&
 
-Append the `/opt/bin` directory to the system-wide `PATH` variable:
-
-```bash 
-sudo nano "/etc/environment"
-```
-
-Reload the updated `PATH` variable:
-
-```bash
-sudo source "/etc/environment"
-```
-
-Verify the installation by checking the version as a regular system user
-in a new terminal session, without using `sudo`:
-
-```bash
+# verify installation
 fusion -v
 ```
 
@@ -115,7 +99,7 @@ itself like any other package recursively:
 sudo fusion build dir.path="/opt/valvoid/fusion" &&
 
 # make CLI file executable
-chmod +x "/opt/valvoid/fusion/fusion" &&
+sudo chmod +x "/opt/valvoid/fusion/fusion" &&
 
 # verify installation
 fusion -v

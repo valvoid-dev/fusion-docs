@@ -50,7 +50,11 @@ dependency updates, use the [`build` command](/04_Interaction/01_Terminal/03_Tas
 itself like any other package recursively:
 
 ```powershell
-fusion build dir.path="$env:USERPROFILE\Valvoid\Fusion"
+# let Fusion build itself recursively
+fusion build dir.path="$env:USERPROFILE\Valvoid\Fusion";
+
+# verify installation
+fusion -v
 ```
 
 ## System-Wide Admin Package
@@ -97,5 +101,9 @@ dependency updates, use the [`build` command](/04_Interaction/01_Terminal/03_Tas
 let Fusion build itself like any other package recursively:
 
 ```powershell
-fusion build dir.path="C:\Program Files\Valvoid\Fusion"
+# let Fusion build itself recursively
+fusion build dir.path="C:\Program Files\Valvoid\Fusion";
+
+# verify installation
+fusion -v
 ```
