@@ -23,7 +23,7 @@ curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.
 mkdir -p "$HOME/.local/bin" "$HOME/.valvoid/fusion" &&
 
 # append created bin dir to user profile
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile &&
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zprofile" &&
 
 # reload profile to add bin dir to PATH variable
 source "$HOME/.zprofile" &&
