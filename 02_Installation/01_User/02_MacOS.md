@@ -2,91 +2,65 @@
 
 ## Required Environment
 
-Fusion requires at least PHP `8.1.0` to run. Check the installed version on 
-your system:
+Fusion requires at least PHP `8.1.0` to run. Also ensure the required `curl`
+and recommended `zip` extensions are available.
 
-```
-php -v
-```
-
-Ensure the required `curl` and recommended `zip` extensions are available:
-
-```
-php -m
-```
-
-> If the `zip` extension is missing, Fusion will use the built-in `Phar` 
+> If the `zip` extension is missing, Fusion will use the built-in `Phar`
 > extension to process archives, which uses more memory.
 
 ## Prebuilt Generic Package
 
-For a user-wide standalone installation from scratch, we use a prebuilt 
-executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc). Download the 
-compressed `standalone-build.tar.gz` archive for version `1.1.0`:
+For a user-wide standalone installation from scratch, use a prebuilt
+executable package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc) and install it
+as a single chained command using the logical AND operator `&&`:
 
-```
+```bash
+# download generic package archive
 curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" \
-    -o "$HOME/Downloads/fusion-1.1.0.tar.gz"
-```
+    -o "$HOME/Downloads/fusion-1.1.0.tar.gz" &&
 
-Create the required user directories:
+# create dirs if not yet
+mkdir -p "$HOME/.local/bin" "$HOME/.valvoid/fusion" &&
 
-```
-mkdir -p $HOME/.local/bin $HOME/.valvoid/fusion
-```
+# append created bin dir to user profile
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile &&
 
-Prepend the binary dir to the `PATH` variable if not already present:
+# reload profile to add bin dir to PATH variable
+source "$HOME/.zprofile" &&
 
-```
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile
-```
-
-Reload current user profile to add the binary dir to the `PATH` variable:
-
-```
-source $HOME/.zprofile
-```
-
-Extract the downloaded archive into the installation directory:
-
-```
+# extract downloaded archive into created dir
 tar -zxf "$HOME/Downloads/fusion-1.1.0.tar.gz" \
-    -C $HOME/.valvoid/fusion
-```
+    -C "$HOME/.valvoid/fusion" &&
 
-Make the CLI file executable:
+# remove extracted archive
+rm "$HOME/Downloads/fusion-1.1.0.tar.gz" &&
 
-```
-chmod +x $HOME/.valvoid/fusion/fusion
-```
+# make CLI file executable
+chmod +x "$HOME/.valvoid/fusion/fusion" &&
 
-Create a symbolic link to make Fusion user-wide available:
+# create symlink to make Fusion user-wide accessible
+ln -s "$HOME/.valvoid/fusion/fusion" "$HOME/.local/bin/fusion" &&
 
-```
-ln -s $HOME/.valvoid/fusion/fusion $HOME/.local/bin/fusion
-```
-
-Verify the installation by checking the version:
-
-```
+# verify installation
 fusion -v
 ```
 
-> The documentation points to a fixed, documented version. To get the 
+> The documentation points to a fixed, documented version `1.1.0`. To get the
 > latest release, for example with patches, use the update steps below.
 
 ## Recursive Update
 
-To update Fusion without breaking changes, run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command):
+Since Fusion is also a package that depends on itself in its metadata, you can
+rebuild it without introducing breaking changes by running the
+[`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) command as a single chained command using the logical AND
+operator `&&`:
 
-```
-fusion build dir.path=$HOME/.valvoid/fusion
-```
+```bash
+fusion build dir.path="$HOME/.valvoid/fusion" &&
 
-Make the CLI file executable by all system users:
+# make CLI file executable
+chmod +x "$HOME/.valvoid/fusion/fusion" &&
 
+# verify installation
+fusion -v
 ```
-chmod +x $HOME/.valvoid/fusion/fusion
-```
-
-> For upgrade, see the Upgrade page in the documentation if any.
