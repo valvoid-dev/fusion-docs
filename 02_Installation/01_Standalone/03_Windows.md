@@ -32,7 +32,7 @@ Remove-Item "$env:USERPROFILE\Downloads\fusion-1.1.0.tar.gz";
 
 # create launcher batch file
 Set-Content "$env:USERPROFILE\Valvoid\bin\fusion.bat" `
-    -Value '@php "$env:USERPROFILE\Valvoid\Fusion\fusion" %*';
+    -Value "@php $env:USERPROFILE\Valvoid\Fusion\fusion %*";
 
 # extend PATH variable
 setx PATH "$env:USERPROFILE\Valvoid\bin;$env:PATH";
