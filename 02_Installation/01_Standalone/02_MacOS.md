@@ -14,6 +14,8 @@ For a user-wide standalone installation from scratch, install a prebuilt
 initial package from the [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc) into your home directory:
 
 ```bash
+setopt INTERACTIVE_COMMENTS
+
 # download generic package archive
 curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" \
     -o "$HOME/Downloads/fusion-1.1.0.tar.gz" &&
@@ -50,6 +52,8 @@ dependency updates, use the [`build` command](/04_Interaction/01_Terminal/03_Tas
 itself like any other package recursively:
 
 ```bash
+setopt INTERACTIVE_COMMENTS
+
 # let Fusion build itself recursively
 fusion build dir.path="$HOME/.valvoid/fusion" &&
 
@@ -67,6 +71,8 @@ initial package from the [generic package registry](https://gitlab.com/valvoid/f
 optional software directory:
 
 ```bash
+setopt INTERACTIVE_COMMENTS
+
 # download generic package archive
 sudo curl -fL "https://gitlab.com/api/v4/projects/62331610/packages/generic/fusion/1.1.0/standalone-build.tar.gz" \
     -o "$HOME/Downloads/fusion-1.1.0.tar.gz" &&
@@ -97,6 +103,8 @@ dependency updates, use the [`build` command](/04_Interaction/01_Terminal/03_Tas
 itself like any other package recursively:
 
 ```bash
+setopt INTERACTIVE_COMMENTS
+
 # let Fusion build itself recursively
 sudo fusion build dir.path="/opt/valvoid/fusion" &&
 
