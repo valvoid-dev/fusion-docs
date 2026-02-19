@@ -1,35 +1,46 @@
 # Docker Interaction
 
-The Docker interaction is a wrapped version of the terminal interaction. 
-Instead of starting with `fusion`, you initiate the command with 
-`docker run valvoid/fusion`, and the rest remains the same.
+> This page extends [Docker installation](/02_Installation/03_Docker.md#recommended-images) 
+> with a renamed `fusion` image tag for local development machines. For 
+> pipelines, see the terminal interaction. Pipelines require no extra steps 
+> because you are already running inside a container.
 
-## Package
+## User Inside Container
 
-To maintain a package, you need to mount it and override the default container user. 
+On macOS and Windows, the container runs inside a VM with a mapped `root` 
+user, so mounting the current directory as the `package` volume is enough:
 
-For example, to `build` a package, set the working directory to the root directory 
-of the package you want to maintain, and execute the following command:
+```
+docker run \
+    --volume .:/package \
+    fusion [command]
+```
+
+On Linux, you must pass the user to ensure correct file permissions.
+Since the container has no such user, also mount the files for username 
+and the home directory:
 
 ```
 docker run \
     --user $(id -u):$(id -g) \
     --volume .:/package \
-    valvoid/fusion build
+    --volume /etc/passwd:/etc/passwd:ro \
+    --volume /etc/group:/etc/group:ro \
+    --volume $HOME:$HOME \
+    fusion [command]
 ```
 
-As mentioned above, the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) 
-in this example is the same as in terminal interaction, and can also be extended 
-with runtime config and other options.
+## Custom Config File
 
-## Config
-
-To persist a custom config, you need to mount it:
+On macOS and Windows, the home directory is inside the container. To make 
+Fusion use a custom `config.json` file, mount it explicitly:
 
 ```
 docker run \
-    --user $(id -u):$(id -g) \
     --volume .:/package \
-    --volume ./hub.php:/usr/local/lib/fusion/extensions/config/valvoid/fusion/hub.php \
-    valvoid/fusion build
+    --volume <dir>/config.json:$HOME/.config/valvoid/fusion/config.json \
+    fusion [command]
 ```
+
+On Linux, the home directory is already mounted, so you can simply create 
+the `$HOME/.config/valvoid/fusion/config.json` file.
