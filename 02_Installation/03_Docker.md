@@ -15,7 +15,7 @@ Hub repository](https://hub.docker.com/r/valvoid/fusion).
 For stability and non-breaking updates in CI/CD pipelines, use the major 
 version tag:
 
-```
+```bash
 image: valvoid/fusion:1
 ```
 
@@ -23,7 +23,7 @@ For usability on a local development machine, pull the default tag and
 optionally rename it to an alias for convenience. For example, to use 
 `fusion` as a local alias:
 
-```
+```bash
 docker pull valvoid/fusion &&
 docker tag valvoid/fusion fusion
 ```
