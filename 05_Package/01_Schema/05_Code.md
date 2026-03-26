@@ -103,13 +103,13 @@ return [
 
 ### Autoloader File
 
-The `PrefixAutoloader.php` file is generated for the root package and uses the 
+The `Autoloader.php` file is generated for the root package and uses the 
 merged `prefixes.php` map to make all lazy-loadable code from every package 
 available. When you create an instance and call its `register` method, it also 
 immediately loads all ASAP files from all packages:
 
 ```php
-$autoloader = new PrefixAutoloader;
+$autoloader = new Autoloader;
 $autoloader->register();
 ```
 

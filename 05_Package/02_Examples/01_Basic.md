@@ -23,7 +23,7 @@ empty directory of your choice with the following dummy content:
     },
     "environment": {
         "php": {
-            "version": "8.1.0"
+            "version": "8.2.0"
         }
     }
 }
@@ -104,7 +104,7 @@ fusion register
 ```
 
 Once done, the project directory now includes the generated 
-`PrefixAutoloader.php` in the `state` directory, along with other files Fusion 
+`Autoloader.php` in the `state` directory, along with other files Fusion 
 creates (not shown here for simplicity):
 
 - `src`
@@ -112,10 +112,10 @@ creates (not shown here for simplicity):
         - `util.php`
     - `Package.php`
 - `state`
-  - `PrefixAutoloader.php` 
+  - `Autoloader.php` 
 - `fusion.json`
 
-The generated `PrefixAutoloader.php` is the file you `require` when booting your 
+The generated `Autoloader.php` is the file you `require` when booting your 
 application. Let's say, in our example, the project is a standalone package we 
 can interact with via the terminal. To boot it, create a `cli.php` file at the 
 root of the project with the following content:
@@ -123,9 +123,9 @@ root of the project with the following content:
 ```php
 use Valvoid\Package\Package;
 
-require __DIR__ . "/state/PrefixAutoloader.php";
+require __DIR__ . "/state/Autoloader.php";
 
-$autoloader = new PrefixAutoloader;
+$autoloader = new Autoloader;
 $autoloader->register();
 
 $package = new Package;

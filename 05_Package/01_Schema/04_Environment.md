@@ -15,14 +15,14 @@ version must satisfy. For example:
 {
     "environment": {
         "php": {
-            "version": "8.1.0"
+            "version": "8.2.0"
         }
     }
 }
 ```
 
-In this example, version `8.1.0` without a sign is shorthand for 
-`>=8.1.0 && <9.0.0`, meaning that the PHP version must be at least `8.1.0` but 
+In this example, version `8.2.0` without a sign is shorthand for 
+`>=8.2.0 && <9.0.0`, meaning that the PHP version must be at least `8.2.0` but 
 lower than `9.0.0`.
 
 > Since a semantic version by itself already implies a range, signless

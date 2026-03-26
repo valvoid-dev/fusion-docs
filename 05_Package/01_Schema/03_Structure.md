@@ -36,7 +36,7 @@ Requireable files returning datasets in each package individually:
 
 Additional root package files:
 
-- `PrefixAutoloader.php`: prebuilt autoloader
+- `Autoloader.php`: prebuilt autoloader
 - `snapshot.local.json`: local dependency versions
 - `snapshot.dev.json`: shared dependency versions
 - `snapshot.json`: production dependency versions

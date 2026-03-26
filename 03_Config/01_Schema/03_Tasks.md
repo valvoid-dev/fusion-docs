@@ -231,7 +231,7 @@ The inflate `task` parses loadable code and generates `asap.php` and
 
 The register `task` parses inflated files and generates a `prefixes.php` 
 file in the state directory of each package, as well as the 
-`PrefixAutoloader.php` for the root package.
+`Autoloader.php` for the root package.
 
 ```json
 {

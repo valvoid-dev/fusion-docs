@@ -39,7 +39,7 @@ an empty directory of your choice, with the following dummy content:
     },
     "environment": {
         "php": {
-            "version": "8.1.0"
+            "version": "8.2.0"
         }
     }
 }
@@ -63,7 +63,7 @@ Fusion (not shown here for simplicity):
   - `valvoid`
     - `box`: Box package
 - `state`
-  - `PrefixAutoloader.php`: Indexed code
+  - `Autoloader.php`: Indexed code
   - `snapshot.json`: Pulled version
 - `fusion.json`
 
@@ -105,7 +105,7 @@ state.
 ## Loadable Dependency Code
 
 As shown above, Fusion not only pulls the dependency into our project, it also
-indexes loadable code in the generated `PrefixAutoloader.php` file. Let's add 
+indexes loadable code in the generated `Autoloader.php` file. Let's add 
 some basic code to verify everything works. For injectable code, create a `src` 
 directory in the root of the package, and add a file `Package.php` inside it with 
 the following code:
@@ -129,9 +129,9 @@ following content:
 use Valvoid\Box\Box;
 use Valvoid\Package\Package;
 
-require __DIR__ . "/state/PrefixAutoloader.php";
+require __DIR__ . "/state/Autoloader.php";
 
-$autoloader = new PrefixAutoloader;
+$autoloader = new Autoloader;
 $autoloader->register();
 
 $box = new Box;
@@ -150,7 +150,7 @@ After this, the project directory looks like:
 - `state`
   - `snapshot.dev.json`
   - `snapshot.json`
-  - `PrefixAutoloader.php`
+  - `Autoloader.php`
 - `.gitattributes`
 - `.gitignore`
 - `cli.php`
@@ -165,7 +165,7 @@ fusion register
 
 > Since we already built the external package and our basic code does not exist 
 > yet, the lightweight `register` command is sufficient to regenerate the stateful 
-> `PrefixAutoloader.php` file. Otherwise, the `build` command would also index 
+> `Autoloader.php` file. Otherwise, the `build` command would also index 
 > our code.
 
 Running the `cli.php` script should output:
