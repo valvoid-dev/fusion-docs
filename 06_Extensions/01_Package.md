@@ -2,38 +2,7 @@
 
 Since Fusion itself is an extendable package, you can create your own package
 manager on top by using it as a dependency and extending it through its
-built-in extension logic. For backward compatibility and recursive
-self-management, the metadata still defines the deprecated `extension`
-directory indicators, which are now represented by the 
-[adjective `extendable`](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator):
-
-```json
-{
-    "structure": {
-        "/extensions": {
-            "/config": "extension",
-            "/src": "extension"
-        }
-    }
-}
-```
-
-> With version `1.1.0` extension injection into other packages is deprecated.
-> Instead, extender directories are mapped abstractly through the metadata 
-> `structure`.
-
-With this new, simpler abstract approach, the metadata `structure` is 
-equivalent to:
-
-```json
-{
-    "structure": {
-        "/extensions/config": "extendable"
-    }
-}
-```
-
-As we can see, only the `config` directory remains relevant in this example.
+built-in extension logic.
 
 > For simplicity, this example omits common version control steps and 
 > assumes you know how to manage a project with your version control 
