@@ -2,7 +2,7 @@
 
 ## Required Environment
 
-Fusion requires at least PHP `8.1.0` to run. Also ensure the required `curl` 
+Fusion requires at least PHP `8.2.0` to run. Also ensure the required `curl` 
 and recommended `zip` extensions are available.
 
 > If the `zip` extension is missing, Fusion will use the built-in `Phar` 
@@ -23,7 +23,7 @@ Execute the downloaded installer script. It will show all steps for your
 operating system and ask for confirmation before executing them:
 
 ```bash
-php fusion-installer.php --version="1.1.2"
+php fusion-installer.php --version="2.0.0"
 ```
 
 Available options:
@@ -51,7 +51,7 @@ fusion -v
 
 ## Non-Breaking Changes
 
-The documentation uses a fixed version `1.1.2`. To get the latest release
+The documentation uses a fixed version `2.0.0`. To get the latest release
 without breaking changes, such as patches or dependency updates, use the
 [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command)  from the installed directory and let Fusion build 
 itself just like any other package:

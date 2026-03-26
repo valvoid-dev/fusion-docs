@@ -122,7 +122,7 @@ Fusion package in our `fusion.json` metadata, and then running the
     "structure": {
         "/dependencies": [
             "basic/path/1.2.3",
-            "valvoid.com/valvoid/fusion/1.1.0"
+            "valvoid.com/valvoid/fusion/2.0.0"
         ]
     }
 }

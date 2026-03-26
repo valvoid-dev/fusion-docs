@@ -54,12 +54,12 @@ directory of your choice with the following dummy content:
     "version": "0.1.0",
     "structure": {
         "/config": ":valvoid/fusion/extensions/config",
-        "/dependencies": "valvoid.com/valvoid/fusion/1.1.0",
+        "/dependencies": "valvoid.com/valvoid/fusion/2.0.0",
         "/state": "stateful"
     },
     "environment": {
         "php": {
-            "version": "8.1.0"
+            "version": "8.2.0"
         }
     }
 }

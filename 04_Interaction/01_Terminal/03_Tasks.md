@@ -22,7 +22,7 @@ extensions to the command and configure the group depending on your use case:
 Pass an inline source to build from an external metadata source, such as:
 
 ```
-fusion build build.source=valvoid.com/valvoid/fusion/1.1.0
+fusion build build.source=valvoid.com/valvoid/fusion/2.0.0
 ```
 
 ### Environment Config
@@ -74,7 +74,7 @@ extensions to the command and configure the group depending on your use case:
 Pass an inline source to replicate from an external metadata source, such as:
 
 ```
-fusion replicate replicate.source=valvoid.com/valvoid/fusion/1.1.0
+fusion replicate replicate.source=valvoid.com/valvoid/fusion/2.0.0
 ```
 
 If no source is provided, the main task replicates from the cached snapshot files 
@@ -113,7 +113,7 @@ content (content not associated with a package), pass the flag as follows:
 
 ```
 fusion replicate \
-    replicate.source=valvoid.com/valvoid/fusion/1.0.0 \
+    replicate.source=valvoid.com/valvoid/fusion/2.0.0 \
     dir.clearable=true
 ```
 

@@ -49,7 +49,7 @@ their source locations in the metadata `structure` as a sequence of segments
 separated by `/`.
 
 > As an example of a typical sequence of segments, we use Fusion's own source 
-> `valvoid.com/valvoid/fusion/1.1.0`, available on the [package's detail page](https://valvoid.com/registry/packages/1/fusion-php-package-manager).
+> `valvoid.com/valvoid/fusion/2.0.0`, available on the [package's detail page](https://valvoid.com/registry/packages/1/fusion-php-package-manager).
 
 ### Leading API Segment
 
@@ -81,7 +81,7 @@ the default Valvoid API identifier:
 $url = "<api>/v1/registry/" . 
     
     // identifier
-    urlencode("valvoid/fusion") . "/1.1.0/fusion.json";
+    urlencode("valvoid/fusion") . "/2.0.0/fusion.json";
 ```
 
 And the metadata package identifier it returns:
@@ -115,11 +115,11 @@ the following parts:
     - `>` greater than
     - `<` less than
 
-In our example source, the trailing segment `1.1.0` covers all production 
-versions without breaking changes and is shorthand for `>=1.1.0 && <2.0.0` 
-(`valvoid.com/valvoid/fusion/>=1.1.0 && <2.0.0`), meaning versions must be 
-at least `1.1.0` but less than `2.0.0`. Production here refers to semantic 
-versions without a release part (for example, `1.1.0-alpha`), which Fusion 
+In our example source, the trailing segment `2.0.0` covers all production 
+versions without breaking changes and is shorthand for `>=2.0.0 && <3.0.0` 
+(`valvoid.com/valvoid/fusion/>=2.0.0 && <3.0.0`), meaning versions must be 
+at least `2.0.0` but less than `3.0.0`. Production here refers to semantic 
+versions without a release part (for example, `2.0.0-alpha`), which Fusion 
 ignores by default if not explicitly defined.
 
 > Since a semantic version by itself already implies a range, signless 
@@ -150,7 +150,7 @@ inside your package, such as:
 {
     "structure": {
         "/dependencies": [
-            "valvoid.com/valvoid/fusion/1.1.0"
+            "valvoid.com/valvoid/fusion/2.0.0"
         ]
     }
 }
@@ -196,7 +196,7 @@ dependency on your own package, as shown in the metadata of our example source:
 ```json
 {
     "structure": {
-        "valvoid.com/valvoid": "fusion/1.1.0"
+        "valvoid.com/valvoid": "fusion/2.0.0"
     }
 }
 ```
@@ -212,7 +212,7 @@ fusion build
 Otherwise, you would need to run:
 
 ```
-fusion build build.source=valvoid.com/valvoid/fusion/1.1.0
+fusion build build.source=valvoid.com/valvoid/fusion/2.0.0
 ```
 
 > This type of source acts as a default usability fallback for missing input. 
@@ -245,7 +245,7 @@ write:
     "structure": {
         "valvoid.com/valvoid": {
             "/dependencies": [
-                "fusion/1.1.0",
+                "fusion/2.0.0",
                 "box/1.0.0"
             ]
         }
