@@ -78,8 +78,10 @@ As in our example source, the path segments `valvoid/fusion` correspond to
 the default Valvoid API identifier:
 
 ```php
-$identifier = urlencode("valvoid/fusion");
-$url = "https://api.valvoid.com/v1/registry/$identifier/1.1.0/fusion.json";
+$url = "<api>/v1/registry/" . 
+    
+    // identifier
+    urlencode("valvoid/fusion") . "/1.1.0/fusion.json";
 ```
 
 And the metadata package identifier it returns:
