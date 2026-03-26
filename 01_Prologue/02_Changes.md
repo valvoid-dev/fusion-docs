@@ -1,31 +1,27 @@
-# Minor Release Changes
+# Major Release Changes
 
-Initially built as a by-product across internal projects, Fusion was released 
-in an unpolished form to establish a public ecosystem and collect early 
-feedback. Based on that feedback, this first minor release improves usability, 
-making the package manager more accessible to developers.
+This first major release mainly addresses the internal chicken-and-egg 
+problem. Fusion now depends on the Box DI container package for 
+abstraction, removing all static code. In addition, the following changes 
+affect external usage:
 
-## User & System Installation
+- **Autoloader File**: The deprecated static `Autoloader.php` has been 
+removed, and `PrefixAutoloader.php` has been renamed to `Autoloader.php`, 
+taking over its functionality.
+- **Injectable Extensions**: Deprecated injectable extension logic has been removed.
+- **Loadable Indicator**: Deprecated loadable namespace logic has been removed.
 
-Fusion now supports user-wide and system-wide installations, with configurable 
-user cache, state, and configuration directories, moving away from monolithic 
-project setups.
+## Upgrade Steps
 
-## Mappable Extensions
+Update Fusion to the last 1.x.x non-breaking version:
 
-The built-in injectable extension logic is deprecated and will be removed in 
-the next major release. As a replacement, this release introduces 
-abstract, [mappable extensions](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator).
+```
+fusion build
+```
 
-## Improved Terminal Interaction
+Pass the explicit reference argument to override the fallback reference 
+defined in the metadata:
 
-Improved terminal interaction through the [config command](/04_Interaction/01_Terminal/02_Settings.md)
-and [option flags](/04_Interaction/01_Terminal/01_Options.md), including version, 
-paths, and help.
-
-## Readable Package Structure
-
-For better readability, the [directory indicators](/05_Package/01_Schema/03_Structure.md) 
-are now adjectives, which deprecates the old ones. In addition, since the 
-cache directory is now user-wide rather than project-specific, its purpose 
-has changed, and all non-listed stateful files are deprecated.
+```
+fusion build build.source=valvoid.com/valvoid/fusion/2.0.0
+```
