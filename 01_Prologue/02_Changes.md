@@ -5,6 +5,7 @@ problem. Fusion now depends on the Box DI container package for
 abstraction, removing all static code. In addition, the following changes 
 affect external usage:
 
+- **Requirements**: Minimum PHP version is now 8.2.
 - **Autoloader File**: The deprecated static `Autoloader.php` has been 
 removed, and `PrefixAutoloader.php` has been renamed to `Autoloader.php`, 
 taking over its functionality.
