@@ -1,18 +1,22 @@
 # Custom Package Manager Example
 
-Since Fusion itself is an extendable package, you can create your own package
-manager on top by using it as a dependency and extending it through its
-built-in extension logic.
+In addition to the standalone installation required for the following 
+steps, Fusion can also be used as an extendable dependency package that 
+allows building a custom package manager on top. For this purpose, Fusion 
+uses the built-in extension logic and exposes the virtual `config` 
+path in production metadata via the [`extendable` indicator](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator):
 
-> For simplicity, this example omits common version control steps and 
-> assumes you know how to manage a project with your version control 
-> system. We focus solely on creating an easy-to-follow development build 
-> of a custom package manager on top of Fusion, which you would later 
-> commit to your repository.
+```json
+{
+    "structure": {
+        "/config": "extendable"
+    }
+}
+```
 
 ## Production Metadata
 
-Like any project, we start by creating the `fusion.json` file in an empty 
+Like any project, start by creating the `fusion.json` file in an empty 
 directory of your choice with the following dummy content:
 
 ```json
@@ -22,7 +26,7 @@ directory of your choice with the following dummy content:
     "id": "valvoid/package",
     "version": "0.1.0",
     "structure": {
-        "/config": ":valvoid/fusion/extensions/config",
+        "/config": ":valvoid/fusion/config",
         "/dependencies": "valvoid.com/valvoid/fusion/2.0.0",
         "/state": "stateful"
     },
@@ -34,46 +38,48 @@ directory of your choice with the following dummy content:
 }
 ```
 
-Beyond the required basic entries, our metadata declares Fusion as a [nested 
-dependency](/05_Package/01_Schema/03_Structure.md#nested-dependencies) and, 
-as derived from the deprecated metadata above, maps the 
-[`extendable` configuration path](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator)
-to our local `config` path. For this example page, we leave the path as 
-abstract in the metadata and run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) 
-from the project directory:
+Beyond the required basic entries, the metadata declares Fusion as a
+dependency and maps its exposed configuration path to the project's own 
+`config` path. For this example, the path does not need to point to an 
+existing directory, so the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) can be run directly from 
+the project directory:
 
 ```
 fusion build
 ```
 
-> We did not create the `config` directory here for simplicity, since we do 
-> not run any configured commands from the nested Fusion. Otherwise, the 
+> The `config` directory is not created here for simplicity, since no 
+> configured commands are run from the nested Fusion. Otherwise, the 
 > directory would need to exist.
 
-Once complete, the project directory includes the downloaded Fusion package with
-the generated `extensions.php` file in the `state` directory (other files not 
-shown here for simplicity):
+Once complete, the project directory includes the downloaded Fusion package 
+with the generated `extensions.php` file in the `state` directory (other 
+files not shown here for simplicity):
 
 - `dependencies`
   - `valvoid/fusion`: Nested Fusion package
     - `state/extensions.php`: Built-in extension
 - `fusion.json`
 
-This file is where the built-in extension logic records the mapped directories 
-as a [persistence layer](/03_Config/01_Schema/01_Layers.md#persisted-files-layer).
-In our example, it contains the following simplified content:
+This file is where the built-in extension logic records the mapped 
+directories as a [persistence layer](/03_Config/01_Schema/01_Layers.md#persisted-files-layer). In this example, it contains the 
+following simplified content:
 
 ```php
 return [
-    "/extensions/config" => [
-        1 => "<our project absolute dir>/config",
+
+    // Fusion's virtual path
+    "/config" => [
+    
+        // mapped to ordered custom extension
+        1 => "<custom project absolute dir>/config",
     ]
 ];
 ```
 
-Now, when loading the configuration, Fusion reads our mapped `config` 
-directory on top of its own [default files](/03_Config/01_Schema/01_Layers.md#default-files-layer), 
-allowing us to extend or completely override them.
+Now, when loading the configuration, Fusion reads the mapped `config` 
+directory on top of its own [default files](/03_Config/01_Schema/01_Layers.md#default-files-layer), allowing the customization
+to be applied or completely override the defaults.
 
 ## User-Wide Terminal Interaction
 
@@ -84,90 +90,60 @@ root package identifier, which you can list with the [`-p` option](/04_Interacti
 fusion -p
 ```
 
-For the system-wide standalone version we currently use, these paths end 
-with the case-insensitive `valvoid/fusion` segments. Running the nested 
-version in our example from its root directory shows paths ending with 
-`valvoid/package` segments:
+For the standalone version, these paths end with the case-insensitive 
+`valvoid/fusion` segments. Running the nested version from its root 
+directory shows paths ending with `valvoid/package` segments:
 
 ```
 php ./dependencies/valvoid/fusion/fusion -p
 ```
 
-Due to this separation, we can run our in-development package manager 
-alongside the system-wide Fusion installation without conflicts. Since 
-the system already has the default `fusion` executable, we link our user-wide 
-version as `custom-fusion`:
+Due to this separation, the in-development custom package manager can run
+user-wide alongside the standalone installation without conflicts. The 
+system already includes the standalone `fusion` executable, so link the 
+user-wide version as `custom-fusion`:
 
 - `dependencies`
   - `valvoid/fusion`: Nested Fusion package
     - `fusion`: CLI file we link
 
-### Linux Commands
+### Linux and macOS Commands
 
 Ensure the user-wide binary directory exists:
 
-```
+```bash
 mkdir -p $HOME/.local/bin
-```
-
-If the directory was just created, reload your profile in the current 
-session (or log out and back in) to add it to the `PATH`:
-
-```
-source $HOME/.profile
 ```
 
 From the project root, link Fusion's CLI file to the user-wide binary 
 directory:
 
-```
+```bash
 ln -s $PWD/dependencies/valvoid/fusion/fusion $HOME/.local/bin/custom-fusion
 ```
 
-Make the link executable:
+The file used to extend the `PATH` variable for user-wide binaries depends 
+on your shell. On Linux, Bash users typically update `.bashrc`, while on 
+macOS, Zsh users typically update `.zshrc`. If the appropriate file 
+does not exist, create it in your home directory. For other shells, locate 
+the configuration file yourself and ensure it is loaded by your shell so 
+the user-wide Fusion CLI is available in future sessions:
 
-```
-chmod +x $HOME/.local/bin/custom-fusion
-```
-
-Verify the installation:
-
-```
-custom-fusion -v
-```
-
-### macOS Commands
-
-Ensure the user-wide binary directory exists:
-
-```
-mkdir -p $HOME/.local/bin
+```bash
+echo '
+if [ -d "$HOME/.local/bin" ]; then
+    case ":$PATH:" in
+        *":$HOME/.local/bin:"*) ;;
+        *) PATH="$HOME/.local/bin:$PATH"; export PATH ;;
+    esac
+fi
+' >> ~/.bashrc
 ```
 
-Add it to the `PATH` variable if not already present:
+Reload your shell:
 
 ```
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile
-```
-
-If the directory was just created, reload your profile in the current
-session (or log out and back in) to add it to the `PATH`:
-
-```
-source $HOME/.zprofile
-```
-
-From the project root, link Fusion's CLI file to the user-wide binary
-directory:
-
-```
-ln -s $PWD/dependencies/valvoid/fusion/fusion $HOME/.local/bin/custom-fusion
-```
-
-Make the link executable:
-
-```
-chmod +x $HOME/.local/bin/custom-fusion
+source ~/.bashrc
 ```
 
 Verify the installation:
