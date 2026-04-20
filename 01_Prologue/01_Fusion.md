@@ -1,15 +1,13 @@
 # About Fusion
 
 Fusion is a PHP package manager that manages dependencies, loadable source 
-code, extensions, and state for PHP projects.
+code, extensions, and the state of PHP projects.
 
 ## Everything Is a Modular Package
 
-To keep things simple and easy to use, Fusion handles everything, including your
-project, its dependencies, and even the package manager itself, as a modular
-package that can be standalone, a nested dependency of another, or both at the
-same time. This is possible since each package has its own [custom directory structure](/05_Package/01_Schema/03_Structure.md),
-which you can define in the metadata file as you like.
+The root project, its dependencies, and even Fusion itself are modular 
+packages that can be used as standalone software, as dependencies in other 
+projects.
 
 ## Scoped Metadata and Snapshot Files
 
@@ -25,30 +23,17 @@ metadata, and shared metadata overrides production metadata. Fusion also generat
 a snapshot file for each metadata file, capturing replicable versions of its
 dependencies.
 
-## Lifecycle Callbacks
+## Lifecycle Hooks
 
-Each time Fusion builds a new version, it looks for adaptive packages that need
-to be notified about the change. To make your package this type, add [lifecycle
-callbacks](/05_Package/01_Schema/06_Lifecycle.md)
-in your metadata at the key stages:
+Packages can define custom scripts in their metadata that run after 
+recycling, downloading, installing, or updating, and before migrating or 
+deleting the package.
 
-- After the package is recycled, downloaded, installed, or updated.
-- Before the package is migrated or deleted.
+## Loadable Code
 
-## Auto-Generated Code Registries
-
-When [package identifier](/05_Package/01_Schema/02_Primitive.md#id)
-segments, defined in your metadata and separated by `/`, match or prefix [code namespace](/05_Package/01_Schema/05_Code.md)
-segments, separated by `\`, Fusion automatically registers your code in two files
-for lazy and ASAP (as soon as possible) loading.
-
-- The lazy file contains OOP (Object-Oriented Programming) code for autoloading on demand.
-- The ASAP file contains preloadable procedural code.
-
-These files are stored in a [custom state directory](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
-relative to the package root and can be used individually within your package or
-combined into a common autoloader for the root package.
-
+All object-oriented and procedural code is automatically indexed into 
+granular files for custom loading. The same files also form the basis of a 
+pre-built autoloader, providing default out-of-the-box loading.
 
 ## Flexible Package References
 
