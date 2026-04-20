@@ -1,28 +1,34 @@
-# Major Release Changes
+# Minor Release Changes
 
-This first major release mainly addresses the internal chicken-and-egg 
-problem. Fusion now depends on the Box DI container package for 
-abstraction, removing all static code. In addition, the following changes 
-affect external usage:
+## Source Intersection
 
-- **Requirements**: Minimum PHP version is now 8.2.
-- **Autoloader File**: The deprecated static `Autoloader.php` has been 
-removed, and `PrefixAutoloader.php` has been renamed to `Autoloader.php`, 
-taking over its functionality.
-- **Injectable Extensions**: Deprecated injectable extension logic has been removed.
-- **Loadable Indicator**: Deprecated loadable namespace logic has been removed.
+Version 2.1.0 introduces the dependency source intersection feature. 
+Metadata files can now define multiple dependency sources for the same 
+package. For example, the default Box package in production metadata 
+`fusion.json`:
 
-## Upgrade Steps
-
-Update Fusion to the last 1.x.x non-breaking version:
-
-```
-fusion build
+```json
+{
+    "structure": {
+      "/dependencies": "valvoid.com/valvoid/box/2.0.0"
+    }
+}
 ```
 
-Pass the explicit reference argument to override the fallback reference 
-defined in the metadata:
+This can be overridden either in local `fusion.local.php` or in 
+development metadata `fusion.dev.php` as follows:
 
+```php
+return [
+    "structure" => [
+        "/dependencies" => [
+            "gitlab.com/valvoid/box/'code/==2.0.0:2.0",
+            "valvoid.com/valvoid/box" => null
+        ]
+    ]
+];
 ```
-fusion build build.source=valvoid.com/valvoid/fusion/2.0.0
-```
+
+Since the sources point to different platforms, the production source 
+must be reset manually by setting it to `null`. Otherwise, it would be
+merged.
