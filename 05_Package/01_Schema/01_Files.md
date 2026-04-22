@@ -32,8 +32,6 @@ files where they intersect and has the following limitations:
 - No static production entries:
   - The [`id` primitive](/05_Package/01_Schema/02_Primitive.md#id)
   - The [`stateful` directory](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
-- No [nested dependencies](/05_Package/01_Schema/03_Structure.md#nested-dependencies) overlapping with other metadata files
-- Nullable [self-dependency](/05_Package/01_Schema/03_Structure.md#recursive-self-dependency)
 
 > When building a standalone package, you can add a self-dependency for 
 > convenient recursive updates, so the user does not have to specify the source 
@@ -62,8 +60,6 @@ production metadata files where they intersect and has the following limitations
 - No static production entries:
     - The [`id` primitive](/05_Package/01_Schema/02_Primitive.md#id)
     - The [`stateful` directory](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
-- No [nested dependencies](/05_Package/01_Schema/03_Structure.md#nested-dependencies) overlapping with other metadata files
-- Nullable [self-dependency](/05_Package/01_Schema/03_Structure.md#recursive-self-dependency)
 
 ## Production Metadata File
 
