@@ -16,7 +16,7 @@ For stability and non-breaking updates in CI/CD pipelines, use the major
 version tag:
 
 ```bash
-image: valvoid/fusion:1
+image: valvoid/fusion:2
 ```
 
 For usability on a local development machine, pull the default tag and 
