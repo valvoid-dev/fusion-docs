@@ -1,7 +1,8 @@
 # About Fusion
 
-Fusion is a PHP package manager that manages dependencies, loadable source 
-code, extensions, and the state of PHP projects.
+Fusion is a PHP package manager that removes the distinction between traditional
+root projects and their dependencies by treating PHP projects as generic packages
+built together through a unified modular package system.
 
 ## Everything Is a Modular Package
 
@@ -49,7 +50,7 @@ similar to the syntax used in code:
 The resolution process uses a conflict-driven clause learning (CDCL) algorithm
 to ensure efficient decision-making.
 
-## Directory Type Indicators
+## Structure Indicators
 
 Fusion builds new versions efficiently by recycling existing packages. To
 instruct the package manager that your package includes a mutable directory built by a
