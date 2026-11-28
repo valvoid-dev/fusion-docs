@@ -1,34 +1,12 @@
 # Minor Release Changes
 
-## Source Intersection
+## License Metadata
 
-Version 2.1.0 introduces the dependency source intersection feature. 
-Metadata files can now define multiple dependency sources for the same 
-package. For example, the default Box package in production metadata 
-`fusion.json`:
+Version 2.2.0 introduces the 
+[`license` metadata entry](/05_Package/01_Schema/02_Primitive.md#license). It allows packages to specify their license using a valid SPDX license identifier or license expression:
 
 ```json
 {
-    "structure": {
-      "/dependencies": "valvoid.com/valvoid/box/2.0.0"
-    }
+    "license": "GPL-3.0-or-later"
 }
 ```
-
-This can be overridden either in local `fusion.local.php` or in 
-development metadata `fusion.dev.php` as follows:
-
-```php
-return [
-    "structure" => [
-        "/dependencies" => [
-            "gitlab.com/valvoid/box/'code/==2.0.0:2.0",
-            "valvoid.com/valvoid/box" => null
-        ]
-    ]
-];
-```
-
-Since the sources point to different platforms, the production source 
-must be reset manually by setting it to `null`. Otherwise, it would be
-merged.

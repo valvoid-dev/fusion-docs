@@ -85,3 +85,15 @@ can also include the optional "release" and "build" parts, such as:
 
 - `1.0.0+54321`
 - `1.0.0-beta+12345`
+
+## License
+
+The license entry contains the SPDX license identifier of the package. It specifies the terms under which the package can be used, modified, and distributed, such as:
+
+```json
+{
+    "license": "GPL-3.0-or-later"
+}
+```
+
+The value must be a valid SPDX license identifier or license expression. For a list of available identifiers, see the [SPDX License List](https://spdx.org/licenses/). 
