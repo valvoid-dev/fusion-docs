@@ -1,13 +1,12 @@
 # Fusion Docs
 
-This repository is the separated documentation for the [Fusion PHP package manager](https://gitlab.com/valvoid/fusion/code). 
-For a user-friendly, rendered version of this documentation, visit the [detail page](https://valvoid.com/registry/packages/1/fusion-php-package-manager/docs/prologue/fusion) 
-of the package.
+This repository contains the documentation for the [Fusion PHP package manager](https://gitlab.com/valvoid/fusion/code).
+For a user-friendly, rendered version of the documentation, visit the package's [detail page](https://valvoid.com/registry/packages/1/fusion-php-package-manager/docs/prologue/fusion).
 
 ## Contribution
 
-Each merge request serves as confirmation to transfer ownership to the project
-and must meet the following criteria:
+Each merge request serves as confirmation of ownership transfer to the
+project and must meet the following criteria:
 
 - Own intellectual property.
 - Neutral content. Free from political bias, for example.
@@ -17,8 +16,8 @@ See the contributing file if these criteria apply to you.
 
 ## License
 
-Fusion. A package manager for PHP-based projects.  
-Copyright Valvoid
+Fusion - PHP Package Manager  
+Copyright © Valvoid
 
 This program is free software: you can redistribute it and/or modify it under the
 terms of the GNU General Public License as published by the Free Software Foundation,
