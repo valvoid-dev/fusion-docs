@@ -21,8 +21,8 @@ The installer downloads a pre-built package from the [generic GitLab registry](h
 
 - `/opt/valvoid/fusion`: Linux/macOS system-wide.
 - `$HOME/.valvoid/fusion`: Linux/macOS user-wide.
-- `%ProgramFiles%\\Valvoid\\Fusion`: Windows system-wide.
-- `%USERPROFILE%\\Valvoid\\Fusion`: Windows user-wide.
+- `%ProgramFiles%\Valvoid\Fusion`: Windows system-wide.
+- `%USERPROFILE%\Valvoid\Fusion`: Windows user-wide.
 
 It also creates a CLI executable named `fusion` for terminal use in the following directories:
 
