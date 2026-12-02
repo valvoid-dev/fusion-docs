@@ -227,22 +227,36 @@ The inflate `task` parses loadable code and generates `asap.php` and
 ]
 ```
 
-## Default Register Task
+## Configurable Register Task
 
-The register `task` parses inflated files and generates a `prefixes.php` 
-file in the state directory of each package, as well as the 
-`Autoloader.php` for the root package.
+The register `task` creates CLI wrappers for executable files, generates the `prefixes.php` file in the stateful directory of each package, as well as the `Autoloader.php` for the root package.
 
 ```json
 {
-    "task": "Valvoid\\Fusion\\Tasks\\Register\\Register"
+    "task": "Valvoid\\Fusion\\Tasks\\Register\\Register",
+    "scope": "system"
 }
 ```
 ```php
 [
-    "task" => \Valvoid\Fusion\Tasks\Register\Register::class
+    "task" => \Valvoid\Fusion\Tasks\Register\Register::class,
+    "scope" => "system"
 ]
 ```
+
+### Standalone Scope
+
+The optional `scope` parameter determines where standalone CLI wrappers are registered. By default, the task uses the `system` scope and registers wrappers in the following system-wide directories:
+
+- `/usr/local/bin`: Linux/macOS.
+- `%ProgramFiles%\Valvoid\bin`: Windows.
+
+If you pass `user` as the scope, wrappers are registered in the following user-wide directories:
+
+- `$HOME/.local/bin`: Linux/macOS.
+- `%USERPROFILE%\Valvoid\bin`: Windows.
+
+> If not already included, manually add the corresponding `bin` directory listed above to your `PATH` environment variable to run commands from any directory. Open a new terminal session for the changes to take effect.
 
 ## Default Snap Task
 

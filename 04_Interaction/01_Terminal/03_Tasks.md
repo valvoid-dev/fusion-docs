@@ -42,16 +42,32 @@ internal packages:
 fusion build categorize.efficiently=false
 ```
 
+### Scope Config
+
+By default, standalone CLI wrappers are registered system-wide. To register them user-wide instead, pass `user` as the scope:
+
+```bash
+fusion build register.scope=user
+```
+
 ## Register Command
 
-The `register` command triggers the [register task group](/03_Config/02_Default.md#register-task-group) 
-that generates autoloader.
+The `register` command triggers the [register task group](/03_Config/02_Default.md#register-task-group) that creates CLI wrappers for executable files, generates the `prefixes.php` file in the stateful directory of each package, and generates the `Autoloader.php` for the root package.
 
-In your terminal, set the working directory to any directory within the package
-you want Fusion to manage and execute the command:
+In your terminal, set the working directory to any directory within the package you want Fusion to manage and execute the command:
 
-```
+```bash
 fusion register
+```
+
+In addition, you can append the following [runtime layer](/03_Config/01_Schema/01_Layers.md#runtime-arguments-layer) extensions to the command and configure the group depending on your use case:
+
+### Scope Config
+
+By default, standalone CLI wrappers are registered system-wide. To register them user-wide instead, pass `user` as the scope:
+
+```bash
+fusion register register.scope=user
 ```
 
 ## Replicate Command
@@ -95,6 +111,14 @@ rebuild internal packages:
 
 ```
 fusion replicate categorize.efficiently=false
+```
+
+### Scope Config
+
+By default, standalone CLI wrappers are registered system-wide. To register them user-wide instead, pass `user` as the scope:
+
+```bash
+fusion replicate register.scope=user
 ```
 
 ## Dir Config
