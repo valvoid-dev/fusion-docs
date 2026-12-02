@@ -28,8 +28,8 @@ It also creates a CLI executable named `fusion` for terminal use in the followin
 
 - `/usr/local/bin`: Linux/macOS system-wide.
 - `$HOME/.local/bin`: Linux/macOS user-wide.
-- `%ProgramFiles%\\Valvoid\\bin`: Windows system-wide.
-- `%USERPROFILE%\\Valvoid\\bin`: Windows user-wide.
+- `%ProgramFiles%\Valvoid\bin`: Windows system-wide.
+- `%USERPROFILE%\Valvoid\bin`: Windows user-wide.
 
 > If not already included, manually add the corresponding `bin` directory listed above to your `PATH` environment variable to run Fusion commands from any directory. Open a new terminal session for the changes to take effect.
 
