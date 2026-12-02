@@ -11,16 +11,31 @@ and recommended `zip` extensions are available.
 ## Installer Script File
 
 For a user-friendly installation from scratch, download the 
-[installer script](https://gitlab.com/valvoid/fusion/installer). If you install Fusion 
-system-wide, run the following commands with `sudo` on Linux or macOS, or 
-run PowerShell as Administrator on Windows:
+[installer script](https://gitlab.com/valvoid/fusion/installer), which performs all required installation steps for you. 
 
 ```bash
 php -r "copy('https://valvoid.com/fusion-installer', 'fusion-installer.php');"
 ```
 
-Execute the downloaded installer script. It will show all steps for your 
-operating system and ask for confirmation before executing them:
+The installer downloads a pre-built package from the [generic GitLab registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc) and extracts it into the conventional directories depending on your operating system:
+
+- `/opt/valvoid/fusion`: Linux/macOS system-wide.
+- `$HOME/.valvoid/fusion`: Linux/macOS user-wide.
+- `%ProgramFiles%\\Valvoid\\Fusion`: Windows system-wide.
+- `%USERPROFILE%\\Valvoid\\Fusion`: Windows user-wide.
+
+It also creates a CLI executable named `fusion` for terminal use in the following directories:
+
+- `/usr/local/bin`: Linux/macOS system-wide.
+- `$HOME/.local/bin`: Linux/macOS user-wide.
+- `%ProgramFiles%\\Valvoid\\bin`: Windows system-wide.
+- `%USERPROFILE%\\Valvoid\\bin`: Windows user-wide.
+
+> If not already included, manually add the corresponding `bin` directory listed above to your `PATH` environment variable to run Fusion commands from any directory. Open a new terminal session for the changes to take effect.
+
+Run the downloaded installer script. It will display the installation steps for your operating system and ask for confirmation before proceeding:
+
+> System-wide installation requires elevated privileges. Run the installer with `sudo` on Linux or macOS, or run PowerShell as Administrator on Windows.
 
 ```bash
 php fusion-installer.php --version="2.0.0"
@@ -30,23 +45,19 @@ Available options:
 
 - `--version=`: Pass a specific version from the 
 [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc) (required).
-- `--path=`: Defaults to auto-detection. Pass `none` to skip this step, for
-example for manual PATH extension. While Windows and system-wide Unix
-installations rely on default structures and registries, user-wide Unix
-installations rely on shell config files in your home directory. By 
-default, the installer checks for an existing `.bashrc` or `.zshrc`
-config to append the PATH extension. Sometimes (on macOS, for example),
-such a config is missing. If you pass a filename for your shell, the
-installer will create the file and append the extension. Make sure your
-shell is able to load this file.
 - `--scope=`: Defaults to `system` for system-wide installation. Pass 
 `user` to install Fusion user-wide. 
 
-Open a new terminal so the PATH changes take effect, then verify the 
-installation:
+Verify the installation by checking the version:
 
 ```bash
 fusion -v
+```
+
+Or display the installation paths:
+
+```bash
+fusion -p
 ```
 
 ## Non-Breaking Changes
