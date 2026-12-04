@@ -38,7 +38,7 @@ Run the downloaded installer script. It will display the installation steps for 
 > System-wide installation requires elevated privileges. Run the installer with `sudo` on Linux or macOS, or run PowerShell as Administrator on Windows.
 
 ```bash
-php fusion-installer.php --version="2.0.0"
+php fusion-installer.php --version="2.4.0"
 ```
 
 Available options:
@@ -62,11 +62,17 @@ fusion -p
 
 ## Non-Breaking Changes
 
-The documentation uses a fixed version `2.0.0`. To get the latest release
+The documentation uses a fixed version `2.4.0`. To get the latest release
 without breaking changes, such as patches or dependency updates, use the
 [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command)  from the installed directory and let Fusion build 
 itself just like any other package:
 
 ```bash
 fusion build
+```
+
+For user-wide installations, pass the corresponding registration `scope`:
+
+```bash
+fusion build register.scope=user
 ```
