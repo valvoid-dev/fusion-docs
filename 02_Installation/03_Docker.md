@@ -1,29 +1,18 @@
 # Docker Installation
 
-Fusion is available as a Docker image based on PHP's Alpine Linux image in the official [Docker
-Hub repository](https://hub.docker.com/r/valvoid/fusion).
+Fusion is also available as a [Docker image](https://hub.docker.com/r/valvoid/fusion) containing a pre-installed, system-wide standalone installation based on the official PHP Alpine Linux image.
 
 ## Semantic Versioning Tags
 
-- `latest`: Highest semantic version (not necessarily the most recent build)
-- major: `1`, `2`, etc. (non-breaking changes)
+- `latest`: Highest semantic version (not necessarily the most recent build).
+- major: `1`, `2`, etc. (non-breaking updates).
 - major.minor: `1.1`, `2.3`, etc.
 - major.minor.patch: `1.1.0`, `2.3.4`, etc.
 
-## Recommended Images
+## Recommended Image
 
-For stability and non-breaking updates in CI/CD pipelines, use the major 
-version tag:
+For stability and non-breaking updates in CI/CD pipelines, use the major version tag:
 
-```bash
+```yaml
 image: valvoid/fusion:2
-```
-
-For usability on a local development machine, pull the default tag and 
-optionally rename it to an alias for convenience. For example, to use 
-`fusion` as a local alias:
-
-```bash
-docker pull valvoid/fusion &&
-docker tag valvoid/fusion fusion
 ```
