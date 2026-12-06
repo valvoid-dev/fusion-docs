@@ -25,7 +25,7 @@ class Box {}
 > Separators `/` and  `\` are ignored during the comparison.
 
 Because of this match, it is mapped relative to the package root in the 
-`lazy.php` file inside the package's [stateful directory](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator):
+`lazy.php` file inside the package's [stateful directory](/05_Package/01_Schema/03_Structure.md#stateful-path-indicator):
 
 ```php
 return [
@@ -53,7 +53,7 @@ function doSomething(): void {}
 ```
 
 Because of this prefix match, it would be listed relative to the package root in 
-the `asap.php` file inside the package's [stateful directory](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator):
+the `asap.php` file inside the package's [stateful directory](/05_Package/01_Schema/03_Structure.md#stateful-path-indicator):
 
 ```php
 return [
@@ -67,7 +67,7 @@ Fusion has recognized your ASAP code for immediate inclusion.
 ## Common Autoloader Files
 
 Based on extracted per-package files, `lazy.php` and `asap.php`, Fusion also 
-automatically generates [stateful files](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator) 
+automatically generates [stateful files](/05_Package/01_Schema/03_Structure.md#stateful-path-indicator) 
 to manage code inclusion and autoloading:
 
 ### Prefixes File

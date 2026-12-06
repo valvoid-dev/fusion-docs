@@ -54,11 +54,11 @@ to ensure efficient decision-making.
 
 Fusion builds new versions efficiently by recycling existing packages. To
 instruct the package manager that your package includes a mutable directory built by a
-callback and should be handled individually as new content, set the [mutable](/05_Package/01_Schema/03_Structure.md#mutable-directory-indicator)
+callback and should be handled individually as new content, set the [mutable](/05_Package/01_Schema/03_Structure.md#mutable-path-indicator)
 indicator in your metadata.
 
 To allow other packages to extend yours at a special directory using the default
-built-in, out-of-the-box behavior, set the [extendable](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator)
+built-in, out-of-the-box behavior, set the [extendable](/05_Package/01_Schema/03_Structure.md#extendable-path-indicator)
 indicator in your metadata. Fusion will also generate an extensions file for your
 package, containing the parent package dirs and the order in which they extend it,
 in case your package needs to know this.

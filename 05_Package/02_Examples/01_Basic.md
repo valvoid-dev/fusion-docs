@@ -33,7 +33,7 @@ This minimal metadata defines all required [primitive](/05_Package/01_Schema/02_
 [structure](/05_Package/01_Schema/03_Structure.md), and 
 [environment](/05_Package/01_Schema/04_Environment.md) entries. For now, the 
 [package `id`](/05_Package/01_Schema/02_Primitive.md#id) and 
-[`stateful` directory indicator](/05_Package/01_Schema/03_Structure.md#stateful-directory-indicator)
+[`stateful` path indicator](/05_Package/01_Schema/03_Structure.md#stateful-path-indicator)
 are the most relevant, as the next sections build on them.
 
 After this step, our project directory contains:

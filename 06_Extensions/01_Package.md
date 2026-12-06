@@ -4,7 +4,7 @@ In addition to the standalone installation required for the following
 steps, Fusion can also be used as an extendable dependency package that 
 allows building a custom package manager on top. For this purpose, Fusion 
 uses the built-in extension logic and exposes the virtual `config` 
-path in production metadata via the [`extendable` indicator](/05_Package/01_Schema/03_Structure.md#extendable-directory-indicator):
+path in production metadata via the [`extendable` indicator](/05_Package/01_Schema/03_Structure.md#extendable-path-indicator):
 
 ```json
 {
