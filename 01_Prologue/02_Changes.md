@@ -3,7 +3,7 @@
 ## Updating Existing Packages
 
 To apply the latest non-breaking changes to an existing package, run the
-[`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command)  from the package's root directory:
+[`build` command](/04_Interaction/01_Terminal.md#build-command)  from the package's root directory:
 
 ```bash
 fusion build

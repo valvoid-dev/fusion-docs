@@ -72,7 +72,7 @@ Located at the following path within the project:
         - `Basic.php`: Our custom class
 
 From anywhere inside the project directory, register the lazy code by
-running the lightweight [`register` command](/04_Interaction/01_Terminal/03_Tasks.md#register-command):
+running the lightweight [`register` command](/04_Interaction/01_Terminal.md#register-command):
 
 ```
 fusion register
@@ -115,7 +115,7 @@ Located at the following path within the project:
 The config now defines an API with the `basic` ID. We can test it recursively
 by adding the pseudo dependency source `basic/path/1.2.3` before the nested
 Fusion package in our `fusion.json` metadata, and then running the
-[`register` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) from the project directory:
+[`register` command](/04_Interaction/01_Terminal.md#build-command) from the project directory:
 
 ```
 {

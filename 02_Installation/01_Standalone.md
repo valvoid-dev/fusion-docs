@@ -64,7 +64,7 @@ fusion -p
 
 The documentation uses a fixed version `2.4.0`. To get the latest release
 without breaking changes, such as patches or dependency updates, use the
-[`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command)  from the installed directory and let Fusion build 
+[`build` command](/04_Interaction/01_Terminal.md#build-command)  from the installed directory and let Fusion build 
 itself just like any other package:
 
 ```bash

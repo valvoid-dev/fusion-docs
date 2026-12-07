@@ -97,7 +97,7 @@ Now Fusion can scan our project directory and index the code:
 Earlier, we created dummy metadata with a `stateful` directory indicator. This 
 tells Fusion to store generated data for our package in the `state` directory, 
 which does not exist yet. To generate it, open a terminal in the project root 
-and run the lightweight [`register` command](/04_Interaction/01_Terminal/03_Tasks.md#register-command):
+and run the lightweight [`register` command](/04_Interaction/01_Terminal.md#register-command):
 
 ```
 fusion register
