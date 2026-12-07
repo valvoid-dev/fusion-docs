@@ -50,7 +50,7 @@ In addition to all required [primitive](/05_Package/01_Schema/02_Primitive.md),
 [environment](/05_Package/01_Schema/04_Environment.md) entries, our production 
 metadata also defines a [nested `valvoid.com/valvoid/box/1.0.0` dependency](/05_Package/01_Schema/03_Structure.md#nested-dependencies) 
 mapped to the custom `dependencies` directory. To pull this dependency, open a
-terminal in the project directory and run the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command):
+terminal in the project directory and run the [`build` command](/04_Interaction/01_Terminal.md#build-command):
 
 ```
 fusion build
@@ -93,7 +93,7 @@ to the `.gitignore` rules. The project directory should then contain only:
 - `.gitignore`
 - `fusion.json`
 
-Open a terminal in the project directory and run the [`replicate` command](/04_Interaction/01_Terminal/03_Tasks.md#replicate-command):
+Open a terminal in the project directory and run the [`replicate` command](/04_Interaction/01_Terminal.md#replicate-command):
 
 ```
 fusion replicate
@@ -157,7 +157,7 @@ After this, the project directory looks like:
 - `fusion.json`
 
 Open a terminal in the project directory and run the lightweight 
-[`register` command](/04_Interaction/01_Terminal/03_Tasks.md#register-command):
+[`register` command](/04_Interaction/01_Terminal.md#register-command):
 
 ```
 fusion register

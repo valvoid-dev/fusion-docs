@@ -5,10 +5,10 @@ authentication, only public packages can be accessed, and rate limits may be
 reached quickly. To prevent these issues, you can store access tokens in the 
 [user's `config.json` file](/03_Config/01_Schema/01_Layers.md#persisted-files-layer). 
 Fusion will then automatically apply them when running tasks such as 
-[build](/04_Interaction/01_Terminal/03_Tasks.md#build-command) and 
-[replicate](/04_Interaction/01_Terminal/03_Tasks.md#replicate-command), 
+[build](/04_Interaction/01_Terminal.md#build-command) and 
+[replicate](/04_Interaction/01_Terminal.md#replicate-command), 
 without requiring additional 
-[runtime configuration](/04_Interaction/01_Terminal/03_Tasks.md#hub-config).
+[runtime configuration](/04_Interaction/01_Terminal.md#hub-config-arguments).
 
 > Configuring tokens enables authenticated requests to private packages and 
 > helps avoid API rate limiting.
@@ -16,7 +16,7 @@ without requiring additional
 ## User's Config File
 
 To locate your configuration file, run the 
-[config command](/04_Interaction/01_Terminal/02_Settings.md#config-command) 
+[config command](/04_Interaction/01_Terminal.md#config-command) 
 without arguments:
 
 ```

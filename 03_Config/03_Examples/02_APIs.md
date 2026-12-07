@@ -11,7 +11,7 @@ individual API in your [user's `config.json` file](/03_Config/01_Schema/01_Layer
 ## User's Config File
 
 To locate your configuration file, run the
-[config command](/04_Interaction/01_Terminal/02_Settings.md#config-command)
+[config command](/04_Interaction/01_Terminal.md#config-command)
 without arguments:
 
 ```

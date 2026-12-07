@@ -41,7 +41,7 @@ directory of your choice with the following dummy content:
 Beyond the required basic entries, the metadata declares Fusion as a
 dependency and maps its exposed configuration path to the project's own 
 `config` path. For this example, the path does not need to point to an 
-existing directory, so the [`build` command](/04_Interaction/01_Terminal/03_Tasks.md#build-command) can be run directly from 
+existing directory, so the [`build` command](/04_Interaction/01_Terminal.md#build-command) can be run directly from 
 the project directory:
 
 ```
@@ -84,7 +84,7 @@ to be applied or completely override the defaults.
 ## User-Wide Terminal Interaction
 
 Fusion isolates the user scoped config, state, and cache paths using the 
-root package identifier, which you can list with the [`-p` option](/04_Interaction/01_Terminal/01_Options.md#paths-flag-option):
+root package identifier, which you can list with the [`-p` option](/04_Interaction/01_Terminal.md#general-options):
 
 ```
 fusion -p

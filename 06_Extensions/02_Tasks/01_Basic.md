@@ -43,7 +43,7 @@ Located at the following path within the project:
     - `Basic.php`: Our custom class
 
 From anywhere inside the project directory, register the lazy code by 
-running the lightweight [`register` command](/04_Interaction/01_Terminal/03_Tasks.md#register-command):
+running the lightweight [`register` command](/04_Interaction/01_Terminal.md#register-command):
 
 ```
 fusion register
