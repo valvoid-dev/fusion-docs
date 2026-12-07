@@ -45,8 +45,8 @@ Available options:
 
 - `--version=`: Pass a specific version from the 
 [generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc) (required).
-- `--scope=`: Defaults to `system` for system-wide installation. Pass 
-`user` to install Fusion user-wide. 
+- `--scope=`: Defaults to `user` for user-wide installation. Pass
+  `system` to install Fusion system-wide.
 
 Verify the installation by checking the version:
 
