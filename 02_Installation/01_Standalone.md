@@ -39,8 +39,8 @@ config to append the PATH extension. Sometimes (on macOS, for example),
 such a config is missing. If you pass a filename for your shell, the
 installer will create the file and append the extension. Make sure your
 shell is able to load this file.
-- `--scope=`: Defaults to `system` for system-wide installation. Pass 
-`user` to install Fusion user-wide. 
+- `--scope=`: Defaults to `user` for user-wide installation. Pass
+  `system` to install Fusion system-wide.
 
 Open a new terminal so the PATH changes take effect, then verify the 
 installation:
