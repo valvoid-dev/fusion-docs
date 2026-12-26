@@ -2,22 +2,19 @@
 
 ## Required Environment
 
-Fusion requires at least PHP `8.2.0` to run. Also ensure the required `curl` 
-and recommended `zip` extensions are available.
+Fusion requires at least PHP `8.2.0` to run. Also ensure the required `curl` and recommended `zip` extensions are available.
 
-> If the `zip` extension is missing, Fusion will use the built-in `Phar` 
-> extension to process archives, which uses more memory.
+> If the `zip` extension is missing, Fusion will use the built-in `Phar` extension to process archives, which uses more memory.
 
 ## Installer Script File
 
-For a user-friendly installation from scratch, download the 
-[installer script](https://gitlab.com/valvoid/fusion/installer), which performs all required installation steps for you. 
+For a user-friendly installation from scratch, download the [installer script](https://valvoid.com/fusion-installer), which performs all required installation steps for you.
 
 ```bash
 php -r "copy('https://valvoid.com/fusion-installer', 'fusion-installer.php');"
 ```
 
-The installer downloads a pre-built package from the [generic GitLab registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc) and extracts it into the conventional directories depending on your operating system:
+The installer downloads a pre-built package from [releases](https://github.com/valvoid-dev/fusion/releases) and extracts it into the conventional directories depending on your operating system:
 
 - `/opt/valvoid/fusion`: Linux/macOS system-wide.
 - `$HOME/.valvoid/fusion`: Linux/macOS user-wide.
@@ -43,10 +40,8 @@ php fusion-installer.php --version="2.4.0"
 
 Available options:
 
-- `--version=`: Pass a specific version from the 
-[generic package registry](https://gitlab.com/valvoid/fusion/code/-/packages?orderBy=version&sort=desc) (required).
-- `--scope=`: Defaults to `user` for user-wide installation. Pass 
-`system` to install Fusion system-wide. 
+- `--version=`: Pass a specific version from [releases](https://github.com/valvoid-dev/fusion/releases) (required).
+- `--scope=`: Defaults to `user` for user-wide installation. Pass `system` to install Fusion system-wide.
 
 Verify the installation by checking the version:
 
@@ -62,10 +57,7 @@ fusion -p
 
 ## Non-Breaking Changes
 
-The documentation uses a fixed version `2.4.0`. To get the latest release
-without breaking changes, such as patches or dependency updates, use the
-[`build` command](/04_Interaction/01_Terminal.md#build-command)  from the installed directory and let Fusion build 
-itself just like any other package:
+The documentation uses a fixed version `2.4.0`. To get the latest release without breaking changes, such as patches or dependency updates, use the [`build` command](/04_Interaction/01_Terminal.md#build-command) from the installed directory and let Fusion build itself just like any other package:
 
 ```bash
 fusion build
